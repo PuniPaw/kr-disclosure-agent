@@ -4,7 +4,7 @@
  "currency": "KRW",
  "sector": "Healthcare",
  "industry": "Biotechnology",
- "forward_pe": 24.697481,
+ "forward_pe": 24.87927,
  "values": [
   {
    "metric": "revenue",
@@ -297,7 +297,7 @@
   {
    "metric": "total_assets",
    "period": "AT2023-12",
-   "value": 19917534297169.0,
+   "value": 19956813831274.0,
    "source": "dart"
   },
   {
@@ -333,23 +333,47 @@
   {
    "metric": "equity",
    "period": "AT2025-12",
-   "value": 17352529819114.0,
+   "value": 17208474471870.0,
    "source": "dart"
   },
   {
    "metric": "equity",
    "period": "AT2024-12",
-   "value": 17580062368691.0,
+   "value": 17439141579252.0,
    "source": "dart"
   },
   {
    "metric": "equity",
    "period": "AT2023-12",
-   "value": 17125794307235.0,
+   "value": 16980683406963.0,
    "source": "dart"
   },
   {
    "metric": "equity",
+   "period": "AT2026-06",
+   "value": 17902768753349.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 17352529819114.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2024-12",
+   "value": 17580062368691.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2023-12",
+   "value": 17125794307235.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
    "period": "AT2026-06",
    "value": 18048159641063.0,
    "source": "dart"
@@ -571,6 +595,12 @@
    "source": "yahoo"
   },
   {
+   "metric": "equity_total",
+   "period": "AT2022-12",
+   "value": 4274204269780.0,
+   "source": "yahoo"
+  },
+  {
    "metric": "total_assets",
    "period": "AT2026-03",
    "value": 23156645428220.0,
@@ -652,6 +682,24 @@
    "metric": "equity",
    "period": "AT2025-06",
    "value": 16515389144190.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2026-03",
+   "value": 17814382031810.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-09",
+   "value": 16841756458850.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-06",
+   "value": 16658208367620.0,
    "source": "yahoo"
   },
   {
@@ -909,6 +957,24 @@
    "source": "yahoo"
   },
   {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 17352529819110.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2024-12",
+   "value": 17580062368690.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2023-12",
+   "value": 17125794307230.0,
+   "source": "yahoo"
+  },
+  {
    "metric": "total_assets",
    "period": "AT2026-06",
    "value": 23703154446040.0,
@@ -942,6 +1008,18 @@
    "metric": "equity",
    "period": "AT2025-12",
    "value": 17208474471870.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2026-06",
+   "value": 18048159641060.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 17352529819110.0,
    "source": "yahoo"
   },
   {

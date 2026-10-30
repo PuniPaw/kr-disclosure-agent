@@ -6,8 +6,9 @@ from .claims import INSTANT
 TOLERANCE = {"market_cap": 0.05}  # 시점값이라 넓게. 나머지는 DEFAULT_TOL
 DEFAULT_TOL = 0.01
 ALT_DEFINITION = {"fcf": "fcf_levered"}  # FAIL 시 다른 정의 값과 맞는지 알려준다
-# 보고서가 섞어 쓰는 같은 뜻의 지표: "현금성 자산"은 흔히 단기투자자산까지 포함한다
-EQUIVALENT = {"cash": "cash_sti"}
+# 보고서가 섞어 쓰는 같은 뜻의 지표: "현금성 자산"은 흔히 단기투자자산까지 포함하고,
+# "자본총계"는 지배기업 소유주지분과 비지배지분 포함 총계를 섞어 쓴다
+EQUIVALENT = {"cash": "cash_sti", "equity": "equity_total"}
 SOURCE_GAP = 0.03  # 보고서가 Yahoo 값을 옮겼고 DART 와 3% 이내면 출처 간 정의 차이로 허용
 
 

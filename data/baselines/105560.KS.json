@@ -4,7 +4,7 @@
  "currency": "KRW",
  "sector": "Financial Services",
  "industry": "Banks - Regional",
- "forward_pe": 7.566981,
+ "forward_pe": 7.7412205,
  "values": [
   {
    "metric": "operating_income",
@@ -21,7 +21,7 @@
   {
    "metric": "operating_income",
    "period": "FY2023",
-   "value": 6435319000000.0,
+   "value": 6385021000000.0,
    "source": "dart"
   },
   {
@@ -69,7 +69,7 @@
   {
    "metric": "net_income",
    "period": "FY2023",
-   "value": 4631932000000.0,
+   "value": 4594835000000.0,
    "source": "dart"
   },
   {
@@ -201,7 +201,7 @@
   {
    "metric": "total_assets",
    "period": "AT2023-12",
-   "value": 715738152000000.0,
+   "value": 715725416000000.0,
    "source": "dart"
   },
   {
@@ -213,23 +213,47 @@
   {
    "metric": "equity",
    "period": "AT2025-12",
-   "value": 60829989000000.0,
+   "value": 59048211000000.0,
    "source": "dart"
   },
   {
    "metric": "equity",
    "period": "AT2024-12",
-   "value": 59815181000000.0,
+   "value": 57888952000000.0,
    "source": "dart"
   },
   {
    "metric": "equity",
    "period": "AT2023-12",
-   "value": 58873310000000.0,
+   "value": 56692684000000.0,
    "source": "dart"
   },
   {
    "metric": "equity",
+   "period": "AT2026-06",
+   "value": 60890838000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 60829989000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2024-12",
+   "value": 59815181000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2023-12",
+   "value": 58636190000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
    "period": "AT2026-06",
    "value": 62701822000000.0,
    "source": "dart"
@@ -451,6 +475,12 @@
    "source": "yahoo"
   },
   {
+   "metric": "equity_total",
+   "period": "AT2022-12",
+   "value": 53803257000000.0,
+   "source": "yahoo"
+  },
+  {
    "metric": "total_assets",
    "period": "AT2026-03",
    "value": 829740827000000.0,
@@ -514,6 +544,24 @@
    "metric": "equity",
    "period": "AT2025-06",
    "value": 59069434000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2026-03",
+   "value": 61140136000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-09",
+   "value": 61371093000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-06",
+   "value": 60953949000000.0,
    "source": "yahoo"
   },
   {
@@ -675,6 +723,24 @@
    "source": "yahoo"
   },
   {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 60829989000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2024-12",
+   "value": 59815181000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2023-12",
+   "value": 58636190000000.0,
+   "source": "yahoo"
+  },
+  {
    "metric": "total_assets",
    "period": "AT2026-06",
    "value": 866889205000000.0,
@@ -696,6 +762,18 @@
    "metric": "equity",
    "period": "AT2025-12",
    "value": 59048211000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2026-06",
+   "value": 62701822000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 60829989000000.0,
    "source": "yahoo"
   },
   {

@@ -4,7 +4,7 @@
  "currency": "KRW",
  "sector": "Communication Services",
  "industry": "Internet Content & Information",
- "forward_pe": 12.145353,
+ "forward_pe": 12.244846,
  "values": [
   {
    "metric": "revenue",
@@ -285,23 +285,47 @@
   {
    "metric": "equity",
    "period": "AT2025-12",
-   "value": 28953013365595.0,
+   "value": 27581956984245.0,
    "source": "dart"
   },
   {
    "metric": "equity",
    "period": "AT2024-12",
-   "value": 27000911848337.0,
+   "value": 25459903574291.0,
    "source": "dart"
   },
   {
    "metric": "equity",
    "period": "AT2023-12",
-   "value": 24237998815553.0,
+   "value": 23206042240996.0,
    "source": "dart"
   },
   {
    "metric": "equity",
+   "period": "AT2026-06",
+   "value": 29539564060069.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 28953013365595.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2024-12",
+   "value": 27000911848337.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2023-12",
+   "value": 24237998815553.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity_total",
    "period": "AT2026-06",
    "value": 31029795255828.0,
    "source": "dart"
@@ -547,6 +571,12 @@
    "source": "yahoo"
   },
   {
+   "metric": "equity_total",
+   "period": "AT2022-12",
+   "value": 23450322480450.0,
+   "source": "yahoo"
+  },
+  {
    "metric": "total_assets",
    "period": "AT2026-03",
    "value": 44914004920130.0,
@@ -628,6 +658,24 @@
    "metric": "equity",
    "period": "AT2025-06",
    "value": 26401621734920.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2026-03",
+   "value": 30930035783910.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-09",
+   "value": 28791370363140.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-06",
+   "value": 27935765164610.0,
    "source": "yahoo"
   },
   {
@@ -867,6 +915,24 @@
    "source": "yahoo"
   },
   {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 28953013365590.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2024-12",
+   "value": 27000911848330.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2023-12",
+   "value": 24237998815550.0,
+   "source": "yahoo"
+  },
+  {
    "metric": "total_assets",
    "period": "AT2026-06",
    "value": 44656683622470.0,
@@ -900,6 +966,18 @@
    "metric": "equity",
    "period": "AT2025-12",
    "value": 27581956984240.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2026-06",
+   "value": 31029795255830.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity_total",
+   "period": "AT2025-12",
+   "value": 28953013365590.0,
    "source": "yahoo"
   },
   {

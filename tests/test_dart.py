@@ -138,3 +138,26 @@ def test_from_dart_picks_latest_report(monkeypatch, tmp_path):
     assert r["report"] == "2026-11012"
     assert calls[0] == ("2026", "11014")  # 3분기 보고서부터 시도
     assert by(r["values"])[("net_income", "TTM")] == pytest.approx(149.67)
+
+
+def test_restated_values_from_latest_report():
+    """같은 기간은 최신 보고서의 재작성 값을 쓴다: 전전기는 사업보고서의 bfefrmtrm,
+    TTM의 전년 누적은 이번 분/반기 보고서의 frmtrm(삼성바이오로직스·한화에어로스페이스 사례)."""
+    rev, eq, eq_parent = "ifrs-full_Revenue", "ifrs-full_Equity", "ifrs-full_EquityAttributableToOwnersOfParent"
+    f = lambda v: str(round(v * JO))
+    annual = [{"sj_div": "CIS", "account_id": rev, "account_nm": "매출액", "thstrm_amount": f(4.557),
+               "frmtrm_amount": f(3.497), "bfefrmtrm_amount": f(2.939)},
+              {"sj_div": "BS", "account_id": eq, "account_nm": "자본 총계", "thstrm_amount": f(16.79)},
+              {"sj_div": "BS", "account_id": eq_parent, "account_nm": "지배기업 주주지분",
+               "thstrm_amount": f(9.68)}]
+    older = [{"sj_div": "CIS", "account_id": rev, "account_nm": "매출액", "thstrm_amount": f(3.695)}]
+    cur = [{"sj_div": "CIS", "account_id": rev, "account_nm": "매출액", "thstrm_amount": f(1.321),
+            "thstrm_add_amount": f(2.578), "frmtrm_add_amount": f(2.014)}]
+    prev = [{"sj_div": "CIS", "account_id": rev, "account_nm": "매출액", "thstrm_amount": f(1.29),
+             "thstrm_add_amount": f(2.588)}]
+    got = by(dart.build_values(2026, annual, 6, cur, prev, older))
+    assert got[("revenue", "TTM")] == pytest.approx(4.557 + 2.578 - 2.014)
+    assert got[("revenue", "YTD6-2025-06")] == pytest.approx(2.014)
+    assert got[("revenue", "FY2023")] == pytest.approx(2.939)
+    assert got[("equity", "AT2025-12")] == pytest.approx(9.68)
+    assert got[("equity_total", "AT2025-12")] == pytest.approx(16.79)

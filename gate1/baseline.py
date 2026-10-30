@@ -38,7 +38,8 @@ def from_yahoo(ticker):
     ]
     balance = {"Total Assets": "total_assets", "Cash And Cash Equivalents": "cash",
                "Cash Cash Equivalents And Short Term Investments": "cash_sti",
-               "Stockholders Equity": "equity"}
+               "Stockholders Equity": "equity",
+               "Total Equity Gross Minority Interest": "equity_total"}
     tables += [(t.balance_sheet, "AT", balance), (t.quarterly_balance_sheet, "AT", balance)]
     for df, kind, rows in tables:
         for row, metric in rows.items():

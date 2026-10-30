@@ -33,7 +33,10 @@ ACCOUNTS = {  # metric: (재무제표 구분, XBRL 표준계정 ID들, 계정명
                                    "ifrs-full_PurchaseOfIntangibleAssets"), ("무형자산의취득",)),
     "total_assets": (("BS",), ("ifrs-full_Assets",), ("자산총계",)),
     "cash": (("BS",), ("ifrs-full_CashAndCashEquivalents",), ("현금및현금성자산",)),
-    "equity": (("BS",), ("ifrs-full_Equity",), ("자본총계",)),
+    # 보고서와 Yahoo(Stockholders Equity)는 대개 지배기업 소유주지분을 쓴다. 총계는 따로 둔다
+    "equity": (("BS",), ("ifrs-full_EquityAttributableToOwnersOfParent",),
+               ("지배기업의소유주에게귀속되는자본", "지배기업주주지분", "지배기업소유주지분")),
+    "equity_total": (("BS",), ("ifrs-full_Equity",), ("자본총계",)),
 }
 FLOW = {"revenue", "gross_profit", "operating_income", "net_income", "cfo", "capex"}
 
@@ -88,6 +91,8 @@ def pick(rows, metric, column):
     if metric == "capex":
         ppe = _pick(rows, "capex", column)
         return None if ppe is None else ppe + (_pick(rows, "capex_intangible", column) or 0)
+    if metric == "equity":  # 비지배지분이 없어 지배기업 지분 행이 없으면 총계와 같다
+        return _first(_pick(rows, "equity", column), _pick(rows, "equity_total", column))
     return _pick(rows, metric, column)
 
 
@@ -112,9 +117,25 @@ def ytd(rows, metric):
     return v if v is not None else pick(rows, metric, "thstrm_amount")
 
 
+def prior_ytd(rows, metric):
+    """분/반기 보고서에 함께 실린 전년 같은 기간 누적 금액. 분할 등으로 재작성된 값이라
+    당해 금액과 기준이 같다(삼성바이오로직스 2026 반기: 전년 반기 매출 2.01조, 원래 반기
+    보고서에는 2.59조)."""
+    if ACCOUNTS[metric][0][0] == "CF":
+        return pick(rows, metric, "frmtrm_amount")
+    v = pick(rows, metric, "frmtrm_add_amount")
+    return v if v is not None else pick(rows, metric, "frmtrm_amount")
+
+
+def _first(*values):
+    return next((v for v in values if v is not None), None)
+
+
 def build_values(year, annual, months, cur, prev, older=()):
     """annual: (year-1) 사업보고서, cur/prev: year·year-1 의 같은 분/반기 보고서,
-    older: (year-3) 사업보고서(그 해와 전년 값으로 연간 기준을 4년치까지 넓힌다)."""
+    older: (year-3) 사업보고서(그 해와 전년 값으로 연간 기준을 4년치까지 넓힌다).
+    같은 기간이 여러 보고서에 있으면 최신 보고서의 재작성 값을 쓴다(전전기 bfefrmtrm,
+    분/반기 보고서의 전년 누적)."""
     values = []
 
     def put(metric, period, v):
@@ -129,9 +150,11 @@ def build_values(year, annual, months, cur, prev, older=()):
         if metric in FLOW:
             put(metric, f"FY{fy}", pick(annual, metric, "thstrm_amount"))
             put(metric, f"FY{fy - 1}", pick(annual, metric, "frmtrm_amount"))
-            put(metric, f"FY{fy - 2}", pick(older, metric, "thstrm_amount"))
+            put(metric, f"FY{fy - 2}", _first(pick(annual, metric, "bfefrmtrm_amount"),
+                                              pick(older, metric, "thstrm_amount")))
             put(metric, f"FY{fy - 3}", pick(older, metric, "frmtrm_amount"))
-            cur_ytd, prev_ytd = ytd(cur, metric), ytd(prev, metric)
+            cur_ytd = ytd(cur, metric)
+            prev_ytd = _first(prior_ytd(cur, metric), ytd(prev, metric))
             fy_v = pick(annual, metric, "thstrm_amount")
             if months == 6:
                 put(metric, f"YTD6-{year}-06", cur_ytd)
@@ -143,7 +166,8 @@ def build_values(year, annual, months, cur, prev, older=()):
         else:
             put(metric, f"AT{fy}-12", pick(annual, metric, "thstrm_amount"))
             put(metric, f"AT{fy - 1}-12", pick(annual, metric, "frmtrm_amount"))
-            put(metric, f"AT{fy - 2}-12", pick(older, metric, "thstrm_amount"))
+            put(metric, f"AT{fy - 2}-12", _first(pick(annual, metric, "bfefrmtrm_amount"),
+                                                 pick(older, metric, "thstrm_amount")))
             put(metric, f"AT{year}-{months:02d}", pick(cur, metric, "thstrm_amount"))
     by = {(v["metric"], v["period"]): v["value"] for v in values}
     for (m, p), cfo in list(by.items()):

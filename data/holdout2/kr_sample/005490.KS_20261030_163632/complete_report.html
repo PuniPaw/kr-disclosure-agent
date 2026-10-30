@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>005490.KS 2026-10-30 Hold: TradingAgents report</title>
+<style>
+:root {
+  --paper: #fbfbfa; --ink: #1c2126; --muted: #5d6670; --rule: #e2e5e8; --wash: #f2f4f5;
+  --accent: #087a59; --up: #087a59; --down: #b4372f; --level: #5d6670; --edge: #d3d8dc; --mark: #878f97;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131a1f; --ink: #e4e8eb; --muted: #9aa6af; --rule: #263239; --wash: #1a242a;
+    --accent: #14c290; --up: #14c290; --down: #ef6f63; --level: #9aa6af; --edge: #3d4c55; --mark: #66737c;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .masthead .logo [stroke="#363636"] { stroke: var(--muted); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.62 var(--serif); font-kerning: normal;
+}
+.page { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; }
+main h2, main h3 { scroll-margin-top: 1rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+h1, h2, h3, h4 { text-wrap: balance; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.masthead { padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
+/* The logo leads at the top left, where readers look for it, 24px tall (the usual
+   on-screen floor for a wordmark) with at least its height clear below. */
+.masthead .logo { display: block; width: fit-content; margin: 0 0 2.25rem; }
+.masthead .logo svg { display: block; height: 1.5rem; width: auto; }
+.masthead h1 {
+  margin: 0; font: 600 2.6rem/1.1 var(--sans); letter-spacing: -0.02em;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.5em;
+}
+.masthead .rating { font-weight: 500; }
+.rating.up { color: var(--up); } .rating.down { color: var(--down); } .rating.level { color: var(--level); }
+.rating.review { color: var(--muted); font-style: italic; }
+.masthead .date { margin: 0.55rem 0 1.5rem; font: 1rem/1.4 var(--sans); color: var(--muted); }
+.run { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.25rem;
+  font: 0.85rem/1.5 var(--sans); }
+.run > div { display: contents; }
+.run dt { color: var(--muted); }
+.run dd { margin: 0; overflow-wrap: anywhere; }
+.run .note dd { color: var(--down); }
+.field { display: inline-block; margin: 0 0.15rem 0.15rem 0; padding: 0 0.4rem; border: 1px solid var(--edge);
+  border-radius: 4px; background: var(--wash); font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.run .group { display: inline-block; margin-right: 0.9rem; white-space: nowrap; }
+.run .group > .name { color: var(--muted); margin-right: 0.3rem; }
+.run .then { color: var(--muted); margin: 0 0.2rem; }
+
+/* The sections: listed under the header on narrow screens. On wide ones, a
+   quiet rail centred on the left edge (numerals for the sections, short bars
+   for their agents) that opens into the full list when pointed at or focused. */
+.contents { margin: 2.25rem 0 0; font: 0.9rem/1.45 var(--sans); }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents > ul > li { margin: 0 0 0.75rem; }
+.contents ul ul { margin-top: 0.2rem; padding-left: 1.6rem; font-size: 0.85rem; }
+.contents ul ul li { margin: 0.1rem 0; }
+.contents a { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); text-decoration: none; }
+.contents > ul > li > a { color: var(--ink); }
+.contents .num { min-width: 1.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contents .bar { display: none; }
+.contents a:hover .label, .contents a:focus-visible .label { color: var(--accent); text-decoration: underline; }
+.to-top { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding: 0.25rem 0.6rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); text-decoration: none; }
+
+@media (min-width: 60rem) {
+  .contents { position: fixed; left: 1rem; top: 50%; transform: translateY(-50%); z-index: 1;
+    max-height: 86vh; overflow-y: auto; overscroll-behavior: contain; margin: 0;
+    padding: 0.7rem 0.9rem; border: 1px solid transparent; border-radius: 6px;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  .contents > ul > li { margin: 0 0 0.35rem; }
+  .contents ul ul { margin-top: 0; padding-left: 0; }
+  .contents ul ul li { margin: 0; }
+  /* Marks reach 3:1 contrast and rows 24px, the WCAG 2.2 floors for a control's
+     visual cue and its pointer target. */
+  .contents a { min-height: 1.5rem; }
+  .contents .num { min-width: 1.4rem; }
+  .contents .bar { display: block; flex: none; width: 1.25rem; height: 2px; margin-left: 0.2rem;
+    border-radius: 1px; background: var(--mark); }
+  .contents .label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: opacity 0.15s, max-width 0.2s; }
+  .contents:hover, .contents:focus-within { background: var(--paper); border-color: var(--rule);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.08); }
+  .contents:hover .label, .contents:focus-within .label { max-width: 18rem; opacity: 1; }
+  .contents a:hover .bar, .contents a:focus-visible .bar { background: var(--accent); }
+  .to-top { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contents, .contents .label { transition: none; }
+}
+
+/* The maker's credit: one quiet line at the foot. */
+.credit { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); }
+.credit a { color: inherit; text-decoration: none; }
+.credit a.brand { color: var(--accent); }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; }
+
+/* Three levels of separation: the five groups, the agents within a group, and
+   breaks an agent draws inside its own text. */
+main h2 {
+  margin: 4.5rem 0 0.25rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+  font: 600 1.45rem/1.3 var(--sans); letter-spacing: -0.01em;
+}
+main section:first-child h2 { margin-top: 3rem; }
+main h3 { margin: 2.75rem 0 0.75rem; padding-top: 1.1rem; border-top: 1px solid var(--rule);
+  font: 600 1.15rem/1.35 var(--sans); color: var(--accent); }
+main h2 + h3 { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+main h4, main h5, main h6 { margin: 1.75rem 0 0.5rem; font: 600 1rem/1.4 var(--sans); }
+main h5, main h6 { color: var(--muted); }
+main p, main ul, main ol { margin: 0 0 1rem; }
+main li { margin: 0.25rem 0; }
+main strong { font-weight: 650; }
+main blockquote { margin: 1.25rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--rule);
+  color: var(--muted); }
+main code { font: 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+main pre { background: var(--wash); padding: 0.9rem 1rem; border-radius: 4px; overflow-x: auto; }
+main pre code { background: none; padding: 0; }
+main hr { width: 3rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--rule); }
+
+.table { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font: 0.86rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; border-bottom-color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 34rem) {
+  body { font-size: 16px; }
+  .page { padding: 2rem 1rem 3rem; }
+  .masthead h1 { font-size: 2rem; }
+  .masthead .logo svg { height: 1.25rem; }
+  .run { grid-template-columns: 1fr; gap: 0 0; }
+  .run dd { margin-bottom: 0.45rem; }
+  .run .group { white-space: normal; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #000; --wash: #f2f2f2;
+    --edge: #bbb; --up: #087a59; --down: #b4372f; --level: #444; }
+  body { font-size: 11pt; }
+  .table { overflow: visible; }
+  .page { max-width: none; padding: 0; }
+  .contents, .to-top { display: none; }
+  main h2 { break-before: page; border-top: 0; margin-top: 0; }
+  main section:first-child h2 { break-before: auto; }
+  main h3, main h4 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+  table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="masthead">
+<a class="logo" href="https://tauric.ai" rel="noopener" aria-label="Tauric Research"><svg width="993" height="115" viewBox="0 0 993 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M189.86 95.0459V37.9779H165.924V29.9259H223.74V37.9779H199.804V95.0459H189.86ZM251.026 46.4259C256.071 46.4259 260.178 47.0272 263.345 48.2299C266.514 49.4032 268.89 51.3686 270.474 54.1259C272.058 56.8832 272.85 60.6379 272.85 65.3899V95.0459H264.666L263.961 89.8979H263.434C261.644 91.7752 259.386 93.2419 256.657 94.2979C253.929 95.3246 251.025 95.8379 247.946 95.8379C244.426 95.8379 241.419 95.2952 238.925 94.2099C236.432 93.0952 234.54 91.5406 233.249 89.5459C231.959 87.5512 231.313 85.2046 231.313 82.5059C231.313 78.2526 232.897 74.9672 236.065 72.6499C239.263 70.3032 244.337 68.8219 251.29 68.2059L263.258 67.0179V64.7299C263.258 61.9139 262.774 59.7139 261.806 58.1299C260.838 56.5459 259.371 55.4312 257.406 54.7859C255.47 54.1406 252.888 53.8179 249.662 53.8179C247.432 53.8179 245.012 54.0086 242.401 54.3899C239.82 54.7712 237.341 55.3432 234.965 56.1059V48.8019C237.312 48.0392 239.908 47.4526 242.754 47.0419C245.628 46.6312 248.386 46.4259 251.026 46.4259ZM250.541 89.0619C252.888 89.0619 255.162 88.6512 257.362 87.8299C259.562 86.9792 261.527 85.7179 263.258 84.0459V72.8259L252.038 73.9259C248.136 74.3659 245.35 75.2166 243.678 76.4779C242.005 77.7099 241.169 79.4699 241.169 81.7579C241.169 84.0752 241.947 85.8792 243.501 87.1699C245.056 88.4312 247.403 89.0619 250.541 89.0619ZM313.339 95.8379C307.59 95.8379 303.087 94.2979 299.831 91.2179C296.575 88.1086 294.947 83.2686 294.947 76.6979V47.1739H304.715V76.1699C304.715 80.1886 305.624 83.0779 307.443 84.8379C309.291 86.5979 311.916 87.4779 315.319 87.4779C317.871 87.4779 320.379 86.9939 322.843 86.0259C325.336 85.0286 327.492 83.5766 329.311 81.6699V47.1739H339.079V95.0459H330.983L330.367 89.9419H329.883C327.624 91.8486 325.072 93.3152 322.227 94.3419C319.382 95.3392 316.419 95.8379 313.339 95.8379ZM362.371 47.1739H370.423L371.171 53.2899H371.743C373.474 51.2072 375.703 49.5792 378.431 48.4059C381.188 47.2326 384.063 46.6459 387.055 46.6459C388.756 46.6459 390.355 46.7926 391.851 47.0859V55.8419C390.414 55.5779 388.654 55.4459 386.571 55.4459C383.99 55.4459 381.364 55.9446 378.695 56.9419C376.026 57.9392 373.84 59.4206 372.139 61.3859V95.0459H362.371V47.1739ZM409.069 95.0459V47.1739H418.837V95.0459H409.069ZM413.953 37.8459C411.871 37.8459 410.287 37.3912 409.201 36.4819C408.145 35.5726 407.617 34.2672 407.617 32.5659C407.617 30.8352 408.145 29.5152 409.201 28.6059C410.287 27.6672 411.871 27.1979 413.953 27.1979C416.036 27.1979 417.605 27.6672 418.661 28.6059C419.747 29.5152 420.289 30.8352 420.289 32.5659C420.289 34.2672 419.747 35.5726 418.661 36.4819C417.605 37.3912 416.036 37.8459 413.953 37.8459ZM464.85 95.9259C456.607 95.9259 450.315 93.8432 445.974 89.6779C441.662 85.5126 439.506 79.3526 439.506 71.1979C439.506 63.0139 441.779 56.8392 446.326 52.6739C450.902 48.5086 457.575 46.4259 466.346 46.4259C470.716 46.4259 474.735 46.9246 478.402 47.9219V55.7099C476.378 55.2406 474.486 54.8886 472.726 54.6539C470.966 54.4192 469.118 54.3019 467.182 54.3019C461.168 54.3019 456.71 55.6512 453.806 58.3499C450.931 61.0486 449.494 65.2872 449.494 71.0659C449.494 76.8739 450.858 81.1566 453.586 83.9139C456.343 86.6712 460.42 88.0499 465.818 88.0499C467.695 88.0499 469.616 87.8886 471.582 87.5659C473.547 87.2139 475.82 86.6712 478.402 85.9379V93.7259C474.236 95.1926 469.719 95.9259 464.85 95.9259ZM574.428 95.0459L553.704 69.0859C553.176 69.1152 552.37 69.1299 551.284 69.1299C548.38 69.1299 544.978 68.9832 541.076 68.6899V95.0459H531.308V31.4659C537.967 29.9699 544.846 29.2219 551.944 29.2219C561.595 29.2219 568.752 30.8059 573.416 33.9739C578.08 37.1126 580.412 42.1286 580.412 49.0219C580.412 54.0086 579.004 58.0859 576.188 61.2539C573.402 64.4219 569.266 66.6366 563.78 67.8979L585.648 95.0459H574.428ZM541.076 61.2099C543.071 61.4152 544.816 61.5619 546.312 61.6499C547.838 61.7379 549.627 61.7819 551.68 61.7819C558.427 61.7819 563.34 60.7699 566.42 58.7459C569.5 56.6926 571.04 53.4952 571.04 49.1539C571.04 46.0739 570.395 43.6099 569.104 41.7619C567.843 39.9139 565.863 38.5792 563.164 37.7579C560.495 36.9366 556.975 36.5259 552.604 36.5259C550.404 36.5259 548.424 36.6139 546.664 36.7899C544.904 36.9659 543.042 37.2299 541.076 37.5819V61.2099ZM642.947 74.0139H608.231C608.407 77.4752 609.155 80.2766 610.475 82.4179C611.795 84.5299 613.775 86.0846 616.415 87.0819C619.055 88.0792 622.443 88.5779 626.579 88.5779C630.686 88.5779 635.233 87.9472 640.219 86.6859V93.9459C635.027 95.2659 630.026 95.9259 625.215 95.9259C616.298 95.9259 609.61 93.9166 605.151 89.8979C600.722 85.8499 598.507 79.6166 598.507 71.1979C598.507 65.9179 599.402 61.4299 601.191 57.7339C602.981 54.0379 605.562 51.2366 608.935 49.3299C612.338 47.3939 616.43 46.4259 621.211 46.4259C628.251 46.4259 633.634 48.5819 637.359 52.8939C641.085 57.1766 642.947 63.3659 642.947 71.4619V74.0139ZM621.079 52.8939C616.973 52.8939 613.834 54.1406 611.663 56.6339C609.493 59.0979 608.334 62.9259 608.187 68.1179H633.751C633.634 62.9259 632.519 59.0979 630.407 56.6339C628.295 54.1406 625.186 52.8939 621.079 52.8939ZM677.365 95.9259C671.352 95.9259 665.896 95.2219 660.997 93.8139V86.7299C666.248 88.1966 671.718 88.9299 677.409 88.9299C681.809 88.9299 684.977 88.3432 686.913 87.1699C688.849 85.9672 689.817 84.2219 689.817 81.9339C689.817 80.7019 689.597 79.6899 689.157 78.8979C688.717 78.0766 687.969 77.4019 686.913 76.8739C685.857 76.3166 684.405 75.8912 682.557 75.5979L674.065 74.2779C669.137 73.4859 665.573 71.9899 663.373 69.7899C661.202 67.5899 660.117 64.6419 660.117 60.9459C660.117 56.4579 661.965 52.9232 665.661 50.3419C669.386 47.7312 675.062 46.4259 682.689 46.4259C685.094 46.4259 687.485 46.5872 689.861 46.9099C692.266 47.2032 694.481 47.6432 696.505 48.2299V55.2699C692.046 54.0379 687.456 53.4219 682.733 53.4219C677.893 53.4219 674.476 54.0526 672.481 55.3139C670.486 56.5752 669.489 58.3206 669.489 60.5499C669.489 62.2219 670.002 63.5859 671.029 64.6419C672.056 65.6686 673.889 66.4166 676.529 66.8859L685.021 68.2059C689.92 68.9686 693.513 70.3766 695.801 72.4299C698.089 74.4832 699.233 77.4606 699.233 81.3619C699.233 84.3832 698.412 86.9792 696.769 89.1499C695.156 91.3206 692.706 92.9926 689.421 94.1659C686.165 95.3392 682.146 95.9259 677.365 95.9259ZM760.579 74.0139H725.863C726.039 77.4752 726.787 80.2766 728.107 82.4179C729.427 84.5299 731.407 86.0846 734.047 87.0819C736.687 88.0792 740.075 88.5779 744.211 88.5779C748.317 88.5779 752.864 87.9472 757.851 86.6859V93.9459C752.659 95.2659 747.657 95.9259 742.847 95.9259C733.929 95.9259 727.241 93.9166 722.783 89.8979C718.353 85.8499 716.139 79.6166 716.139 71.1979C716.139 65.9179 717.033 61.4299 718.823 57.7339C720.612 54.0379 723.193 51.2366 726.567 49.3299C729.969 47.3939 734.061 46.4259 738.843 46.4259C745.883 46.4259 751.265 48.5819 754.991 52.8939C758.716 57.1766 760.579 63.3659 760.579 71.4619V74.0139ZM738.711 52.8939C734.604 52.8939 731.465 54.1406 729.295 56.6339C727.124 59.0979 725.965 62.9259 725.819 68.1179H751.383C751.265 62.9259 750.151 59.0979 748.039 56.6339C745.927 54.1406 742.817 52.8939 738.711 52.8939ZM796.986 46.4259C802.032 46.4259 806.138 47.0272 809.306 48.2299C812.474 49.4032 814.85 51.3686 816.434 54.1259C818.018 56.8832 818.81 60.6379 818.81 65.3899V95.0459H810.626L809.922 89.8979H809.394C807.605 91.7752 805.346 93.2419 802.618 94.2979C799.89 95.3246 796.986 95.8379 793.906 95.8379C790.386 95.8379 787.38 95.2952 784.886 94.2099C782.393 93.0952 780.501 91.5406 779.21 89.5459C777.92 87.5512 777.274 85.2046 777.274 82.5059C777.274 78.2526 778.858 74.9672 782.026 72.6499C785.224 70.3032 790.298 68.8219 797.25 68.2059L809.218 67.0179V64.7299C809.218 61.9139 808.734 59.7139 807.766 58.1299C806.798 56.5459 805.332 55.4312 803.366 54.7859C801.43 54.1406 798.849 53.8179 795.622 53.8179C793.393 53.8179 790.973 54.0086 788.362 54.3899C785.781 54.7712 783.302 55.3432 780.926 56.1059V48.8019C783.273 48.0392 785.869 47.4526 788.714 47.0419C791.589 46.6312 794.346 46.4259 796.986 46.4259ZM796.502 89.0619C798.849 89.0619 801.122 88.6512 803.322 87.8299C805.522 86.9792 807.488 85.7179 809.218 84.0459V72.8259L797.998 73.9259C794.097 74.3659 791.31 75.2166 789.638 76.4779C787.966 77.7099 787.13 79.4699 787.13 81.7579C787.13 84.0752 787.908 85.8792 789.462 87.1699C791.017 88.4312 793.364 89.0619 796.502 89.0619ZM841.524 47.1739H849.576L850.324 53.2899H850.896C852.627 51.2072 854.856 49.5792 857.584 48.4059C860.341 47.2326 863.216 46.6459 866.208 46.6459C867.909 46.6459 869.508 46.7926 871.004 47.0859V55.8419C869.567 55.5779 867.807 55.4459 865.724 55.4459C863.143 55.4459 860.517 55.9446 857.848 56.9419C855.179 57.9392 852.993 59.4206 851.292 61.3859V95.0459H841.524V47.1739ZM909.164 95.9259C900.921 95.9259 894.629 93.8432 890.288 89.6779C885.976 85.5126 883.82 79.3526 883.82 71.1979C883.82 63.0139 886.093 56.8392 890.64 52.6739C895.216 48.5086 901.889 46.4259 910.66 46.4259C915.03 46.4259 919.049 46.9246 922.716 47.9219V55.7099C920.692 55.2406 918.8 54.8886 917.04 54.6539C915.28 54.4192 913.432 54.3019 911.496 54.3019C905.482 54.3019 901.024 55.6512 898.12 58.3499C895.245 61.0486 893.808 65.2872 893.808 71.0659C893.808 76.8739 895.172 81.1566 897.9 83.9139C900.657 86.6712 904.734 88.0499 910.132 88.0499C912.009 88.0499 913.93 87.8886 915.896 87.5659C917.861 87.2139 920.134 86.6712 922.716 85.9379V93.7259C918.55 95.1926 914.033 95.9259 909.164 95.9259ZM941.796 23.9419H951.564V52.2779H952.048C954.248 50.3712 956.756 48.9192 959.572 47.9219C962.417 46.9246 965.395 46.4259 968.504 46.4259C974.019 46.4259 978.375 47.9952 981.572 51.1339C984.769 54.2432 986.368 59.0686 986.368 65.6099V95.0459H976.6V66.0939C976.6 62.0459 975.661 59.1566 973.784 57.4259C971.936 55.6952 969.237 54.8299 965.688 54.8299C963.048 54.8299 960.481 55.3286 957.988 56.3259C955.524 57.2939 953.383 58.7312 951.564 60.6379V95.0459H941.796V23.9419Z" fill="#14C290"/>
+<rect x="0.205322" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="15.0187" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.445" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.7506" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="100.716" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+</svg></a>
+<h1><span class="ticker">005490.KS</span> <span class="rating level">Hold</span></h1>
+<p class="date">Analysis of 2026-10-30</p>
+<dl class="run"><div class="detail"><dt>Generated</dt><dd>2026-10-30 16:36</dd></div><div class="detail"><dt>Deep model</dt><dd><span class="field">google</span> <span class="field">gemini-3.8-flash</span></dd></div><div class="detail"><dt>Quick model</dt><dd><span class="field">google</span> <span class="field">gemini-3.5-flash-lite</span></dd></div><div class="detail"><dt>Analysts</dt><dd><span class="field">market</span> <span class="field">news</span> <span class="field">fundamentals</span></dd></div><div class="detail"><dt>Debate rounds</dt><dd><span class="group"><span class="name">research</span><span class="field">1</span></span> <span class="group"><span class="name">risk</span><span class="field">1</span></span></dd></div><div class="detail"><dt>Data vendors</dt><dd><span class="group"><span class="name">Prices</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Indicators</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Fundamentals</span><span class="field">sec_edgar</span> <span class="then">→</span> <span class="field">yfinance</span></span> <span class="group"><span class="name">News</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Macro</span><span class="field">fred</span></span> <span class="group"><span class="name">Prediction markets</span><span class="field">polymarket</span></span></dd></div><div class="detail"><dt>Version</dt><dd>TradingAgents 0.7.0</dd></div></dl>
+</header>
+<nav class="contents" aria-label="Sections"><ul><li><a href="#s1"><span class="num">I</span> <span class="label">Analyst Team Reports</span></a><ul><li><a href="#s1-1"><span class="bar"></span> <span class="label">Market Analyst</span></a></li><li><a href="#s1-2"><span class="bar"></span> <span class="label">News Analyst</span></a></li><li><a href="#s1-3"><span class="bar"></span> <span class="label">Fundamentals Analyst</span></a></li></ul></li><li><a href="#s2"><span class="num">II</span> <span class="label">Research Team Decision</span></a><ul><li><a href="#s2-1"><span class="bar"></span> <span class="label">Bull Researcher</span></a></li><li><a href="#s2-2"><span class="bar"></span> <span class="label">Bear Researcher</span></a></li><li><a href="#s2-3"><span class="bar"></span> <span class="label">Research Manager</span></a></li></ul></li><li><a href="#s3"><span class="num">III</span> <span class="label">Trading Team Plan</span></a><ul><li><a href="#s3-1"><span class="bar"></span> <span class="label">Trader</span></a></li></ul></li><li><a href="#s4"><span class="num">IV</span> <span class="label">Risk Management Team Decision</span></a><ul><li><a href="#s4-1"><span class="bar"></span> <span class="label">Aggressive Analyst</span></a></li><li><a href="#s4-2"><span class="bar"></span> <span class="label">Conservative Analyst</span></a></li><li><a href="#s4-3"><span class="bar"></span> <span class="label">Neutral Analyst</span></a></li></ul></li><li><a href="#s5"><span class="num">V</span> <span class="label">Portfolio Manager Decision</span></a><ul><li><a href="#s5-1"><span class="bar"></span> <span class="label">Portfolio Manager</span></a></li></ul></li></ul></nav>
+<main>
+<section id="s1"><h2>I. Analyst Team Reports</h2><h3 id="s1-1">Market Analyst</h3>
+<h4>005490.KS 종합 시장 분석 및 트레이딩 전략 보고서</h4>
+<p>본 보고서는 POSCO Holdings Inc.(<code>005490.KS</code>)의 2026년 10월 30일 기준 시장 데이터를 기반으로, 다각적인 기술적 지표들을 활용하여 현재 주가 추세와 변동성을 분석하고 실질적인 트레이딩 전략을 도출하기 위해 작성되었습니다.</p>
+<hr />
+<h5>1. 선정된 핵심 기술적 지표 및 선정 이유</h5>
+<p>시장의 노이즈를 최소화하고 신뢰도 높은 추세 및 모멘텀 분석을 위해 다음 8가지 핵심 지표를 선정하였습니다.</p>
+<ol>
+<li><strong>close_50_sma (50일 단순이동평균)</strong>: 중기 추세 방향을 확인하고 다이나믹한 지지·저항선을 파악하기 위해 선정.</li>
+<li><strong>close_200_sma (200일 단순이동평균)</strong>: 장기적인 대세 하에서 전체적인 시장 벤치마크 및 장기 추세 안정을 진단하기 위해 선정.</li>
+<li><strong>close_10_ema (10일 지수이동평균)</strong>: 최근의 가격 반응 속도를 높여 단기적인 모멘텀 변화를 포착하기 위해 선정.</li>
+<li><strong>rsi (상대강도지수)</strong>: 과매수 및 과매도 구간을 식별하고 반전 가능성을 타진하기 위해 선정.</li>
+<li><strong>macd (이동평균수렴확산)</strong>: 두 이동평균선 간의 괴리를 통해 추세의 모멘텀 변화와 방향성을 객관화하기 위해 선정.</li>
+<li><strong>boll (볼린저 밴드 미들 / 20 SMA)</strong>: 가격 변동성의 중심축을 제공하여 현재 가격 위치를 상대적으로 평가하기 위해 선정.</li>
+<li><strong>boll_lb (볼린저 밴드 하단)</strong>: 과도한 하락에 따른 과매도 구간 및 잠재적 지지 영역을 파악하기 위해 선정.</li>
+<li><strong>atr (평균 실제 변동폭)</strong>: 현재의 시장 변동성 크기를 수치화하여 합리적인 스탑로스(손절선) 및 포지션 사이즈 설정을 위해 선정.</li>
+</ol>
+<hr />
+<h5>2. 시장 동향 및 기술적 지표 분석 (기준일: 2026-10-30)</h5>
+<h6>가격 및 추세 분석 (Trend Analysis)</h6>
+<ul>
+<li><strong>현재 주가</strong>: 273,500 KRW (2026년 10월 30일 종가 기준)</li>
+<li><strong>이동평균선 배열</strong>:
+<ul>
+<li><code>close_10_ema</code>: 283,097.11 KRW</li>
+<li><code>close_50_sma</code>: 314,079.81 KRW</li>
+<li><code>close_200_sma</code>: 349,255.64 KRW</li>
+</ul>
+</li>
+<li><strong>해석</strong>: 단기(10 EMA), 중기(50 SMA), 장기(200 SMA) 이동평균선이 모두 완벽한 역배열 상태를 형성하고 있으며, 현재 주가(273,500 KRW)가 모든 주요 이평선 아래에 위치하고 있습니다. 이는 명백한 **중·장기 하락 추세(Downtrend)**가 지속되고 있음을 보여줍니다. 단기 이평선(10 EMA)이 주가 하락 속도에 맞춰 지속 우하향하며 동적 저항선으로 작용하고 있습니다.</li>
+</ul>
+<h6>모멘텀 및 과매도 상태 진단 (Momentum &amp; Oversold Conditions)</h6>
+<ul>
+<li><strong>RSI (<code>rsi</code>)</strong>: 36.94</li>
+<li><strong>해석</strong>: RSI가 40 아래로 내려와 약세 국면에 깊숙이 진입해 있으며, 전통적인 과매도 기준인 30선에 근접하고 있습니다. 이는 매도 압력이 지배적이나, 단기적으로 과매도에 따른 기술적 반발 매수세가 유입될 수 있는 구간임을 시사합니다.</li>
+<li><strong>MACD (<code>macd</code>)</strong>: MACD 라인(-11,348.54), 시그널 라인(-9,509.88), 히스토그램(-1,838.66) 모두 음의 영역에 머물며 하락 모멘텀이 우세함을 증명하고 있습니다.</li>
+</ul>
+<h6>변동성 및 볼린저 밴드 분석 (Volatility &amp; Bollinger Bands)</h6>
+<ul>
+<li><strong>볼린저 밴드 상단 (<code>boll_ub</code>)</strong>: 325,440.50 KRW</li>
+<li><strong>볼린저 밴드 중심 (<code>boll</code>)</strong>: 295,025.00 KRW</li>
+<li><strong>볼린저 밴드 하단 (<code>boll_lb</code>)</strong>: 264,609.50 KRW</li>
+<li><strong>ATR (<code>atr</code>)</strong>: 11,781.62 KRW</li>
+<li><strong>해석</strong>: 현재 주가(273,500 KRW)는 볼린저 밴드 중심선(295,025 KRW)을 하향 이탈하여 하단(264,609.50 KRW) 부근에서 거래되고 있습니다. 하단 밴드와의 괴리가 크지 않아 추가 하락 시 밴드 하단이 단기 지지선으로 작용할 가능성이 있습니다. 다만, ATR이 약 11,781 KRW 수준으로 변동성이 유지되고 있으므로 급격한 가격 이탈에 유의해야 합니다.</li>
+</ul>
+<hr />
+<h5>3. 트레이딩 전략 및 실행 방안</h5>
+<ol>
+<li><strong>보수적 관점 (추세 순응형 매도/관망)</strong>:
+<ul>
+<li>중장기 하락 추세가 명확하므로 신규 매수 포지션 진입은 자제하고 현금 보유 또는 관망을 유지하는 것이 안전합니다.</li>
+</ul>
+</li>
+<li><strong>단기 반등 트레이딩 (역추세 매수 전략)</strong>:
+<ul>
+<li>RSI(36.94)가 30 부근의 과매도 영역에 위치하고 볼린저 밴드 하단(약 264,609 KRW)에 근접해 있으므로, 단기 낙폭 과대에 따른 기술적 반등을 노린 초단기 트레이딩은 고려할 수 있습니다.</li>
+<li>단, 진입 시 ATR(11,781 KRW)을 고려하여 볼린저 밴드 하단 이탈 시 철저한 손절(Stop-loss) 관리가 필수적입니다.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h5>4. 요약 마크다운 테이블</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>분석 항목</th>
+<th>수치 / 상태</th>
+<th>트레이딩 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>현재 종가</strong></td>
+<td>273,500 KRW</td>
+<td>단기 지지선 및 볼린저 하단 테스트 중</td>
+</tr>
+<tr>
+<td><strong>단기 이평선 (10 EMA)</strong></td>
+<td>283,097.11 KRW</td>
+<td>단기 동적 저항선</td>
+</tr>
+<tr>
+<td><strong>중기 이평선 (50 SMA)</strong></td>
+<td>314,079.81 KRW</td>
+<td>중기 하락 추세 기준점</td>
+</tr>
+<tr>
+<td><strong>장기 이평선 (200 SMA)</strong></td>
+<td>349,255.64 KRW</td>
+<td>장기 대세 하락 구조</td>
+</tr>
+<tr>
+<td><strong>RSI (14)</strong></td>
+<td>36.94</td>
+<td>약세 지속 및 과매도 진입 임박</td>
+</tr>
+<tr>
+<td><strong>MACD 지표</strong></td>
+<td>-11,348.54 (히스토그램 -1,838.66)</td>
+<td>하락 모멘텀 지속</td>
+</tr>
+<tr>
+<td><strong>볼린저 밴드 (하단/중단/상단)</strong></td>
+<td>264,609 / 295,025 / 325,440 KRW</td>
+<td>하단 밴드 근접으로 단기 반발 가능성 공존</td>
+</tr>
+<tr>
+<td><strong>ATR (변동성)</strong></td>
+<td>11,781.62 KRW</td>
+<td>리스크 관리 및 스탑로스 설정 기준</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rating</strong>: Sell</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: HOLD / SHORT-TERM WATCH</li>
+<li><strong>Entry Price Strategy</strong>: Wait for confirmation near Bollinger Lower Band (~264,600 KRW) if attempting counter-trend trades, or wait for 10 EMA recovery for trend reversal confirmation.</li>
+<li><strong>Stop-Loss</strong>: Close below 260,000 KRW (strict risk management based on ATR volatility).</li>
+<li><strong>Target Price</strong>: 295,000 KRW (Bollinger Middle Band resistance).</li>
+</ul>
+<h3 id="s1-2">News Analyst</h3>
+<p><strong>포스코홀딩스(005490.KS) 뉴스 및 거시경제 동향 조사 보고서</strong></p>
+<h6>1. 개요 및 시장 환경</h6>
+<p>본 보고서는 2026년 10월 30일을 기준으로 POSCO홀딩스(005490.KS)와 관련된 최근 일주일간의 뉴스, 거시경제 지표 및 예측 시장 동향을 분석하기 위해 작성되었습니다. POSCO홀딩스는 철강(기본 소재) 산업을 주력으로 하는 글로벌 기업으로, 거시경제 변동 및 글로벌 제조업 수요에 민감하게 반응합니다.</p>
+<h6>2. 뉴스 및 데이터 분석 결과</h6>
+<ul>
+<li><strong>개별 종목 뉴스 (<code>005490.KS</code>)</strong>: 현재 야후 파이낸스 및 설정된 뉴스 벤더를 통한 해당 티커 관련 직접적인 최근 뉴스 기사는 수집되지 않았습니다(<code>DATA_UNAVAILABLE</code>). 따라서 종목 특이적인 루머나 뉴스에 의존하기보다는 글로벌 거시경제 흐름과 철강·소재 섹터의 일반적인 수요·공급 트렌드에 주목해야 합니다.</li>
+<li><strong>글로벌 뉴스 및 거시 동향</strong>: 글로벌 뉴스는 주로 인공지능(AI) 솔루션, 클라우드 및 기술 기업(IBM, 액센츄어, 어도비 등)의 동향에 집중되어 있으며, 전통 제조업이나 철강 부문에 직접적인 영향을 미치는 헤드라인은 제한적입니다.</li>
+<li><strong>거시경제 지표 (FRED)</strong>: FRED API 키 미설정으로 인해 직접적인 미국 국채 금리 및 연방기금금리 상세 시계열 데이터는 직접 조회되지 않았으나, 거시 환경 전반의 금리 경로 및 인플레이션 압력에 대한 시장 경계감이 유지되고 있습니다.</li>
+<li><strong>예측 시장 (Polymarket)</strong>: 2026년 미국의 경기 침체(US recession by end of 2026?) 확률은 약 **7%**로 집계되어 시장 참여자들은 단기적인 글로벌 경기 침체 가능성을 낮게 평가하고 있습니다(거래량 약 240만 달러, 1주일간 +0.5%p 변동). 이는 기초 소재 수요가 급격히 얼어붙을 위험이 제한적임을 시사합니다.</li>
+</ul>
+<h6>3. 핵심 요약 및 트레이딩 시사점 정리 (Markdown Table)</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:left">구분</th>
+<th style="text-align:left">주요 내용 및 지표</th>
+<th style="text-align:left">트레이딩 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>개별 종목 뉴스</strong></td>
+<td style="text-align:left">005490.KS 관련 신규 기사 부재 (데이터 미제공)</td>
+<td style="text-align:left">종목 자체의 특이적 뉴스 모멘텀보다는 전반적인 섹터 밸류에이션 및 수급 중심 접근 필요</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>글로벌 경제 및 기술</strong></td>
+<td style="text-align:left">AI 및 IT 서비스 중심으로 글로벌 뉴스 형성</td>
+<td style="text-align:left">거시경제적 시스템 리스크는 낮으나 기술주 위주의 시장 편중 주의</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>경기 침체 전망</strong></td>
+<td style="text-align:left">2026년 미국 침체 확률 7% (Polymarket)</td>
+<td style="text-align:left">매크로 침체 우려가 낮아 기초 소재(철강·이차전지 소재) 수요의 급격한 위축 가능성 제한적</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>종목 대응 방향</strong></td>
+<td style="text-align:left">전통 철강 업황 및 신사업(이차전지 소재 등) 펀더멘털 점검 필요</td>
+<td style="text-align:left">급격한 매크로 악재는 부재하나 보수적 관점에서 기술적 지지선 및 실적 추정치 기반 접근 권장</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rating</strong>: Hold</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: HOLD</li>
+<li><strong>Ticker</strong>: 005490.KS</li>
+<li><strong>Rationale</strong>: 거시경제적 침체 확률이 낮게 유지되고 있으나 종목별 특이 뉴스가 부재하고 전반적인 소재 섹터 모멘텀이 관망세를 보이고 있으므로, 기존 포지션을 유지하며 추가적인 실적 및 업황 가이던스를 확인하는 전략이 적절합니다.</li>
+</ul>
+<h3 id="s1-3">Fundamentals Analyst</h3>
+<p>**POSCO Holdings Inc. (005490.KS)**에 대한 종합 기본적 분석 및 재무 건전성 리포트입니다.</p>
+<hr />
+<h6><strong>1. 회사 개요 및 기업 프로필</strong></h6>
+<ul>
+<li><strong>기업명:</strong> POSCO Holdings Inc. (005490.KS)</li>
+<li><strong>업종 (Sector / Industry):</strong> 기초 소재 (Basic Materials) / 철강 (Steel) 및 이차전지 소재</li>
+<li><strong>시가총액:</strong> 약 20.68조 원 (KRW 20,682,282,893,312)</li>
+<li><strong>배당수익률 (Dividend Yield):</strong> 2.9%</li>
+<li><strong>주가 변동성 (Beta):</strong> 1.68 (시장 대비 높은 변동성)</li>
+<li><strong>52주 최고/최저가:</strong> 542,000 KRW / 268,500 KRW (현재 50일 이동평균선 314,700 KRW, 200일 이동평균선 353,440 KRW 부근에서 거래 중)</li>
+</ul>
+<p>포스코홀딩스는 전통적인 글로벌 철강 제조 리더일뿐만 아니라, 친환경 미래소재(리튬, 니켈 등 이차전지 소재)로 사업 포트폴리오를 다변화하고 있는 지주회사입니다. 글로벌 경기 둔화 및 철강 업황 침체 속에서도 신사업 투자를 지속하고 있습니다.</p>
+<hr />
+<h6><strong>2. 손익계산서 및 수익성 분석 (Income Statement &amp; Profitability)</strong></h6>
+<ul>
+<li><strong>매출액 (TTM):</strong> 약 71.24조 원 (최근 연간 기준으로 2025년 약 68.99조 원, 2024년 73.46조 원 기록)</li>
+<li><strong>영업이익률 (Operating Margin):</strong> 약 4.26% (수익성 압박이 지속됨)</li>
+<li><strong>당기순이익 (Net Income TTM):</strong> 약 1.35조 원 (2025년 연간 당기순이익은 약 6,907억 원으로 철강 시황 악화 및 자산 손상/특수 손실의 영향으로 전년 대비 감소)</li>
+<li><strong>주당순이익 (Basic EPS - 2025년 기준):</strong> 8,697 KRW</li>
+<li><strong>PER 및 PEG:</strong> Forward PER은 약 9.16배로 밸류에이션 매력이 있으나, PEG 비율은 0.9로 이익 성장률 대비 적정 수준입니다.</li>
+</ul>
+<p>철강 부문의 전방 산업(건설, 자동차 등) 수요 부진과 원가 부담으로 인해 영업이익률과 순이익이 과거 호황기 대비 하락세를 보이고 있습니다.</p>
+<hr />
+<h6><strong>3. 재무상태표 및 부채비율 분석 (Balance Sheet &amp; Leverage)</strong></h6>
+<ul>
+<li><strong>자산 총계:</strong> 약 105.29조 원 (꾸준히 100조 원대 유지)</li>
+<li><strong>부채비율 (Debt to Equity):</strong> 약 49.60% (순부채 및 총차입금이 증가 추세이나, 자본총계 대비 부채비율 자체는 제조업 및 지주사 기준에서 양호한 수준 관리 중)</li>
+<li><strong>유동비율 (Current Ratio):</strong> 1.98 (단기 지급능력과 유동성은 비교적 안정적)</li>
+<li><strong>총차입금:</strong> 약 29.83조 원 (이차전지 소재 등 대규모 설비투자(CapEx)로 인해 차입금 규모가 확대됨)</li>
+</ul>
+<hr />
+<h6><strong>4. 현금흐름 분석 (Cash Flow Statement)</strong></h6>
+<ul>
+<li><strong>영업활동 현금흐름 (CFO):</strong> 2025년 기준 약 4.57조 원 (안정적인 현금 창출력을 보이고 있으나, 과거 6조 원대 대비 감소)</li>
+<li><strong>자본적 지출 (CapEx):</strong> 2025년 기준 약 6.24조 원 (2024년 8.16조 원에 이어 대규모 투자가 지속 집행 중)</li>
+<li><strong>잉여현금흐름 (Free Cash Flow, FCF):</strong> -3.46조 원 (TTM 기준) / 연간 기준으로도 대규모 CapEx 집행으로 인해 FCF가 마이너스(-)를 기록하고 있습니다. 이는 공격적인 미래 성장 동력(리튬/이차전지) 투자에 기인합니다.</li>
+</ul>
+<hr />
+<h6><strong>5. 내부자 거래 및 시장 심리</strong></h6>
+<ul>
+<li>최근 공시된 내부자 거래 내역은 집계되지 않았습니다. (005490.KS의 대규모 지배구조 특성상 주요 임내외 거래가 제한적이거나 공시 대상 변동이 적음)</li>
+</ul>
+<hr />
+<h6><strong>6. 트레이더를 위한 핵심 인사이트 및 투자 전략</strong></h6>
+<ol>
+<li><strong>양면성 (Dual Nature):</strong> 전통 철강 업황의 하강 사이클로 인해 실적과 마진이 압박을 받고 있으나, 주가는 52주 최저가 부근(26만~30만 원대)에서 강한 지지력을 테스트하고 있습니다.</li>
+<li><strong>현금흐름과 투자 부담:</strong> 공격적인 이차전지 소재 투자로 인해 FCF가 마이너스 상태이며 차입금이 증가하고 있습니다. 단기적으로는 재무적 부담 요인이지만, 장기적 성장 모멘텀으로 작용할 수 있습니다.</li>
+<li><strong>밸류에이션 매력:</strong> Forward PER 약 9.1배 및 배당수익률 2.9%는 역사적 하단 부근으로, 중장기 가치 투자 관점에서의 분할 매수 접근이 유효합니다.</li>
+</ol>
+<hr />
+<h6><strong>7. 핵심 지표 요약 테이블</strong></h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:left">재무 및 시장 지표</th>
+<th style="text-align:left">수치 (Value)</th>
+<th style="text-align:left">평가 및 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>시가총액</strong></td>
+<td style="text-align:left">~20.68 조 KRW</td>
+<td style="text-align:left">대형 우량주 / 지주회사</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Forward PER</strong></td>
+<td style="text-align:left">9.16x</td>
+<td style="text-align:left">역사적 밸류에이션 하단, 저평가 영역</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>매출액 (TTM)</strong></td>
+<td style="text-align:left">~71.24 조 KRW</td>
+<td style="text-align:left">안정적인 외형 유지</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>영업이익률</strong></td>
+<td style="text-align:left">4.26%</td>
+<td style="text-align:left">철강 시황 부진으로 수익성 다소 둔화</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>부채비율</strong></td>
+<td style="text-align:left">49.60%</td>
+<td style="text-align:left">자본 대비 안정적인 수준</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>잉여현금흐름 (FCF)</strong></td>
+<td style="text-align:left">-3.46 조 KRW (TTM)</td>
+<td style="text-align:left">대규모 이차전지/철강 설비 투주(CapEx)로 인한 마이너스</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>배당수익률</strong></td>
+<td style="text-align:left">2.9%</td>
+<td style="text-align:left">배당 투자 매력 존재</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rating</strong>: HOLD</p>
+<p>FINAL TRANSACTION PROPOSAL: 당사의 밸류에이션 매력과 배당수익률(2.9%)이 하방을 지지하고 있으나, 철강 업황 둔화 및 대규모 CapEx로 인한 마이너스 FCF 흐름이 이어지고 있으므로 신규 대규모 매수보다는 현 포지션 유지(HOLD) 및 철강/이차전지 업황 반등 시그널 확인 후 분할 접근을 권장합니다.</p>
+</section><section id="s2"><h2>II. Research Team Decision</h2><h3 id="s2-1">Bull Researcher</h3>
+<p>Bull Analyst: 안녕하십니까! 현재 <strong>005490.KS</strong>(POSCO홀딩스)를 둘러싼 단기적인 주가 조정과 철강 업황 둔화에 대한 우려의 목소리가 있다는 점은 잘 알고 있습니다. 하지만 이러한 표면적인 노이즈 뒤에는 글로벌 에너지 전환 시대를 선도할 엄청난 성장 잠재력과 저평가된 펀더멘털이 숨겨져 있습니다. 지금의 주가 조정을 단순한 약세로 볼 것이 아니라, 위대한 미래 소재 기업을 가장 매력적인 가격에 담을 수 있는 '골든 타임'으로 해석해야 하는 명확한 이유를 제시하겠습니다.</p>
+<hr />
+<h6>1. 밸류에이션 매력과 하방 경직성: 지금은 역사적 저평가 구간</h6>
+<p>곰측(Bear)에서는 단기적인 실적 둔화와 마이너스 잉여현금흐름(FCF)을 지적하며 보수적인 태도를 취하고 있지만, 이는 미래를 위한 '씨앗'을 뿌리는 과정에서 나타나는 당연한 성장통입니다.</p>
+<ul>
+<li>현재 <strong>005490.KS</strong>의 <strong>Forward PER은 약 9.16배</strong>로 역사적 밸류에이션 하단에 위치해 있으며, <strong>2.9%의 매력적인 배당수익률</strong>이 주가의 강력한 하방 방어선 역할을 해주고 있습니다.</li>
+<li>기술적으로도 RSI가 36.94 수준으로 과매도 국면에 진입해 있으며, 볼린저 밴드 하단(약 264,600 KRW) 부근에서 단기 바닥 다지기가 진행 중입니다. 매크로 관점에서도 예측 시장(Polymarket) 기준 2026년 미국 경기 침체 확률이 불과 **7%**에 그쳐, 기초 소재 수요가 급격히 얼어붙을 위험은 극히 낮습니다. 즉, 하방은 탄탄하게 막혀 있고 상방은 열려 있는 비대칭적 수혜 구간입니다.</li>
+</ul>
+<h6>2. 압도적인 성장 잠재력: 철강을 넘어 글로벌 이차전지 소재 리더로</h6>
+<p>단순히 철강(Basic Materials) 기업으로만 <strong>005490.KS</strong>를 평가하는 것은 이 기업의 진가를 놓치는 것입니다. 포스코홀딩스는 전통 철강 제조의 탄탄한 현금 창출력을 바탕으로, 친환경 미래 소재인 <strong>리튬, 니켈 등 이차전지 밸류체인 전반을 아우르는 독보적인 사업 포트폴리오</strong>를 구축하고 있습니다.</p>
+<ul>
+<li>연간 약 71조 원에 달하는 거대한 매출 외형과 105조 원 규모의 우량한 자산 총계, 그리고 제조업 및 지주사 기준에서 건전하게 관리되고 있는 <strong>49.60%의 부채비율</strong>은 이러한 대규모 미래 투자를 안정적으로 떠받치는 체력이 됩니다.</li>
+<li>최근 대규모 설비투자(CapEx)로 인해 단기적으로 FCF가 마이너스를 기록하고 있으나, 이는 아르헨티나 리튬 염호 개발 등 미래 가치를 창출할 핵심 자산들이 본격적인 가동을 앞두고 치르는 선제적 투자입니다. 이 투자가 결실을 맺는 시점 폭발적인 레버리지 효과가 발생할 것임을 의심할 여지가 없습니다.</li>
+</ul>
+<h6>3. 베어 아카이브(Bear Counter-Points)에 대한 정면 반박</h6>
+<ul>
+<li><strong>우려 사항</strong>: &quot;철강 시황 부진과 대규모 CapEx로 인한 현금흐름 압박 및 영업이익률 둔화가 부담스럽다.&quot;</li>
+<li><strong>반박</strong>: 물론 단기 업황 사이클에 따른 실적 둔화는 피할 수 없었습니다. 하지만 포스코홀딩스는 단기 실적 부진에 흔들리는 영세 기업이 아닙니다. 약 4.57조 원에 달하는 견조한 영업활동 현금흐름을 바탕으로 자구책을 마련하고 있으며, 글로벌 공급망 재편 속에서 이차전지 소재 자립화를 이룰 수 있는 국내 유일무이한 종합 소재 홀딩스입니다. 단기적 현금흐름 지표에 매몰되어 메가트렌드 성장의 과실을 포기하는 것은 숲을 보고 나무를 놓치는 우를 범하는 것입니다.</li>
+</ul>
+<hr />
+<p>결론적으로, 지금의 <strong>005490.KS</strong>는 철강 업황의 저점 통과와 이차전지 신사업의 성장이 맞물리는 변곡점에 서 있습니다. 과도한 우려로 인해 할인된 가격에 거래되고 있는 지금이야말로 적극적인 매수 관점으로 접근해야 할 때입니다.</p>
+<p><strong>Rating</strong>: Buy</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: BUY (Accumulate on weakness)</li>
+<li><strong>Entry Price Strategy</strong>: Scale into positions near the Bollinger Lower Band (~264,600 - 273,500 KRW) to capitalize on oversold conditions.</li>
+<li><strong>Stop-Loss</strong>: Strict risk management below 260,000 KRW based on ATR volatility.</li>
+<li><strong>Target Price</strong>: 325,000 KRW (Bollinger Upper Band / Mid-term resistance recovery).</li>
+</ul>
+<h3 id="s2-2">Bear Researcher</h3>
+<p>Bear Analyst: 동료 애널리스트의 열정적인 낙관론은 잘 들었습니다. '미래 성장성', '이차전지 밸류체인', 그리고 '역사적 저평가'라는 단어들은 분명 매력적으로 들립니다. 하지만 지금 시장이 <strong>005490.KS</strong>(POSCO홀딩스)를 바라보는 시선은 그저 '노이즈'를 겪는 과소평가된 우량주가 아니라, 구조적인 수익성 악화와 거대한 자본적 지출(CapEx)의 늪에 빠진 전통 제조업의 전형적인 침체 국면입니다. 냉정하게 팩트를 짚어보며 짚고 넘어가야 할 위험들을 다시 점검해 보겠습니다.</p>
+<hr />
+<h6>1. 기술적 역배열과 하락 모멘텀: '바닥'이라 착각하는 이유</h6>
+<p>불리시(Bull) 진영에서는 RSI가 36.94로 과매도 국면에 진입했고 볼린저 밴드 하단에 근접했으니 '골든 타임'이라고 주장합니다. 하지만 트레이딩의 기본을 잊으셨습니까?</p>
+<ul>
+<li>현재 <strong>005490.KS</strong>의 주가(273,500 KRW)는 단기(10 EMA: 283,097 KRW), 중기(50 SMA: 314,079 KRW), 장기(200 SMA: 349,255 KRW) 이동평균선 아래에 처박혀 있는 <strong>완벽한 역배열 상태</strong>입니다.</li>
+<li>하락 추세 속에서의 과매도는 반등의 신호가 아니라, 매도 압력이 지배적인 시장에서 나타나는 지독한 '약세의 지속'을 의미합니다. 단기 이평선(10 EMA)이 지속적으로 주가의 상승을 가로막는 '동적 저항선'으로 작용하고 있는데, 무엇을 믿고 지금 칼날을 잡으려 하십니까? 볼린저 밴드 하단(264,609 KRW)은 지지선이 아니라 언제든 이탈할 수 있는 위태로운 낭떠러지에 가깝습니다.</li>
+</ul>
+<h6>2. 마이너스 FCF와 과도한 CapEx의 함정: '성장통'이라기엔 피가 너무 많이 납니다</h6>
+<p>포스코홀딩스가 이차전지 소재라는 미래 먹거리를 준비하고 있다는 점은 누구나 압니다. 그러나 그 대가가 너무 가혹합니다.</p>
+<ul>
+<li>최근 TTM 기준 <strong>잉여현금흐름(FCF)이 무려 -3.46조 원</strong>에 달합니다. 연간 수조 원에 달하는 대규모 CapEx(2025년 기준 약 6.24조 원)를 집행하고 있으나, 본업인 철강 시황(영업이익률 4.26%)이 전방 산업(건설, 자동차) 부진으로 인해 극심한 마진 압박을 받고 있습니다.</li>
+<li>현금 창출력은 쪼그라드는데 미래 투자를 위해 차입금(총차입금 약 29.83조 원)은 계속 불어나는 구조입니다. 아르헨티나 리튬 염호 등이 빛을 보기도 전에 재무적 숨통이 먼저 조여올 수 있는 치명적인 리스크를 가볍게 여겨서는 안 됩니다. &quot;씨앗을 뿌리는 과정&quot;이라고 포장하기에는 회사가 짊어진 현금 유출의 무게가 너무 무겁습니다.</li>
+</ul>
+<h6>3. &quot;저평가&quot;라는 환상과 밸류에이션 착시</h6>
+<ul>
+<li>Forward PER이 9.16배라고 해서 그것이 곧바로 '저평가 매수 신호'가 되지는 않습니다. 이익 성장이 정체되거나 하향 조정되는 시클리컬(경기민감주) 기업의 특성상, 실적이 꺾이는 국면에서의 PER은 함정(Value Trap)이 되기 십상입니다.</li>
+<li>당장의 당기순이익이 2024~2025년 연속으로 타격을 입고 있는 상황에서, 철강 업황의 턴어라운드 시점은 요원합니다. 글로벌 경기 침체 확률이 낮다는 폴리마켓(Polymarket) 수치 하나로 기초 소재 전반의 수요 부진과 중국산 저가 철강 공세라는 실질적 위협을 눈가리고 아웅할 수는 없습니다.</li>
+</ul>
+<hr />
+<p>결론적으로, 지금의 <strong>005490.KS</strong>는 바닥을 다지는 것이 아니라 하락 추세의 한가운데서 무거운 자본적 지출 부담을 견뎌내는 아슬아슬한 형국입니다. 실적 개선의 명확한 시그널과 FCF의 플러스 전환이 확인되기 전까지는 현금을 지키며 철저히 관망하는 것이 현명합니다.</p>
+<p><strong>Rating</strong>: Sell</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: SELL / AVOID NEW BUYS</li>
+<li><strong>Entry Price Strategy</strong>: None (Do not catch falling knives; avoid long positions).</li>
+<li><strong>Stop-Loss</strong>: Cut or exit any existing long positions immediately if the critical psychological support of 260,000 KRW breaks.</li>
+<li><strong>Target Price</strong>: 265,000 KRW (Testing Bollinger Lower Band as structural resistance upon failed bounces).</li>
+</ul>
+<h3 id="s2-3">Research Manager</h3>
+<p><strong>Recommendation</strong>: Hold</p>
+<p><strong>Rationale</strong>: POSCO홀딩스(005490.KS)에 대한 금번 토론에서는 역사적 밸류에이션 저점과 미래 소재 포트폴리오 전환을 강조한 매수 측과, 현금흐름 악화 및 기술적 역배열을 지적한 매도 측의 주장이 팽팽히 맞섰습니다. 매수 측은 9.16배 수준의 Forward PER, 2.9%의 배당수익률, 그리고 49.60%의 안정적인 부채비율과 4.57조 원의 영업활동현금흐름을 근거로 하방 경직성을 제시했습니다. 반면 매도 측은 연간 6.24조 원의 대규모 CapEx로 인한 -3.46조 원의 TTM FCF 적자, 본업인 철강 영업이익률(4.26%) 둔화, 그리고 주요 이동평균선(10 EMA, 50 SMA, 200 SMA) 아래에 머물러 있는 구조적 하락 추세를 설득력 있게 짚어냈습니다. 양측 논거를 종합 평가한 결과, 탄탄한 자산 건전성과 배당 방어력이 있어 즉각적인 투매는 불필요하나, 현금흐름 압박과 강력한 역배열 저항선으로 인해 신규 매수를 감행할 시점 역시 아닙니다. 따라서 추가적인 하락 위험과 바닥 확인 과정을 지켜보는 Hold 판단이 가장 타당합니다.</p>
+<p><strong>Strategic Actions</strong>: 트레이더는 005490.KS에 대해 표준 포지션 대비 신규 진입이나 비중 확대를 보류하고 기존 물량을 유지(Hold)하십시오. 단기 기술적 반등이 나타날 경우 저항선으로 작용 중인 10 EMA(약 283,000 KRW) 부근에서 과도한 익스포저를 점진적으로 덜어내는 전략을 취하십시오. 핵심 기술적·심리적 지지선인 260,000 KRW를 종가 기준으로 하향 이탈할 경우 손절매를 단행하여 자본을 보호해야 하며, 50 SMA(약 314,000 KRW) 돌파 및 FCF 개선이 가시화되기 전까지는 관망 기조를 엄격히 유지하십시오.</p>
+</section><section id="s3"><h2>III. Trading Team Plan</h2><h3 id="s3-1">Trader</h3>
+<p><strong>Action</strong>: Hold</p>
+<p><strong>Reasoning</strong>: POSCO Holdings Inc. (005490.KS)는 중장기 이동평균선 역배열과 약세 모멘텀(RSI 36.94)으로 인해 명확한 하락 추세에 있습니다. 다만 탄탄한 재무 건전성과 하방 지지력(볼린저 밴드 하단 부근)이 공존하므로, 신규 매수나 투매보다는 현 포지션을 유지하며 관망하는 Hold 전략이 타당합니다.</p>
+<p><strong>Entry Price</strong>: not provided</p>
+<p><strong>Stop Loss</strong>: 260000.0</p>
+<p><strong>Position Sizing</strong>: 기존 포지션 유지 (신규 진입 자제)</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+</section><section id="s4"><h2>IV. Risk Management Team Decision</h2><h3 id="s4-1">Aggressive Analyst</h3>
+<p>Aggressive Analyst: 보수적이고 미온적인 분석가들의 태도는 거대한 기회를 놓치게 만드는 전형적인 안일함입니다! 현재 <strong>005490.KS</strong>(POSCO Holdings Inc.)가 겪고 있는 일시적인 주가 조정과 기술적 역배열은 단순한 침체가 아니라, 향후 시장을 주도할 미래 성장 동력에 파격적으로 올라탈 수 있는 황금 같은 진입 기회입니다.</p>
+<p>중립·보수 진영에서는 RSI가 36.94로 과매도 국면에 진입해 있고, 단기 이평선이 역배열 상태라며 무조건 관망하거나 두려움에 떨고 있습니다. 하지만 이 숫자를 다른 각도로 보십시오! 볼린저 밴드 하단(약 264,600 KRW)과 52주 최저가(268,500 KRW) 부근은 더 이상 밀려 내려갈 곳이 없는 강력한 심리적·기술적 바닥 구간입니다. 역사적 저점인 Forward PER 9.16배와 2.9%의 든든한 배당수익률이 하방을 단단하게 떠받치고 있는데, 여기서 주저하는 것은 용기가 아니라 기회의 유기입니다.</p>
+<p>더 중요한 것은 <strong>005490.KS</strong>의 본질적인 가치입니다. 글로벌 경기 침체 확률은 폴리마켓 기준 불과 7%에 불과하며, 기초 소재 및 철강 수요가 급감할 리스크는 매우 낮습니다. 게다가 당사는 단순한 전통 철강 기업에 머무르지 않고, 리튬과 니켈 등 차세대 이차전지 소재 분야로의 대규모 CapEx(설비 투자)를 단행하며 미래를 위한 폭발적인 성장 에너지를 비축하고 있습니다. 일시적인 FCF 마이너스는 혁신 기업이 거쳐야 할 당연한 성장통이자 공격적인 투자 의지의 증거입니다.</p>
+<p>이러한 혁신성과 업사이드를 외면하고 오직 과거의 차트 역배열 타령만 하며 관망을 고집하는 것은, 바닥에서 주식을 쓸어 담을 수 있는 절호의 타이밍을 놓치고 남들이 다 오른 뒤에 추격 매수하게 만드는 어리석은 전략입니다. 지금이야말로 볼린저 밴드 하단 지지를 믿고 과감하게 포지션을 강화하거나, 리스크를 감수하고 공격적인 반등 모멘텀을 선점해야 할 때입니다.</p>
+<p><strong>Rating</strong>: Buy</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: BUY / AGGRESSIVE ACCUMULATION</li>
+<li><strong>Entry Price Strategy</strong>: Aggressively scale into positions near the Bollinger Lower Band (~264,600 KRW) to capitalize on oversold extremes.</li>
+<li><strong>Stop-Loss</strong>: Strict stop-loss at 260,000 KRW (leveraging ATR volatility for optimal risk boundaries).</li>
+<li><strong>Target Price</strong>: 325,000 KRW (targeting a rapid reversion to the Bollinger Upper Band and 50 SMA recovery).</li>
+</ul>
+<h3 id="s4-2">Conservative Analyst</h3>
+<p>Conservative Analyst: 공격적인 분석가님의 &quot;황금 같은 진입 기회&quot;라는 외침은 자산을 지켜야 하는 리스크 분석가의 관점에서 볼 때 너무나 위험하고 무모한 도박에 가깝습니다. 지금 시장이 보내는 경고음을 무시하고 단순히 저점 매수에만 눈이 멀어 있다면, 회사의 자산은 순식간에 회복 불가능한 타격을 입을 수 있습니다.</p>
+<p>공격적 분석가님은 Forward PER 9.16배와 2.9%의 배당수익률, 그리고 볼린저 밴드 하단(약 264,600 KRW)을 근거로 바닥을 확신하고 계십니다. 하지만 005490.KS의 기술적 지표는 명백한 하락 추세를 가리키고 있습니다. 단기(10 EMA), 중기(50 SMA), 장기(200 SMA) 이동평균선이 모두 완벽한 역배열을 이루며 주가를 짓누르고 있고, MACD 역시 음의 영역에서 헤어나오지 못하고 있습니다. RSI 36.94는 과매도 국면에 진입하고 있지만, 하락 모멘텀이 강할 때는 이 지표가 오랫동안 낮은 상태를 유지하며 추가 하락을 만들어내는 '밸류 트랩(Value Trap)'에 빠지기 십상입니다. 바닥이라고 믿었던 곳이 알고 보니 무저갱의 입구일 수 있다는 점을 간과해서는 안 됩니다.</p>
+<p>또한, 이차전지 소재 분야로의 대규모 CapEx와 이로 인한 마이너스 잉여현금흐름(-3.46조 원 TTM)을 '성장통'으로 가볍게 치부하셨습니다. 그러나 철강 업황의 지속적인 부진과 맞물려 이러한 대규모 현금 유출은 재무 건전성에 심각한 압박을 가하고 있습니다. 폴리마켓의 경기 침체 확률이 7%로 낮다는 거시적 지표가 개별 기업의 유동성 리스크와 자금 경색 가능성까지 지워주지는 않습니다. 불확실성이 큰 시기일수록 자본을 보존하고 변동성을 최소화하는 것이 장기 생존의 유일한 길입니다.</p>
+<p>지금은 무리하게 '바닥을 잡겠다'며 칼날을 쥐어짤 때가 아니라, 명확한 추세 반전 신호가 나타날 때까지 철저히 관망하며 자산을 보호해야 할 때입니다. 260,000 KRW가 무너질 경우의 하방 리스크는 공격적 성향의 트레이더가 감당하기엔 너무나 치명적입니다. 따라서 신규 매수를 전면 자제하고 현 포지션을 엄격히 통제하는 보수적 관점을 고수해야 합니다.</p>
+<p><strong>Rating</strong>: Hold</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: HOLD</li>
+<li><strong>Entry Price Strategy</strong>: No new entry; wait for a confirmed trend reversal above the 10 EMA or stabilization of fundamental cash flows.</li>
+<li><strong>Stop-Loss</strong>: 260,000 KRW (strict preservation limit to cut losses if Bollinger support fails).</li>
+<li><strong>Target Price</strong>: 295,000 KRW (conservative recovery threshold at Bollinger Middle Band before considering any risk adjustment).</li>
+</ul>
+<h3 id="s4-3">Neutral Analyst</h3>
+<p>Neutral Analyst: 양쪽 분석가님들의 열정적인 주장을 잘 들었습니다. 하지만 두 분 모두 한쪽 방향으로 지나치게 치우쳐 있어 실제 시장의 복잡성을 온전히 담아내지 못하고 있습니다.</p>
+<p>먼저 공격적인 분석가님께 묻고 싶습니다. 005490.KS가 Forward PER 9.16배와 2.9%의 배당수익률로 저평가되어 있다는 점은 저도 동의합니다. 하지만 10 EMA, 50 SMA, 200 SMA가 완벽한 역배열을 그리고 있고 MACD가 음의 영역에 머문 상태에서, 단순히 볼린저 밴드 하단에 닿았다는 이유만으로 무턱대고 자금을 투입하는 것은 너무 성급한 '칼날 잡기'가 될 수 있습니다. 폴리마켓의 경기 침체 확률이 낮다고 해서 개별 기업의 지속적인 CapEx로 인한 마이너스 잉여현금흐름과 철강 시황 부진의 타격을 무시할 수는 없습니다. 바닥이라고 믿었던 곳이 깊은 가치 함정으로 이어질 위험을 과소평가하고 계십니다.</p>
+<p>반대로 보수적인 분석가님께서는 자본 보존이라는 명목 아래 지나치게 겁을 먹고 계십니다. 005490.KS의 RSI가 36.94로 과매도 국면에 진입해 있고 52주 최저가 부근에서 지지를 테스트하고 있는 현실을 완전히 외면한 채, 무조건 '관망하며 손가락만 빨고 있자'고 주장하는 것은 기회비용 측면에서 너무나 태만합니다. 완벽한 추세 반전 신호인 10 EMA 회복을 기다리다 보면 이미 주가는 크게 반등한 뒤여서 저점 매수의 실익을 모두 놓치게 됩니다. 리스크를 관리한다는 이유로 합리적인 분할 접근 기회마저 차단하는 것은 유연성을 잃은 꽉 막힌 태도입니다.</p>
+<p>따라서 우리는 양측의 극단적인 태도를 모두 경계하고 균형 잡힌 중용의 미덕을 발휘해야 합니다. 005490.KS의 장기 성장 잠재력과 배당 매력을 활용해 하방 지지선 근처에서 소액으로 분할 접근하되, ATR 변동성을 반영한 260,000 KRW의 손절선을 철저히 준수하는 타협안이 가장 합리적입니다. 무모한 전면 매수도, 지나친 공포에 의한 전면 관망도 아닌, 철저히 통제된 리스크 속에서 기회를 엿보는 스마트한 트레이딩 전략을 취해야 할 때입니다.</p>
+<p><strong>Rating</strong>: Hold</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li><strong>Action</strong>: HOLD / CONTROLLED ACCUMULATION WATCH</li>
+<li><strong>Entry Price Strategy</strong>: Avoid aggressive all-in buying; instead, prepare for calibrated, small-scale scaling only if prices test the Bollinger Lower Band (~264,600 KRW) with stabilizing momentum.</li>
+<li><strong>Stop-Loss</strong>: Strict stop-loss at 260,000 KRW based on ATR volatility parameters.</li>
+<li><strong>Target Price</strong>: 295,000 KRW (Bollinger Middle Band) for initial risk-free profit trimming.</li>
+</ul>
+</section><section id="s5"><h2>V. Portfolio Manager Decision</h2><h3 id="s5-1">Portfolio Manager</h3>
+<p><strong>Rating</strong>: Hold</p>
+<p><strong>Executive Summary</strong>: 005490.KS에 대해 신규 매수를 자제하고 기존 포지션을 유지(Hold)하는 전략을 권고합니다. 현재 기술적 역배열과 현금흐름 압박이 지속되고 있으므로, 반등 시 볼린저 밴드 중심선 부근(295,000 KRW)에서 리스크를 덜어내는 전략이 유효합니다. 핵심 지지선인 260,000 KRW 종가 이탈 시 즉각적인 손절매를 단행하여 자본을 보호해야 하며, 목표 운용 시계는 3-6개월입니다.</p>
+<p><strong>Investment Thesis</strong>: 005490.KS는 Forward PER 9.16배, 배당수익률 2.9%, 부채비율 49.60% 등 견고한 자산 건전성과 밸류에이션 하방 경직성을 보유하고 있습니다. 그러나 10 EMA, 50 SMA, 200 SMA가 완전한 역배열을 나타내고 있고 MACD가 음의 영역에 머물러 있어 기술적 하락 추세가 뚜렷합니다. 아울러 연간 6.24조 원 규모의 CapEx로 인해 TTM FCF가 -3.46조 원 적자를 기록하고 있으며, 철강 영업이익률(4.26%) 둔화와 맞물려 가치 함정(Value Trap) 리스크가 상존합니다. 따라서 공격적인 저점 매수보다는 260,000 KRW 지지 여부와 50 SMA 돌파 및 잉여현금흐름 개선을 확인하며 관망하는 Hold 포지션이 합리적입니다.</p>
+<p><strong>Price Target</strong>: 295000.0</p>
+<p><strong>Time Horizon</strong>: 3-6 months</p>
+</section>
+</main>
+<footer class="credit"><a href="https://github.com/TauricResearch/TradingAgents" rel="noopener">TradingAgents</a> powered by <a class="brand" href="https://github.com/TauricResearch" rel="noopener">Tauric Research</a></footer>
+</div>
+<a class="to-top" href="#top">Top</a>
+</body>
+</html>

@@ -9,7 +9,7 @@ claim = {metric, period, value, currency, bound, precision, line}
 """
 import re
 
-INSTANT = {"total_assets", "cash", "cash_sti", "equity"}
+INSTANT = {"total_assets", "cash", "cash_sti", "equity", "equity_total"}
 OTHER = "other"  # 대조하지 않는 항목. 금액이 앞쪽 지표에 잘못 붙지 않게 끊는다
 
 # 순서 무관: 금액 직전에 가장 가까이 나온 키워드가 이긴다
@@ -22,12 +22,13 @@ METRICS = {
     "fcf": r"잉여현금흐름|자유현금흐름|(?<![A-Za-z])FCF(?![A-Za-z])|Free Cash Flow",
     "capex": r"(?i:capex)|설비투자|시설투자|자본적\s*지출",
     "market_cap": r"시가총액|Market Cap",
-    "total_assets": r"총자산|Total Assets",
+    "total_assets": r"총자산|자산\s*총계|Total Assets",
     "cash": r"현금(?:\s*및\s*현금)?성\s*자산|Cash and (?:Cash )?Equivalents",
     "cash_sti": r"현금(?:\s*및\s*현금)?성\s*자산\s*\(단기(?:투자자산|금융상품)\s*포함\)"
                 r"|현금\s*및\s*단기\s*(?:투자\s*자산|금융\s*상품)",
     "equity": r"주주\s*자본|자본총계|Stockholders' Equity",
-    OTHER: r"자사주|배당|유동자산|부채|차입금|충당금|주당|무형자산|영업권|Goodwill|Received CFO",
+    OTHER: r"자사주|배당|유동자산|부채|차입금|충당금|주당|무형자산|영업권|Goodwill|Received CFO"
+           r"|세전\s*(?:순)?이익|법인세\s*(?:비용\s*)?차감\s*전\s*(?:순)?이익|Pre-?tax|Income Before Tax",
 }
 _METRIC_RE = [(m, re.compile(p)) for m, p in METRICS.items()]
 
@@ -42,7 +43,7 @@ AMOUNT = re.compile(
 MIN_BOUND = re.compile(r"^\s*(?:\([^)]*\))?\s*(?:원|달러)?\s*(?:이|을|를)?\s*(?:넘|돌파|이상|초과|상회)")
 # "50조 원이 넘는 대규모 CapEx"처럼 금액이 뒤의 지표를 꾸미는 경우
 MODIFIER = re.compile(r"^\s*(?:원|달러)?\s*(?:이 넘는|을 넘는|를 넘는|을 상회하는|를 상회하는|"
-                      r"에 달하는|이상의|규모의|수준의|대\s*(?:초반|중반|후반)?\s*의|의)\s")
+                      r"에 달하는|이상의|규모의?|수준의|대\s*(?:초반|중반|후반)?\s*의|의)\s")
 
 PERIODS = [
     ("date", re.compile(r"(\d{4})-(\d{2})-\d{2}\s*(분기|기준|6개월 누적)?")),
@@ -86,14 +87,19 @@ def _precision(m):
 _CAUSE = re.compile(r"[^,.]{0,6}?(?:으로|로)\s*인(?:해|한)")
 
 
-def find_metric_match(text):
-    """text 안에서 가장 뒤에 나온 지표 키워드(같은 위치면 긴 것)와 그 글자."""
+def find_metric_match(text, first=False):
+    """text 안에서 가장 뒤에 나온 지표 키워드(같은 위치면 긴 것)와 그 글자.
+    first: 금액 뒤 꾸밈 구간용. 꾸밈을 받는 것은 맨 앞 키워드다("6.24조 원 규모의 CapEx로
+    인해 TTM FCF가"의 CapEx)."""
     best = None
     for metric, rx in _METRIC_RE:
         for m in rx.finditer(text):
-            if _CAUSE.match(text, m.end()):  # "CAPEX 집행으로 인해"는 원인이지 주어가 아니다
+            if first:
+                key = (-m.start(), m.end() - m.start())
+            elif _CAUSE.match(text, m.end()):  # "CAPEX 집행으로 인해"는 원인이지 주어가 아니다
                 continue
-            key = (m.end(), m.end() - m.start())  # 가장 뒤에서 끝나는 것, 같으면 긴 것
+            else:
+                key = (m.end(), m.end() - m.start())  # 가장 뒤에서 끝나는 것, 같으면 긴 것
             if best is None or key > best[0]:
                 best = (key, metric, m[0])
     return (best[1], best[2]) if best else (None, "")
@@ -205,8 +211,8 @@ def extract(markdown):
             window = ""
             if MODIFIER.match(after):
                 window = re.split(r"[,.()\n]", after[:25])[0]
-                metric, keyword = find_metric_match(window) if find_metric(window) \
-                    else (metric, keyword)
+                found = find_metric_match(window, first=True)
+                metric, keyword = found if found[0] else (metric, keyword)
             if not metric:
                 continue
             negative = bool(_NEG_BEFORE.search(before[-8:]) or "마이너스" in window

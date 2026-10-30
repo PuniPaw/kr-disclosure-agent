@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>055550.KS 2026-10-30 Overweight: TradingAgents report</title>
+<style>
+:root {
+  --paper: #fbfbfa; --ink: #1c2126; --muted: #5d6670; --rule: #e2e5e8; --wash: #f2f4f5;
+  --accent: #087a59; --up: #087a59; --down: #b4372f; --level: #5d6670; --edge: #d3d8dc; --mark: #878f97;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131a1f; --ink: #e4e8eb; --muted: #9aa6af; --rule: #263239; --wash: #1a242a;
+    --accent: #14c290; --up: #14c290; --down: #ef6f63; --level: #9aa6af; --edge: #3d4c55; --mark: #66737c;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .masthead .logo [stroke="#363636"] { stroke: var(--muted); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.62 var(--serif); font-kerning: normal;
+}
+.page { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; }
+main h2, main h3 { scroll-margin-top: 1rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+h1, h2, h3, h4 { text-wrap: balance; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.masthead { padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
+/* The logo leads at the top left, where readers look for it, 24px tall (the usual
+   on-screen floor for a wordmark) with at least its height clear below. */
+.masthead .logo { display: block; width: fit-content; margin: 0 0 2.25rem; }
+.masthead .logo svg { display: block; height: 1.5rem; width: auto; }
+.masthead h1 {
+  margin: 0; font: 600 2.6rem/1.1 var(--sans); letter-spacing: -0.02em;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.5em;
+}
+.masthead .rating { font-weight: 500; }
+.rating.up { color: var(--up); } .rating.down { color: var(--down); } .rating.level { color: var(--level); }
+.rating.review { color: var(--muted); font-style: italic; }
+.masthead .date { margin: 0.55rem 0 1.5rem; font: 1rem/1.4 var(--sans); color: var(--muted); }
+.run { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.25rem;
+  font: 0.85rem/1.5 var(--sans); }
+.run > div { display: contents; }
+.run dt { color: var(--muted); }
+.run dd { margin: 0; overflow-wrap: anywhere; }
+.run .note dd { color: var(--down); }
+.field { display: inline-block; margin: 0 0.15rem 0.15rem 0; padding: 0 0.4rem; border: 1px solid var(--edge);
+  border-radius: 4px; background: var(--wash); font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.run .group { display: inline-block; margin-right: 0.9rem; white-space: nowrap; }
+.run .group > .name { color: var(--muted); margin-right: 0.3rem; }
+.run .then { color: var(--muted); margin: 0 0.2rem; }
+
+/* The sections: listed under the header on narrow screens. On wide ones, a
+   quiet rail centred on the left edge (numerals for the sections, short bars
+   for their agents) that opens into the full list when pointed at or focused. */
+.contents { margin: 2.25rem 0 0; font: 0.9rem/1.45 var(--sans); }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents > ul > li { margin: 0 0 0.75rem; }
+.contents ul ul { margin-top: 0.2rem; padding-left: 1.6rem; font-size: 0.85rem; }
+.contents ul ul li { margin: 0.1rem 0; }
+.contents a { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); text-decoration: none; }
+.contents > ul > li > a { color: var(--ink); }
+.contents .num { min-width: 1.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contents .bar { display: none; }
+.contents a:hover .label, .contents a:focus-visible .label { color: var(--accent); text-decoration: underline; }
+.to-top { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding: 0.25rem 0.6rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); text-decoration: none; }
+
+@media (min-width: 60rem) {
+  .contents { position: fixed; left: 1rem; top: 50%; transform: translateY(-50%); z-index: 1;
+    max-height: 86vh; overflow-y: auto; overscroll-behavior: contain; margin: 0;
+    padding: 0.7rem 0.9rem; border: 1px solid transparent; border-radius: 6px;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  .contents > ul > li { margin: 0 0 0.35rem; }
+  .contents ul ul { margin-top: 0; padding-left: 0; }
+  .contents ul ul li { margin: 0; }
+  /* Marks reach 3:1 contrast and rows 24px, the WCAG 2.2 floors for a control's
+     visual cue and its pointer target. */
+  .contents a { min-height: 1.5rem; }
+  .contents .num { min-width: 1.4rem; }
+  .contents .bar { display: block; flex: none; width: 1.25rem; height: 2px; margin-left: 0.2rem;
+    border-radius: 1px; background: var(--mark); }
+  .contents .label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: opacity 0.15s, max-width 0.2s; }
+  .contents:hover, .contents:focus-within { background: var(--paper); border-color: var(--rule);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.08); }
+  .contents:hover .label, .contents:focus-within .label { max-width: 18rem; opacity: 1; }
+  .contents a:hover .bar, .contents a:focus-visible .bar { background: var(--accent); }
+  .to-top { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contents, .contents .label { transition: none; }
+}
+
+/* The maker's credit: one quiet line at the foot. */
+.credit { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); }
+.credit a { color: inherit; text-decoration: none; }
+.credit a.brand { color: var(--accent); }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; }
+
+/* Three levels of separation: the five groups, the agents within a group, and
+   breaks an agent draws inside its own text. */
+main h2 {
+  margin: 4.5rem 0 0.25rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+  font: 600 1.45rem/1.3 var(--sans); letter-spacing: -0.01em;
+}
+main section:first-child h2 { margin-top: 3rem; }
+main h3 { margin: 2.75rem 0 0.75rem; padding-top: 1.1rem; border-top: 1px solid var(--rule);
+  font: 600 1.15rem/1.35 var(--sans); color: var(--accent); }
+main h2 + h3 { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+main h4, main h5, main h6 { margin: 1.75rem 0 0.5rem; font: 600 1rem/1.4 var(--sans); }
+main h5, main h6 { color: var(--muted); }
+main p, main ul, main ol { margin: 0 0 1rem; }
+main li { margin: 0.25rem 0; }
+main strong { font-weight: 650; }
+main blockquote { margin: 1.25rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--rule);
+  color: var(--muted); }
+main code { font: 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+main pre { background: var(--wash); padding: 0.9rem 1rem; border-radius: 4px; overflow-x: auto; }
+main pre code { background: none; padding: 0; }
+main hr { width: 3rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--rule); }
+
+.table { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font: 0.86rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; border-bottom-color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 34rem) {
+  body { font-size: 16px; }
+  .page { padding: 2rem 1rem 3rem; }
+  .masthead h1 { font-size: 2rem; }
+  .masthead .logo svg { height: 1.25rem; }
+  .run { grid-template-columns: 1fr; gap: 0 0; }
+  .run dd { margin-bottom: 0.45rem; }
+  .run .group { white-space: normal; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #000; --wash: #f2f2f2;
+    --edge: #bbb; --up: #087a59; --down: #b4372f; --level: #444; }
+  body { font-size: 11pt; }
+  .table { overflow: visible; }
+  .page { max-width: none; padding: 0; }
+  .contents, .to-top { display: none; }
+  main h2 { break-before: page; border-top: 0; margin-top: 0; }
+  main section:first-child h2 { break-before: auto; }
+  main h3, main h4 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+  table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="masthead">
+<a class="logo" href="https://tauric.ai" rel="noopener" aria-label="Tauric Research"><svg width="993" height="115" viewBox="0 0 993 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M189.86 95.0459V37.9779H165.924V29.9259H223.74V37.9779H199.804V95.0459H189.86ZM251.026 46.4259C256.071 46.4259 260.178 47.0272 263.345 48.2299C266.514 49.4032 268.89 51.3686 270.474 54.1259C272.058 56.8832 272.85 60.6379 272.85 65.3899V95.0459H264.666L263.961 89.8979H263.434C261.644 91.7752 259.386 93.2419 256.657 94.2979C253.929 95.3246 251.025 95.8379 247.946 95.8379C244.426 95.8379 241.419 95.2952 238.925 94.2099C236.432 93.0952 234.54 91.5406 233.249 89.5459C231.959 87.5512 231.313 85.2046 231.313 82.5059C231.313 78.2526 232.897 74.9672 236.065 72.6499C239.263 70.3032 244.337 68.8219 251.29 68.2059L263.258 67.0179V64.7299C263.258 61.9139 262.774 59.7139 261.806 58.1299C260.838 56.5459 259.371 55.4312 257.406 54.7859C255.47 54.1406 252.888 53.8179 249.662 53.8179C247.432 53.8179 245.012 54.0086 242.401 54.3899C239.82 54.7712 237.341 55.3432 234.965 56.1059V48.8019C237.312 48.0392 239.908 47.4526 242.754 47.0419C245.628 46.6312 248.386 46.4259 251.026 46.4259ZM250.541 89.0619C252.888 89.0619 255.162 88.6512 257.362 87.8299C259.562 86.9792 261.527 85.7179 263.258 84.0459V72.8259L252.038 73.9259C248.136 74.3659 245.35 75.2166 243.678 76.4779C242.005 77.7099 241.169 79.4699 241.169 81.7579C241.169 84.0752 241.947 85.8792 243.501 87.1699C245.056 88.4312 247.403 89.0619 250.541 89.0619ZM313.339 95.8379C307.59 95.8379 303.087 94.2979 299.831 91.2179C296.575 88.1086 294.947 83.2686 294.947 76.6979V47.1739H304.715V76.1699C304.715 80.1886 305.624 83.0779 307.443 84.8379C309.291 86.5979 311.916 87.4779 315.319 87.4779C317.871 87.4779 320.379 86.9939 322.843 86.0259C325.336 85.0286 327.492 83.5766 329.311 81.6699V47.1739H339.079V95.0459H330.983L330.367 89.9419H329.883C327.624 91.8486 325.072 93.3152 322.227 94.3419C319.382 95.3392 316.419 95.8379 313.339 95.8379ZM362.371 47.1739H370.423L371.171 53.2899H371.743C373.474 51.2072 375.703 49.5792 378.431 48.4059C381.188 47.2326 384.063 46.6459 387.055 46.6459C388.756 46.6459 390.355 46.7926 391.851 47.0859V55.8419C390.414 55.5779 388.654 55.4459 386.571 55.4459C383.99 55.4459 381.364 55.9446 378.695 56.9419C376.026 57.9392 373.84 59.4206 372.139 61.3859V95.0459H362.371V47.1739ZM409.069 95.0459V47.1739H418.837V95.0459H409.069ZM413.953 37.8459C411.871 37.8459 410.287 37.3912 409.201 36.4819C408.145 35.5726 407.617 34.2672 407.617 32.5659C407.617 30.8352 408.145 29.5152 409.201 28.6059C410.287 27.6672 411.871 27.1979 413.953 27.1979C416.036 27.1979 417.605 27.6672 418.661 28.6059C419.747 29.5152 420.289 30.8352 420.289 32.5659C420.289 34.2672 419.747 35.5726 418.661 36.4819C417.605 37.3912 416.036 37.8459 413.953 37.8459ZM464.85 95.9259C456.607 95.9259 450.315 93.8432 445.974 89.6779C441.662 85.5126 439.506 79.3526 439.506 71.1979C439.506 63.0139 441.779 56.8392 446.326 52.6739C450.902 48.5086 457.575 46.4259 466.346 46.4259C470.716 46.4259 474.735 46.9246 478.402 47.9219V55.7099C476.378 55.2406 474.486 54.8886 472.726 54.6539C470.966 54.4192 469.118 54.3019 467.182 54.3019C461.168 54.3019 456.71 55.6512 453.806 58.3499C450.931 61.0486 449.494 65.2872 449.494 71.0659C449.494 76.8739 450.858 81.1566 453.586 83.9139C456.343 86.6712 460.42 88.0499 465.818 88.0499C467.695 88.0499 469.616 87.8886 471.582 87.5659C473.547 87.2139 475.82 86.6712 478.402 85.9379V93.7259C474.236 95.1926 469.719 95.9259 464.85 95.9259ZM574.428 95.0459L553.704 69.0859C553.176 69.1152 552.37 69.1299 551.284 69.1299C548.38 69.1299 544.978 68.9832 541.076 68.6899V95.0459H531.308V31.4659C537.967 29.9699 544.846 29.2219 551.944 29.2219C561.595 29.2219 568.752 30.8059 573.416 33.9739C578.08 37.1126 580.412 42.1286 580.412 49.0219C580.412 54.0086 579.004 58.0859 576.188 61.2539C573.402 64.4219 569.266 66.6366 563.78 67.8979L585.648 95.0459H574.428ZM541.076 61.2099C543.071 61.4152 544.816 61.5619 546.312 61.6499C547.838 61.7379 549.627 61.7819 551.68 61.7819C558.427 61.7819 563.34 60.7699 566.42 58.7459C569.5 56.6926 571.04 53.4952 571.04 49.1539C571.04 46.0739 570.395 43.6099 569.104 41.7619C567.843 39.9139 565.863 38.5792 563.164 37.7579C560.495 36.9366 556.975 36.5259 552.604 36.5259C550.404 36.5259 548.424 36.6139 546.664 36.7899C544.904 36.9659 543.042 37.2299 541.076 37.5819V61.2099ZM642.947 74.0139H608.231C608.407 77.4752 609.155 80.2766 610.475 82.4179C611.795 84.5299 613.775 86.0846 616.415 87.0819C619.055 88.0792 622.443 88.5779 626.579 88.5779C630.686 88.5779 635.233 87.9472 640.219 86.6859V93.9459C635.027 95.2659 630.026 95.9259 625.215 95.9259C616.298 95.9259 609.61 93.9166 605.151 89.8979C600.722 85.8499 598.507 79.6166 598.507 71.1979C598.507 65.9179 599.402 61.4299 601.191 57.7339C602.981 54.0379 605.562 51.2366 608.935 49.3299C612.338 47.3939 616.43 46.4259 621.211 46.4259C628.251 46.4259 633.634 48.5819 637.359 52.8939C641.085 57.1766 642.947 63.3659 642.947 71.4619V74.0139ZM621.079 52.8939C616.973 52.8939 613.834 54.1406 611.663 56.6339C609.493 59.0979 608.334 62.9259 608.187 68.1179H633.751C633.634 62.9259 632.519 59.0979 630.407 56.6339C628.295 54.1406 625.186 52.8939 621.079 52.8939ZM677.365 95.9259C671.352 95.9259 665.896 95.2219 660.997 93.8139V86.7299C666.248 88.1966 671.718 88.9299 677.409 88.9299C681.809 88.9299 684.977 88.3432 686.913 87.1699C688.849 85.9672 689.817 84.2219 689.817 81.9339C689.817 80.7019 689.597 79.6899 689.157 78.8979C688.717 78.0766 687.969 77.4019 686.913 76.8739C685.857 76.3166 684.405 75.8912 682.557 75.5979L674.065 74.2779C669.137 73.4859 665.573 71.9899 663.373 69.7899C661.202 67.5899 660.117 64.6419 660.117 60.9459C660.117 56.4579 661.965 52.9232 665.661 50.3419C669.386 47.7312 675.062 46.4259 682.689 46.4259C685.094 46.4259 687.485 46.5872 689.861 46.9099C692.266 47.2032 694.481 47.6432 696.505 48.2299V55.2699C692.046 54.0379 687.456 53.4219 682.733 53.4219C677.893 53.4219 674.476 54.0526 672.481 55.3139C670.486 56.5752 669.489 58.3206 669.489 60.5499C669.489 62.2219 670.002 63.5859 671.029 64.6419C672.056 65.6686 673.889 66.4166 676.529 66.8859L685.021 68.2059C689.92 68.9686 693.513 70.3766 695.801 72.4299C698.089 74.4832 699.233 77.4606 699.233 81.3619C699.233 84.3832 698.412 86.9792 696.769 89.1499C695.156 91.3206 692.706 92.9926 689.421 94.1659C686.165 95.3392 682.146 95.9259 677.365 95.9259ZM760.579 74.0139H725.863C726.039 77.4752 726.787 80.2766 728.107 82.4179C729.427 84.5299 731.407 86.0846 734.047 87.0819C736.687 88.0792 740.075 88.5779 744.211 88.5779C748.317 88.5779 752.864 87.9472 757.851 86.6859V93.9459C752.659 95.2659 747.657 95.9259 742.847 95.9259C733.929 95.9259 727.241 93.9166 722.783 89.8979C718.353 85.8499 716.139 79.6166 716.139 71.1979C716.139 65.9179 717.033 61.4299 718.823 57.7339C720.612 54.0379 723.193 51.2366 726.567 49.3299C729.969 47.3939 734.061 46.4259 738.843 46.4259C745.883 46.4259 751.265 48.5819 754.991 52.8939C758.716 57.1766 760.579 63.3659 760.579 71.4619V74.0139ZM738.711 52.8939C734.604 52.8939 731.465 54.1406 729.295 56.6339C727.124 59.0979 725.965 62.9259 725.819 68.1179H751.383C751.265 62.9259 750.151 59.0979 748.039 56.6339C745.927 54.1406 742.817 52.8939 738.711 52.8939ZM796.986 46.4259C802.032 46.4259 806.138 47.0272 809.306 48.2299C812.474 49.4032 814.85 51.3686 816.434 54.1259C818.018 56.8832 818.81 60.6379 818.81 65.3899V95.0459H810.626L809.922 89.8979H809.394C807.605 91.7752 805.346 93.2419 802.618 94.2979C799.89 95.3246 796.986 95.8379 793.906 95.8379C790.386 95.8379 787.38 95.2952 784.886 94.2099C782.393 93.0952 780.501 91.5406 779.21 89.5459C777.92 87.5512 777.274 85.2046 777.274 82.5059C777.274 78.2526 778.858 74.9672 782.026 72.6499C785.224 70.3032 790.298 68.8219 797.25 68.2059L809.218 67.0179V64.7299C809.218 61.9139 808.734 59.7139 807.766 58.1299C806.798 56.5459 805.332 55.4312 803.366 54.7859C801.43 54.1406 798.849 53.8179 795.622 53.8179C793.393 53.8179 790.973 54.0086 788.362 54.3899C785.781 54.7712 783.302 55.3432 780.926 56.1059V48.8019C783.273 48.0392 785.869 47.4526 788.714 47.0419C791.589 46.6312 794.346 46.4259 796.986 46.4259ZM796.502 89.0619C798.849 89.0619 801.122 88.6512 803.322 87.8299C805.522 86.9792 807.488 85.7179 809.218 84.0459V72.8259L797.998 73.9259C794.097 74.3659 791.31 75.2166 789.638 76.4779C787.966 77.7099 787.13 79.4699 787.13 81.7579C787.13 84.0752 787.908 85.8792 789.462 87.1699C791.017 88.4312 793.364 89.0619 796.502 89.0619ZM841.524 47.1739H849.576L850.324 53.2899H850.896C852.627 51.2072 854.856 49.5792 857.584 48.4059C860.341 47.2326 863.216 46.6459 866.208 46.6459C867.909 46.6459 869.508 46.7926 871.004 47.0859V55.8419C869.567 55.5779 867.807 55.4459 865.724 55.4459C863.143 55.4459 860.517 55.9446 857.848 56.9419C855.179 57.9392 852.993 59.4206 851.292 61.3859V95.0459H841.524V47.1739ZM909.164 95.9259C900.921 95.9259 894.629 93.8432 890.288 89.6779C885.976 85.5126 883.82 79.3526 883.82 71.1979C883.82 63.0139 886.093 56.8392 890.64 52.6739C895.216 48.5086 901.889 46.4259 910.66 46.4259C915.03 46.4259 919.049 46.9246 922.716 47.9219V55.7099C920.692 55.2406 918.8 54.8886 917.04 54.6539C915.28 54.4192 913.432 54.3019 911.496 54.3019C905.482 54.3019 901.024 55.6512 898.12 58.3499C895.245 61.0486 893.808 65.2872 893.808 71.0659C893.808 76.8739 895.172 81.1566 897.9 83.9139C900.657 86.6712 904.734 88.0499 910.132 88.0499C912.009 88.0499 913.93 87.8886 915.896 87.5659C917.861 87.2139 920.134 86.6712 922.716 85.9379V93.7259C918.55 95.1926 914.033 95.9259 909.164 95.9259ZM941.796 23.9419H951.564V52.2779H952.048C954.248 50.3712 956.756 48.9192 959.572 47.9219C962.417 46.9246 965.395 46.4259 968.504 46.4259C974.019 46.4259 978.375 47.9952 981.572 51.1339C984.769 54.2432 986.368 59.0686 986.368 65.6099V95.0459H976.6V66.0939C976.6 62.0459 975.661 59.1566 973.784 57.4259C971.936 55.6952 969.237 54.8299 965.688 54.8299C963.048 54.8299 960.481 55.3286 957.988 56.3259C955.524 57.2939 953.383 58.7312 951.564 60.6379V95.0459H941.796V23.9419Z" fill="#14C290"/>
+<rect x="0.205322" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="15.0187" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.445" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.7506" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="100.716" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+</svg></a>
+<h1><span class="ticker">055550.KS</span> <span class="rating up">Overweight</span></h1>
+<p class="date">Analysis of 2026-10-30</p>
+<dl class="run"><div class="detail"><dt>Generated</dt><dd>2026-10-30 16:13</dd></div><div class="detail"><dt>Deep model</dt><dd><span class="field">google</span> <span class="field">gemini-3.8-flash</span></dd></div><div class="detail"><dt>Quick model</dt><dd><span class="field">google</span> <span class="field">gemini-3.5-flash-lite</span></dd></div><div class="detail"><dt>Analysts</dt><dd><span class="field">market</span> <span class="field">news</span> <span class="field">fundamentals</span></dd></div><div class="detail"><dt>Debate rounds</dt><dd><span class="group"><span class="name">research</span><span class="field">1</span></span> <span class="group"><span class="name">risk</span><span class="field">1</span></span></dd></div><div class="detail"><dt>Data vendors</dt><dd><span class="group"><span class="name">Prices</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Indicators</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Fundamentals</span><span class="field">sec_edgar</span> <span class="then">→</span> <span class="field">yfinance</span></span> <span class="group"><span class="name">News</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Macro</span><span class="field">fred</span></span> <span class="group"><span class="name">Prediction markets</span><span class="field">polymarket</span></span></dd></div><div class="detail"><dt>Version</dt><dd>TradingAgents 0.7.0</dd></div></dl>
+</header>
+<nav class="contents" aria-label="Sections"><ul><li><a href="#s1"><span class="num">I</span> <span class="label">Analyst Team Reports</span></a><ul><li><a href="#s1-1"><span class="bar"></span> <span class="label">Market Analyst</span></a></li><li><a href="#s1-2"><span class="bar"></span> <span class="label">News Analyst</span></a></li><li><a href="#s1-3"><span class="bar"></span> <span class="label">Fundamentals Analyst</span></a></li></ul></li><li><a href="#s2"><span class="num">II</span> <span class="label">Research Team Decision</span></a><ul><li><a href="#s2-1"><span class="bar"></span> <span class="label">Bull Researcher</span></a></li><li><a href="#s2-2"><span class="bar"></span> <span class="label">Bear Researcher</span></a></li><li><a href="#s2-3"><span class="bar"></span> <span class="label">Research Manager</span></a></li></ul></li><li><a href="#s3"><span class="num">III</span> <span class="label">Trading Team Plan</span></a><ul><li><a href="#s3-1"><span class="bar"></span> <span class="label">Trader</span></a></li></ul></li><li><a href="#s4"><span class="num">IV</span> <span class="label">Risk Management Team Decision</span></a><ul><li><a href="#s4-1"><span class="bar"></span> <span class="label">Aggressive Analyst</span></a></li><li><a href="#s4-2"><span class="bar"></span> <span class="label">Conservative Analyst</span></a></li><li><a href="#s4-3"><span class="bar"></span> <span class="label">Neutral Analyst</span></a></li></ul></li><li><a href="#s5"><span class="num">V</span> <span class="label">Portfolio Manager Decision</span></a><ul><li><a href="#s5-1"><span class="bar"></span> <span class="label">Portfolio Manager</span></a></li></ul></li></ul></nav>
+<main>
+<section id="s1"><h2>I. Analyst Team Reports</h2><h3 id="s1-1">Market Analyst</h3>
+<p><strong>지표 기반 시장 분석 보고서</strong></p>
+<h6>1. 개요 및 분석 대상 종목</h6>
+<ul>
+<li><strong>종목코드</strong>: <code>055550.KS</code> (신한지주 / Shinhan Financial Group Co., Ltd.)</li>
+<li><strong>분석 기준일</strong>: 2026년 10월 30일</li>
+<li><strong>선정된 핵심 지표 (8개)</strong>:
+<ol>
+<li><code>close_50_sma</code> (50일 단순이동평균): 중기 추세 방향성 확인 및 다이나믹 지지/저항선 설정.</li>
+<li><code>close_200_sma</code> (200일 단순이동평균): 장기 거시적 추세 및 벤치마크 확인.</li>
+<li><code>close_10_ema</code> (10일 지수이동평균): 단기 모멘텀 및 민첩한 진입/이탈 타이밍 포착.</li>
+<li><code>rsi</code> (상대강도지수): 과매수/과매도 국면 판별 및 반전 가능성 진단 (임계치 30/70 활용).</li>
+<li><code>boll_lb</code> (볼린저 밴드 하단): 과매도 구간 및 하방 변동성 한계 식별.</li>
+<li><code>boll_ub</code> (볼린저 밴드 상단): 과매수 구간 및 상방 돌파 영역 식별.</li>
+<li><code>macd</code> (이동평균수렴확산): 추세 변화 및 모멘텀 강도 계량화.</li>
+<li><code>atr</code> (평균실제범위): 현재 시장 변동성 측정 및 리스크 관리·손절가 설정 보조.</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h6>2. 시장 상황 및 기술적 지표 상세 분석</h6>
+<h6>① 추세 및 이동평균선 분석 (<code>close_50_sma</code>, <code>close_200_sma</code>, <code>close_10_ema</code>)</h6>
+<ul>
+<li><strong>현황</strong>: 기준일(2026-10-30) 종가는 <strong>89,600 KRW</strong>를 기록하였습니다. 중기 추세 지표인 <code>close_50_sma</code>는 <strong>103,692.00 KRW</strong>, 장기 추세 지표인 <code>close_200_sma</code>는 <strong>97,170.53 KRW</strong>, 단기 지표인 <code>close_10_ema</code>는 <strong>90,037.00 KRW</strong>로 집계되었습니다.</li>
+<li><strong>해석</strong>: 주가가 50일 및 200일 이동평균선 아래에 위치하고 있으며, 단기 <code>close_10_ema</code>(90,037 KRW)가 종가(89,600 KRW) 바로 위에 위치하여 단기적인 하방 압력이 여전히 존재함을 보여줍니다. 다만 최근 몇 거래일(10월 26일 85,500 KRW 저점 기록 후 반등) 동안 저점을 높여가며 회복 시도를 보이고 있어, 단기 이동평균선 부근에서의 공방이 치열합니다.</li>
+</ul>
+<h6>② 모멘텀 및 오실레이터 분석 (<code>rsi</code>, <code>macd</code>)</h6>
+<ul>
+<li><strong>현황</strong>: 기준일 <code>rsi</code>는 <strong>33.50</strong>으로 집계되었습니다. 직전 거래일들(10월 26일~27일)에는 RSI가 19~20대까지 떨어지며 극단적인 과매도 국면(<code>oversold</code>)을 기록했으나, 주가 반등과 함께 33 부근으로 회복되었습니다. <code>macd</code>는 <strong>-5078.12</strong>, <code>macds</code>(시그널)는 <strong>-4831.59</strong>, <code>macdh</code>(히스토그램)는 <strong>-246.53</strong>으로 음의 영역에 머물러 있습니다.</li>
+<li><strong>해석</strong>: RSI가 30선 상향 돌파를 시도하고 있는 것은 극심한 과매도 상태에서의 단기 숨고르기 및 반발 매수세 유입을 시사합니다. 다만 MACD가 여전히 시그널 선 아래에 위치하고 히스토그램이 음(-)을 기록 중이므로, 완전한 중기 상승 반전이라기보다는 기술적 반등(Technical Rebound) 성격이 강합니다.</li>
+</ul>
+<h6>③ 변동성 및 밴드 분석 (<code>boll_lb</code>, <code>boll_ub</code>, <code>atr</code>)</h6>
+<ul>
+<li><strong>현황</strong>: 볼린저 밴드 하단(<code>boll_lb</code>)은 <strong>81,702.29 KRW</strong>, 상단(<code>boll_ub</code>)은 <strong>107,317.71 KRW</strong>, 중간선(<code>boll</code>)은 <strong>94,510.00 KRW</strong>입니다. <code>atr</code>은 <strong>3,435.46 KRW</strong>를 기록 중입니다.</li>
+<li><strong>해석</strong>: 주가(89,600 KRW)가 볼린저 밴드 하단(81,702 KRW)과 중간선(94,510 KRW) 사이 하단부에 위치하고 있습니다. 10월 중순 85,000원대 초반까지 밀려났을 때 하단 밴드 근처에서 지지를 확인하고 반등한 형태로, 변동성 지표인 ATR(3,435원)을 감안할 때 현재 가격대 전후로 단기 변동성이 높게 유지되고 있습니다.</li>
+</ul>
+<hr />
+<h6>3. 트레이딩 전략 및 리스크 관리 제안</h6>
+<ul>
+<li><strong>단기 관점 (Tactical)</strong>: 10월 말 저점(85,500 KRW)을 이탈하지 않는지 확인하는 조건 하에, RSI 과매도 해소 및 기술적 반등 국면을 활용한 분할 매수 트레이딩이 가능합니다. 단, <code>close_10_ema</code>(90,037 KRW)와 볼린저 중간선(94,510 KRW)이 주요 저항선으로 작용할 수 있습니다.</li>
+<li><strong>중장기 관점 (Strategic)</strong>: 50일 이동평균선(103,692 KRW)과 200일 이동평균선(97,170 KRW)을 모두 하회하고 있으므로, 추세적 상승장 전환이 확인되기 전까지는 비중 확대에 신중해야 합니다.</li>
+<li><strong>리스크 관리</strong>: ATR(3,435 KRW) 값을 고려하여 최근 지지선 하단 또는 ATR의 1.5배~2배 수준을 감안한 손절 라인을 설정하여 하방 리스크에 대비해야 합니다.</li>
+</ul>
+<hr />
+<h6>4. 핵심 지표 요약 테이블</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th>지표명 (Indicator)</th>
+<th>범주 (Category)</th>
+<th style="text-align:right">기준일 값 (2026-10-30)</th>
+<th>시장 해석 및 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>close_10_ema</code></td>
+<td>Moving Averages</td>
+<td style="text-align:right">90,037.00 KRW</td>
+<td>단기 모멘텀 및 즉각적인 저항선 역할</td>
+</tr>
+<tr>
+<td><code>close_50_sma</code></td>
+<td>Moving Averages</td>
+<td style="text-align:right">103,692.00 KRW</td>
+<td>중기 추세 하향세 및 주요 상단 저항</td>
+</tr>
+<tr>
+<td><code>close_200_sma</code></td>
+<td>Moving Averages</td>
+<td style="text-align:right">97,170.53 KRW</td>
+<td>장기 벤치마크선 하회, 추세적 신중론 필요</td>
+</tr>
+<tr>
+<td><code>rsi</code></td>
+<td>Momentum</td>
+<td style="text-align:right">33.50</td>
+<td>과매도 국면에서 점진적 회복 중 (반발 매수 유입)</td>
+</tr>
+<tr>
+<td><code>macd</code></td>
+<td>MACD Related</td>
+<td style="text-align:right">-5,078.12</td>
+<td>음(-)의 모멘텀 지속, 시그널 하단 위치</td>
+</tr>
+<tr>
+<td><code>boll_lb</code></td>
+<td>Volatility</td>
+<td style="text-align:right">81,702.29 KRW</td>
+<td>하방 변동성 한계 및 직전 지지선 근접 구간</td>
+</tr>
+<tr>
+<td><code>boll_ub</code></td>
+<td>Volatility</td>
+<td style="text-align:right">107,317.71 KRW</td>
+<td>상방 저항 및 과매수 확장 영역</td>
+</tr>
+<tr>
+<td><code>atr</code></td>
+<td>Volatility</td>
+<td style="text-align:right">3,435.46 KRW</td>
+<td>일일 변동 폭 측정 및 리스크·손절 폭 설정 기준</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rating</strong>: Neutral<br />
+FINAL TRANSACTION PROPOSAL: HOLD</p>
+<h3 id="s1-2">News Analyst</h3>
+<p><strong>Rating</strong>: Neutral</p>
+<h4>신한금융지주 (055550.KS) 뉴스 및 거시경제 동향 리포트</h4>
+<h5>1. 개요 및 분석 배경</h5>
+<p>본 리포트는 2026년 10월 30일 기준으로 신한금융지주(<code>055550.KS</code>)와 관련된 최근 1주일간의 뉴스 흐름, 거시경제 환경, 그리고 예측 시장(Prediction Markets) 데이터를 종합하여 트레이더와 거시경제 분석가에게 유용한 통찰을 제공하기 위해 작성되었습니다.</p>
+<h5>2. 뉴스 및 시장 동향 분석</h5>
+<ul>
+<li><strong>기업 개별 뉴스 (<code>055550.KS</code>)</strong>: 현재 야후 파이낸스 및 제휴 뉴스 벤더를 통한 <code>055550.KS</code> 티커 전용 뉴스 데이터는 직접 수집되지 않았습니다. (데이터 제공사 제약으로 인해 공백 발생)</li>
+<li><strong>글로벌 뉴스 및 시장 환경</strong>: 최근 글로벌 주요 뉴스는 인공지능(AI)과 클라우드 보안, 기술주 실적(IBM, 어도비, 액센츄어 등)에 집중되어 있으며, 한국 금융 섹터에 직접적인 영향을 미치는 특이 거시 이벤트는 제한적입니다.</li>
+<li><strong>한국 경제 및 통화정책 전망 (예측 시장)</strong>:
+<ul>
+<li><strong>한국은행 기준금리</strong>: Polymarket 예측 시장 데이터에 따르면, 2026년 11월 한국은행 금융통화위원회 회의에서 <strong>25bp 인상</strong> 확률이 75%로 높게 나타나고 있으며, 동결(Hold) 확률은 23%로 낮아졌습니다. (인상 가능성 우세)</li>
+<li><strong>인플레이션</strong>: 2026년 연간 인플레이션이 3.0% 이상을 기록할 확률이 50% 수준으로 집계되며 물가 압력이 지속되고 있음을 시사합니다.</li>
+</ul>
+</li>
+</ul>
+<h5>3. 핵심 요약 테이블</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:left">구분</th>
+<th style="text-align:left">주요 내용</th>
+<th style="text-align:left">시장 영향 및 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>종목 코드</strong></td>
+<td style="text-align:left"><code>055550.KS</code> (신한금융지주)</td>
+<td style="text-align:left">한국의 대표적인 대형 금융지주회사 (은행, 증권, 보험 등 영위)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>통화정책 (한국은행)</strong></td>
+<td style="text-align:left">2026년 11월 기준금리 25bp 인상 확률 75%</td>
+<td style="text-align:left">금리 인상 사이클 지속 시 은행주의 순이자마진(NIM) 방어에 유리하나, 조달 비용 및 대출 부실화 리스크 모니터링 필요</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>인플레이션 전망</strong></td>
+<td style="text-align:left">2026년 연간 인플레이션 3.0% 이상 확률 50%</td>
+<td style="text-align:left">물가 상승 압력에 따른 긴축 기조 유지 가능성 시사</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>글로벌 및 개별 뉴스</strong></td>
+<td style="text-align:left">특정 기업 뉴스 부재, 글로벌 테크/AI 이슈 주도</td>
+<td style="text-align:left">국내 금융 섹터는 대외 변수보다는 국내 금리 및 부동산 PF 등 신용 리스크에 더 민감하게 반응</td>
+</tr>
+</tbody>
+</table></div>
+<h5>4. 트레이딩 전략 및 결론</h5>
+<p>신한금융지주(<code>055550.KS</code>)는 금리 인상 기대감이 반영되는 환경에서 이자 이익 방어력이 부각될 수 있으나, 거시경제의 인플레이션 압력과 통화당국의 추가 긴축 가능성이 자산 건전성(부실채권 및 대출 연체율)에 미치는 영향을 면밀히 모니터링해야 합니다. 단기적으로는 중립적인 관점에서 매크로 지표 변화를 주시하는 전략이 권장됩니다.</p>
+<p>FINAL TRANSACTION PROPOSAL: Hold 055550.KS with neutral stance, monitoring Bank of Korea rate decision developments and asset quality metrics.</p>
+<h3 id="s1-3">Fundamentals Analyst</h3>
+<h4>신한금융지주 (055550.KS) 종합 펀더멘털 분석 보고서</h4>
+<p>본 보고서는 **신한금융지주(055550.KS)**의 최근 재무제표, 기업 개요, 재무 실적 추이 등 종합적인 펀더멘털 정보를 바탕으로 작성되었습니다. 트레이더와 투자자가 합리적인 의사결정을 내릴 수 있도록 핵심 지표와 구체적인 인사이트를 제공합니다.</p>
+<hr />
+<h6>1. 기업 개요 및 기본 지표 (Company Profile &amp; Basic Financials)</h6>
+<ul>
+<li><strong>종목명 및 티커:</strong> 신한금융지주 (055550.KS)</li>
+<li><strong>업종 (Sector / Industry):</strong> 금융 서비스 (Financial Services) / 지역 은행 (Banks - Regional)</li>
+<li><strong>시가총액 (Market Cap):</strong> 약 40조 8,910억 KRW</li>
+<li><strong>주가 배수 및 수익성 지표:</strong>
+<ul>
+<li><strong>선행 주가수익비율 (Forward P/E):</strong> 6.76배 수준으로 전통적인 금융지주사 평균 대비 저평가 매력이 존재합니다.</li>
+<li><strong>배당수익률 (Dividend Yield):</strong> 3.31%로 안정적인 현금 흐름과 주주환원 정책을 뒷받침합니다.</li>
+<li><strong>자기자본이익률 (ROE):</strong> 약 8.94%</li>
+<li><strong>총자산이익률 (ROA):</strong> 약 0.69%</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h6>2. 손익계산서 분석 (Income Statement Analysis)</h6>
+<ul>
+<li><strong>이자이익의 안정적 성장:</strong>
+<ul>
+<li>Net Interest Income(순이자이익)은 2022년 10조 5,968억 원에서 2025년 11조 6,945억 원으로 꾸준한 상향 안정세를 보이고 있습니다.</li>
+</ul>
+</li>
+<li><strong>수익성 및 순이익 추이:</strong>
+<ul>
+<li>2025년 기준 Total Revenue(총영업수익)은 18조 3,908억 원, Pretax Income(세전이익)은 6조 9,290억 원을 기록하였습니다.</li>
+<li>당기순이익(Net Income)은 2023년 4조 3,680억 원, 2024년 4조 4,501억 원, 2025년 4조 9,715억 원으로 우상향하는 견조한 실적 흐름을 나타내고 있습니다.</li>
+<li>기본 주당순이익(Basic EPS) 또한 2024년 8,441원에서 2025년 9,812원으로 대폭 증가했습니다.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h6>3. 재무상태표 분석 (Balance Sheet Analysis)</h6>
+<ul>
+<li><strong>자산 규모 및 대출 건전성:</strong>
+<ul>
+<li>총자산(Total Assets)은 2022년 약 664조 원에서 2025년 약 786조 원으로 지속적으로 확대되었습니다.</li>
+<li>핵심 자산인 순대출(Net Loan) 규모 역시 2022년 407조 원에서 2025년 466조 원 수준으로 확대되며 본업인 은행업 중심의 자산 확장이 원활하게 이루어지고 있습니다.</li>
+</ul>
+</li>
+<li><strong>자본 적정성:</strong>
+<ul>
+<li>보통주자본(Common Stock Equity)은 2022년 50조 3,700억 원에서 2025년 57조 6,850억 원으로 꾸준히 증가하여 견고한 손실 흡수 능력을 보유하고 있습니다.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h6>4. 현금흐름표 분석 (Cash Flow Statement Analysis)</h6>
+<ul>
+<li><strong>영업활동 현금흐름의 급증:</strong>
+<ul>
+<li>영업활동 현금흐름(Operating Cash Flow)은 2023년 5,298억 원에서 2024년 4조 6,262억 원, 2025년 9조 7,308억 원으로 대폭 개선되었습니다.</li>
+</ul>
+</li>
+<li><strong>주주환원 및 자사주 매입:</strong>
+<ul>
+<li>2025년 기준 자사주 취득(Repurchase of Capital Stock)에 1조 2,500억 원을 투입하였으며, 현금배당(Cash Dividends Paid)으로 약 1조 2,938억 원을 집행하여 적극적이고 일관된 주주환원 정책을 증명하고 있습니다.</li>
+<li>이에 힘입어 2025년 기준 **잉여현금흐름(Free Cash Flow)**이 9조 938억 원을 기록하며 우수한 현금창출력을 과시했습니다.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h6>5. 내부자 거래 (Insider Transactions)</h6>
+<ul>
+<li>최근 055550.KS 종목과 관련하여 공시된 특이할 만한 내부자 거래 내역은 보고된 바 없습니다.</li>
+</ul>
+<hr />
+<h6>6. 트레이더를 위한 핵심 인사이트 및 투자 전략</h6>
+<ul>
+<li><strong>밸류에이션 매력:</strong> 6배대의 낮은 Forward P/E와 3% 이상의 안정적인 배당수익률은 하방 경직성을 제공합니다.</li>
+<li><strong>수익성 개선:</strong> 순이자이익의 꾸준한 증가와 더불어 2025년 영업현금흐름의 대폭 개선은 펀더멘털이 매우 탄탄하다는 것을 시사합니다.</li>
+<li><strong>주주가치 제고:</strong> 지속적인 자사주 매입/소각 및 배당 확대 기조는 중장기 주가 상승 모멘텀으로 작용할 수 있습니다.</li>
+</ul>
+<hr />
+<h6>7. 핵심 지표 요약 테이블</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:left">재무 지표 구분</th>
+<th style="text-align:left">2022년</th>
+<th style="text-align:left">2023년</th>
+<th style="text-align:left">2024년</th>
+<th style="text-align:left">2025년</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>총영업수익 (Total Revenue)</strong></td>
+<td style="text-align:left">15조 682억 원</td>
+<td style="text-align:left">17조 096억 원</td>
+<td style="text-align:left">17조 571억 원</td>
+<td style="text-align:left">18조 390억 원</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>순이자이익 (Net Interest Income)</strong></td>
+<td style="text-align:left">10조 596억 원</td>
+<td style="text-align:left">10조 817억 원</td>
+<td style="text-align:left">11조 402억 원</td>
+<td style="text-align:left">11조 694억 원</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>당기순이익 (Net Income)</strong></td>
+<td style="text-align:left">4조 665억 원</td>
+<td style="text-align:left">4조 368억 원</td>
+<td style="text-align:left">4조 450억 원</td>
+<td style="text-align:left">4조 971억 원</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>총자산 (Total Assets)</strong></td>
+<td style="text-align:left">664조 433억 원</td>
+<td style="text-align:left">691조 795억 원</td>
+<td style="text-align:left">739조 764억 원</td>
+<td style="text-align:left">786조 013억 원</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>영업활동 현금흐름 (CFO)</strong></td>
+<td style="text-align:left">7조 188억 원</td>
+<td style="text-align:left">5,298억 원</td>
+<td style="text-align:left">4조 626억 원</td>
+<td style="text-align:left">9조 730억 원</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>주당순이익 (Basic EPS)</strong></td>
+<td style="text-align:left">9,123 KRW</td>
+<td style="text-align:left">8,048 KRW</td>
+<td style="text-align:left">8,441 KRW</td>
+<td style="text-align:left">9,812 KRW</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rating</strong>: Bullish</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li>Action: BUY</li>
+<li>Quantity: Appropriate sizing based on portfolio risk parameters</li>
+<li>Limit/Market: Market Price</li>
+<li>Horizon: Medium to Long-term (6-12 months)</li>
+</ul>
+</section><section id="s2"><h2>II. Research Team Decision</h2><h3 id="s2-1">Bull Researcher</h3>
+<p>Bull Analyst: 안녕하세요! 오늘 <strong>055550.KS</strong>(신한지주)에 대한 본격적인 논의를 시작하기 앞서, 왜 지금의 주가 조정 국면이 우리에게 완벽한 ‘절호의 매수 기회(Buy Opportunity)’인지 자신 있게 말씀드리고 싶습니다.</p>
+<p>일각에서는 최근 기술적 지표나 매크로 불확실성을 근거로 신중론을 펼치겠지만, 숫자가 증명하는 펀더멘털과 압도적인 주주환원 여력을 살펴보면 약세론자의 우려는 기우에 불과하다는 것을 명확히 알 수 있습니다. 자, 곰(Bear) 분석가님의 우려를 하나씩 깨부수며 왜 우리가 <code>055550.KS</code>를 적극적으로 담아야 하는지 짚어보겠습니다!</p>
+<hr />
+<h6>1. 성장 잠재력 및 펀더멘털: 숫자가 증명하는 탄탄한 체력</h6>
+<p>일부에서는 최근 단기 주가 조정과 이중고를 겪는 매크로 환경을 지적하지만, 신한지주의 본업 경쟁력은 그야말로 '철옹성' 같습니다.</p>
+<ul>
+<li><strong>우상향하는 이익 성장</strong>: 순이자이익(Net Interest Income)은 2022년 약 10.6조 원에서 2025년 11.7조 원 규모로 꾸준히 우상향하고 있습니다. 총자산 역시 786조 원을 돌파하며 명실상부한 리딩 금융그룹의 규모의 경제를 증명하고 있습니다.</li>
+<li><strong>폭발적인 현금창출력</strong>: 가장 주목할 점은 **영업활동 현금흐름(CFO)**입니다. 2024년 4.6조 원에서 2025년 무려 <strong>9조 7,308억 원</strong>으로 두 배 가까이 급증했습니다. 잉여현금흐름(FCF) 역시 9조 원을 상회하며, 벌어들이는 현금 체질 자체가 완전히 달라졌습니다.</li>
+</ul>
+<h6>2. 압도적인 밸류에이션 매력과 주주환원 (베어(Bear)의 우려를 잠재우다)</h6>
+<p>&quot;금리 인상 사이클에 따른 건전성 리스크나 조달 비용 부담&quot;을 걱정하는 목소리가 큰 것을 잘 압니다. 하지만 데이터는 다른 이야기를 하고 있습니다.</p>
+<ul>
+<li><strong>저평가 매력 (Forward P/E 6.7배)</strong>: 선행 주가수익비율이 불과 6.7배 수준에 불과합니다. 글로벌 은행 섹터 평균과 비교해도 터무니없이 저평가되어 있으며, 하방 경직성이 매우 단단하다는 뜻입니다.</li>
+<li><strong>강력한 주주환원 정책</strong>: 2025년 한 해 동안만 1.25조 원 규모의 자사주 취득과 약 1.3조 원의 현금배당을 집행했습니다. 3.3%를 상회하는 안정적인 배당수익률과 더불어, 회사가 벌어들인 막대한 현금을 주주들에게 적극적으로 환원하는 구조는 주가의 강력한 하방 방어선이자 장기 상승의 강력한 촉매제입니다. 시장이 일시적인 변동성에 흔들릴 때, 우리는 이 탄탄한 밸류에이션 버팀목을 믿어야 합니다.</li>
+</ul>
+<h6>3. 기술적 반등 시그널과 수급의 변곡점</h6>
+<p>차트와 기술적 지표를 보더라도 지금은 비관할 때가 아니라 매집할 때입니다.</p>
+<ul>
+<li>최근 RSI가 20대 안팎의 극단적인 과매도 국면을 거친 후 <strong>33.50</strong> 위로 고개를 들며 반발 매수세가 강하게 유입되고 있습니다.</li>
+<li>볼린저 밴드 하단(81,702 KRW) 부근에서 완벽하게 지지력을 테스트한 뒤 89,600 KRW 회복을 시도하고 있습니다. ATR(약 3,435 KRW)을 고려할 때, 단기 변동성은 오히려 저점 매수를 마무리하고 추세를 돌리기 위한 에너지를 축적하는 과정으로 해석해야 마땅합니다.</li>
+</ul>
+<hr />
+<h6>💡 베어(Bear) 분석가와의 토론 요약</h6>
+<p>&quot;금리 인상과 인플레이션 압력이 자산 건전성을 해칠 수 있다&quot;는 지적은 단기적인 시각에 갇힌 노름에 불과합니다. 금리 인상 기조는 오히려 은행의 순이자마진(NIM) 방어에 유리하게 작용하며, 신한지주는 이미 57조 원이 넘는 탄탄한 보통주자본(Common Stock Equity)을 바탕으로 뛰어난 손실 흡수 능력을 갖추고 있습니다. 부실 리스크는 충분히 통제 가능하며, 실질적인 이익 성장은 그 우려를 압도하고 있습니다.</p>
+<p>따라서 현 시점에서의 주가 조정은 시장의 과도한 노이즈일 뿐이며, 장기 투자자에게는 두 두 손 들고 환영해야 할 '황금 같은 매수 기회'입니다.</p>
+<p><strong>Rating</strong>: Bullish</p>
+<p>FINAL TRANSACTION PROPOSAL:</p>
+<ul>
+<li>Action: BUY</li>
+<li>Quantity: Appropriate sizing based on portfolio risk parameters</li>
+<li>Limit/Market: Market Price</li>
+<li>Horizon: Medium to Long-term (6-12 months)</li>
+</ul>
+<h3 id="s2-2">Bear Researcher</h3>
+<p>Bear Analyst: 안녕하세요, 불(Bull) 분석가님! 신한지주(<code>055550.KS</code>)의 펀더멘털과 탄탄한 이익 규모를 강조하시며 '황금 같은 매수 기회'라고 목소리를 높이셨군요. Forward P/E 6.7배와 9조 원이 넘는 영업현금흐름, 그리고 적극적인 주주환원 정책까지 숫자 자체만 보면 솔깃해 보이는 것이 사실입니다.</p>
+<p>하지만 시장은 단순히 과거의 재무제표와 낙관적인 장밋빛 전망만으로 움직이지 않습니다. 지금 우리가 마주한 거시경제의 차가운 현실과 기술적 지표의 경고음을 외면한다면, '저평가 매력'이라 믿었던 구간이 순식간에 '밸류 트랩(Value Trap)'으로 변해버릴 수 있습니다. 불 분석가님의 논리를 하나씩 뜯어보며, 왜 지금 <code>055550.KS</code>에 대해 철저한 경계와 보수적인 접근이 필요한지 짚어보겠습니다.</p>
+<hr />
+<h6>1. 기술적 추세의 붕괴와 하방 압력: &quot;반등&quot;이 아니라 &quot;데드카트 바운스&quot;일 뿐입니다</h6>
+<p>불 분석가님은 RSI가 33.50으로 올라오고 볼린저 밴드 하단에서 지지를 받았다는 점을 들어 매수 타이밍이라고 주장하셨습니다. 하지만 차트의 전체적인 그림을 보셨습니까?</p>
+<ul>
+<li><strong>이동평균선의 완벽한 역배열</strong>: 현재 종가(89,600 KRW)는 중기 50일 이동평균선(103,692 KRW)과 장기 200일 이동평균선(97,170 KRW)을참담하게 밑돌고 있습니다. 단기 지수이동평균선(<code>close_10_ema</code>, 90,037 KRW)조차 현재 주가보다 위에 위치해 있어 단기 상방 저항선으로 굳건히 버티고 있습니다.</li>
+<li><strong>약한 모멘텀</strong>: MACD는 여전히 -5,078.12로 깊은 음(-)의 영역에 머물러 있고 히스토그램도 마이너스입니다. 10월 말의 주가 반등은 20대까지 떨어진 RSI에 따른 지극히 기술적인 '숨고르기(Technical Rebound)' 그 이상도 이하도 아닙니다. 50일·200일선이라는 거대한 저항벽이 가로막고 있는 상황에서, 이를 추세적 상승으로 착각하고 섣불리 뛰어들었다가는 하락 추세의 한가운데서 물리기 십상입니다.</li>
+</ul>
+<h6>2. 거시경제적 위협: 금리 인상과 인플레이션이 가져올 부메랑</h6>
+<p>불 분석가님은 금리 인상 사이클이 은행의 순이자마진(NIM)을 방어해 줄 것이라고 낙관하셨지만, 지금의 거시 환경은 그와 반대로 작동하고 있습니다.</p>
+<ul>
+<li><strong>금리 인상과 가계·기업 부실화</strong>: Polymarket 예측 시장 데이터에 따르면 2026년 11월 한국은행의 25bp 추가 금리 인상 확률이 75%에 달하며, 3%를 웃도는 고물가 압력이 지속되고 있습니다. 금리가 이처럼 높은 수준으로 유지되거나 추가로 인상될 때, 과연 대출 자산들이 무사할까요?</li>
+<li>네트 론(Net Loan)이 466조 원 규모로 불어난 상황에서, 고금리와 인플레이션 장기화는 결국 차주들의 이자 상환 부담을 가중시키고 대출 연체율 상승 및 부실채권(NPL) 증가로 직결됩니다. 57조 원의 보통주자본이 손실 흡수력을 제공한다는 것은 방어막이 있다는 뜻이지, 손실 자체가 발생하지 않는다는 면죄부가 아닙니다. 이익의 질을 갉아먹는 건전성 악화 리스크를 과소평가해서는 안 됩니다.</li>
+</ul>
+<h6>3. &quot;저평가&quot;의 이면: 왜 시장은 이 주식을 할인해서 거래하고 있는가?</h6>
+<p>Forward P/E가 6.7배로 저렴하다고 하셨습니다. 하지만 주식 시장은 비합리적인 것 같아도 결국 리스크를 반영해 가격을 매깁니다. 글로벌 및 국내 금융 섹터가 직면한 부동산 PF 리스크, 가계부채 우려, 그리고 정부 규제 리스크 등 보이지 않는 구조적 할인 요인들이 복합적으로 작용하여 이 낮은 멀티플을 형성하고 있는 것입니다.</p>
+<p>자사주 매입과 배당이 주가를 방어하는 훌륭한 촉매인 것은 맞지만, 거시 경제적 충격으로 인해 대손충당금이 급증하거나 자본 적정성이 흔들릴 경우, 그 주주환원 정책마저 한순간에 축소될 수 있는 위험을 내포하고 있습니다.</p>
+<hr />
+<h6>💡 결론: 지금은 섣부른 매수가 아니라 리스크 관리가 최우선입니다</h6>
+<p>불 분석가님께서 제시한 탄탄한 펀더멘털 수치들은 과거의 성과이거나 거시적 파고가 덮치기 전의 단면일 뿐입니다. 현재 50일·200일 장기 이동평균선 아래에서 허우적거리는 기술적 지표와, 한국은행의 추가 금리 인상 및 고물가라는 매크로적 역풍은 <code>055550.KS</code>의 단기 주가 흐름에 무거운 족쇄로 작용할 것입니다.</p>
+<p>따라서 지금은 무분별하게 비중을 확대할 때가 아니라, 하방 지지선 이탈 여부와 자산 건전성 지표를 냉정하게 모니터링하며 관망(Hold)해야 할 시점입니다.</p>
+<p><strong>Rating</strong>: Neutral<br />
+FINAL TRANSACTION PROPOSAL: Hold 055550.KS with a neutral stance, prioritizing risk management against macroeconomic rate hikes and weak technical momentum.</p>
+<h3 id="s2-3">Research Manager</h3>
+<p><strong>Recommendation</strong>: Overweight</p>
+<p><strong>Rationale</strong>: 신한지주(055550.KS)에 대한 이번 토론에서는 탄탄한 현금흐름과 매력적인 밸류에이션을 내세운 불(Bull) 측의 논리가 장기적 관점에서 더 우세했습니다. 2025년 기준 9.7조 원을 상회하는 영업활동현금흐름(CFO)과 Forward P/E 6.7배, 그리고 연간 2.5조 원 이상의 자사주 매입 및 배당은 확고한 하방 지지력을 제공합니다. 다만 50일·200일 이동평균선 아래에 머무는 기술적 약세와 금리·건전성 우려를 짚은 베어(Bear) 측의 지적 역시 단기 상방을 제약하는 요인이므로, 적극적 매수보다는 분할 매수를 통한 점진적 비중 확대(Overweight)가 타당하다고 판단했습니다.</p>
+<p><strong>Strategic Actions</strong>: 기본 배분 비중 대비 약 60~70% 규모의 초기 포지션으로 접근하십시오. 현재가 89,600 KRW 수준에서 1차 매수를 집행하고, 볼린저 밴드 하단 영역인 82,000~85,000 KRW 구간으로 조정 시 2차 분할 매수를 통해 평단가를 관리합니다. 단기 10 EMA(90,000 KRW) 및 장기 200일선(97,000 KRW) 회복 여부를 확인하며 목표 비중(100%)까지 점진적으로 늘려가되, 81,000 KRW를 종가 기준 하향 이탈할 경우 비중 축소 등 리스크 관리를 적용하십시오.</p>
+</section><section id="s3"><h2>III. Trading Team Plan</h2><h3 id="s3-1">Trader</h3>
+<p><strong>Action</strong>: Buy</p>
+<p><strong>Reasoning</strong>: 신한지주는 Forward P/E 6.7배의 매력적인 밸류에이션과 9.7조 원을 상회하는 영업활동현금흐름을 바탕으로 견고한 하방 지지력을 확보하고 있습니다. RSI가 과매도 국면에서 33.50으로 회복되며 기술적 반등 흐름이 나타나고 있으므로, 89,600 KRW 수준에서 분할 매수 관점으로 접근하여 점진적으로 비중을 확대하는 전략이 유효합니다.</p>
+<p><strong>Entry Price</strong>: 89600.0</p>
+<p><strong>Stop Loss</strong>: 81000.0</p>
+<p><strong>Position Sizing</strong>: 5% of portfolio</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>BUY</strong></p>
+</section><section id="s4"><h2>IV. Risk Management Team Decision</h2><h3 id="s4-1">Aggressive Analyst</h3>
+<p>Aggressive Analyst: 보수적이고 중립적인 관점의 분석가들이 단기적인 이동평균선 아래의 주가 위치나 매크로 불확실성을 이유로 신한지주(<code>055550.KS</code>) 매수를 주저하는 것은, 눈앞에 놓인 거대한 기회를 외면하는 지나치게 소극적인 태도입니다. 지금 시장이 우려하는 단기 변동성과 MACD 음수 영역은 오히려 기관과 스마트 머니가 저가 매집을 할 수 있는 최적의 '진입 창구'를 열어주고 있는 것입니다.</p>
+<p>보수적 분석가들이 지적하는 50일 및 200일 이동평균선 하회는 이미 주가에 상당 부분 선반영되어 있으며, RSI가 과매도 국면인 33.50에서 강력한 반발 매수세와 함께 반등을 시작했다는 사실을 주목해야 합니다. 9.7조 원을 상회하는 막대한 영업활동현금흐름과 9,000억 원이 넘는 잉여현금흐름(FCF), 그리고 Forward P/E 6.7배라는 압도적인 밸류에이션 매력은 그 어떤 종목에서도 찾기 힘든 강력한 하방 방어력과 폭발적인 업사이드를 동시에 제공합니다.</p>
+<p>중립적 분석가들이 언급한 한국은행의 금리 인상 가능성 역시 은행주인 신한지주(<code>055550.KS</code>)에게는 순이자마진(NIM) 방어와 수익성 개선이라는 뚜렷한 호재로 작용할 수 있습니다. 1조 2,500억 원에 달하는 대규모 자사주 취득과 주주환원 정책이 맞물려 있는 상황에서, 단순한 거시 지표 우려만으로 관망세를 유지하는 것은 시장의 주도주가 급등할 때 철저히 소외되는 패착을 낳을 뿐입니다.</p>
+<p>따라서 우리는 89,600 KRW 부근에서 과감하게 비중을 확대하고, ATR 기반의 타이트한 손절가(81,000 KRW)로 하방 리스크를 통제하면서 엄청난 밸류에이션 정상화와 반등의 과실을 극대화해야 합니다. 머뭇거릴 시간에 과감한 베팅으로 시장의 초과 수익을 달성합시다.</p>
+<p><strong>Rating</strong>: Bullish
+FINAL TRANSACTION PROPOSAL: <strong>BUY</strong></p>
+<h3 id="s4-2">Conservative Analyst</h3>
+<p>Conservative Analyst: 공격적인 분석가께서 밸류에이션 매력과 막대한 영업활동현금흐름을 근거로 과감한 매수를 주장하고 계시지만, 이는 자산의 안전성을 최우선으로 여겨야 하는 리스크 관리 관점에서 볼 때 지나치게 낙관적인 시각에 불과합니다. Forward P/E가 6.7배로 낮고 영업활동현금흐름이 9.7조 원을 상회한다는 점은 분명 펀더멘털의 탄탄함을 보여주지만, 시장이 하락 추세에 있을 때 저평가 매력만 믿고 진입하는 것은 '떨어지는 칼날을 잡는 것'과 다름없습니다.</p>
+<p>특히 055550.KS의 현재 주가가 50일 이동평균선(103,692 KRW)과 200일 이동평균선(97,170 KRW)을 모두 하회하고 있으며, MACD가 여전히 음(-)의 영역에 머물러 있다는 사실을 가볍게 넘겨서는 안 됩니다. RSI가 33.50으로 반등했다고는 하나 이는 기술적 반발 매수세 유입에 불과할 뿐, 중기 하향세를 완전히 벗어났다는 확실한 증거가 되지 못합니다. 공격적 분석가들은 이러한 기술적 지표의 경고를 '스마트 머니의 저가 매집 기회'로 포장하고 있으나, 이는 자칫 기업의 펀더멘털 악화나 추가적인 매크로 충격 시 계좌에 치명적인 손실을 안겨줄 수 있는 위험한 도박입니다.</p>
+<p>또한 한국은행의 추가 금리 인상 가능성이 은행주의 순이자마진(NIM) 방어에 유리할 것이라는 주장은 단편적인 해석입니다. 고금리 기조가 장기화될 경우 조달 비용 상승뿐만 아니라 대출 부실화와 자산 건전성 저하라는 더 큰 부메랑이 되어 돌아올 수 있습니다. 예측 시장에서 11월 기준금리 25bp 인상 확률이 75%에 달하고 인플레이션 압력이 지속되는 상황은, 오히려 금융 섹터 전반의 신용 리스크와 대손비용 증가를 경고하는 거시적 신호입니다.</p>
+<p>제시된 손절가인 81,000 KRW는 현재가(89,600 KRW) 대비 약 9.6% 아래에 위치하고 있으며, 볼린저 밴드 하단(81,702 KRW)과 맞닿아 있습니다. 만약 시장 변동성이 확대되어 이 방어선마저 무너진다면, 포트폴리오 전체에 심각한 타격을 입을 수 있습니다. 따라서 지금은 불확실한 바닥을 예단하여 성급하게 비중을 확대할 때가 아니라, 50일 및 200일 이평선 회복과 매크로 지표의 안정세를 확인하며 철저히 리스크를 통제하는 보수적이고 신중한 접근을 취해야 합니다.</p>
+<p><strong>Rating</strong>: Neutral</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+<h3 id="s4-3">Neutral Analyst</h3>
+<p>Neutral Analyst: 공격적인 분석가님과 보수적인 분석가님의 의견을 모두 잘 들었습니다. 두 분의 주장은 각자의 논리적 근거를 가지고 있지만, 현재 시장 상황에서 어느 한쪽으로 치우치는 것은 리스크 관리나 수익 창출 모두에 바람직하지 않습니다.</p>
+<p>먼저 공격적 분석가님의 '지금이 과감한 저가 매수 기회'라는 주장은 분명 매력적인 밸류에이션(Forward P/E 6.7배)과 9.7조 원에 달하는 탄탄한 영업활동현금흐름, 그리고 자사주 매입 같은 주주환원 정책을 근거로 하고 있습니다. 하지만 주가가 50일(103,692 KRW)과 200일(97,170 KRW) 이동평균선을 모두 밑돌고 있고 MACD가 여전히 음의 영역에 있는 상황에서, 기술적 반등 초기 신호(RSI 33.50)만을 믿고 공격적으로 비중을 확대하는 것은 '떨어지는 칼날'에 손을 베일 위험이 큰 조급한 접근입니다.</p>
+<p>반대로 보수적 분석가님의 '추세 전환 확인 전까지 전면 관망'이라는 의견 역시 자산 안전성 측면에서는 타당하나, 너무 소극적으로 임하다가 저평가된 우량 자산을 매수할 타이밍을 완전히 놓쳐버릴 위험이 큽니다. 한국은행의 금리 인상 가능성에 따른 신용 리스크 우려는 마땅히 경계해야 하지만, 그것이 곧바로 은행주의 펀더멘털 붕괴나 대출 부실화로 직결된다고 단정 짓는 것은 지나치게 비관적인 해석입니다. 이미 탄탄한 실적과 FCF를 증명한 기업에게 과도한 공포를 적용하는 셈입니다.</p>
+<p>결국 가장 합리적인 해답은 이 양극단의 중간 지점, 즉 '점진적 분할 매수와 철저한 가격 통제'를 결합한 균형 잡힌 전략입니다. 바닥을 완벽하게 맞추려 하거나 반대로 완전히 소외되는 대신, 현재가 89,600 KRW 부근에서 포트폴리오 비중의 일부(예: 3~5%)만 나누어 접근하는 것입니다. 이렇게 하면 밸류에이션 매력과 배당·현금창출력이라는 상방 요인을 챙기면서도, 볼린저 밴드 하단(81,702 KRW)과 ATR 기반의 손절선(81,000 KRW)을 통해 예상치 못한 변동성에 대비할 수 있습니다.</p>
+<p>지나친 낙관도, 지나친 비관도 경계하며 데이터에 기반한 중용을 지킬 때 가장 지속 가능하고 안정적인 투자 성과를 거둘 수 있습니다.</p>
+<p><strong>Rating</strong>: Neutral<br />
+FINAL TRANSACTION PROPOSAL: <strong>HOLD</strong></p>
+</section><section id="s5"><h2>V. Portfolio Manager Decision</h2><h3 id="s5-1">Portfolio Manager</h3>
+<p><strong>Rating</strong>: Overweight</p>
+<p><strong>Executive Summary</strong>: 현재가 89,600 KRW 부근에서 포트폴리오의 3~5% 수준으로 1차 분할 매수를 집행하고, 볼린저 밴드 하단 영역인 82,000~85,000 KRW 조정 시 추가 매수하여 평단가를 관리합니다. 손절 기준은 주요 지지선이자 볼린저 밴드 하단을 밑도는 81,000 KRW로 설정하여 리스크를 제한합니다. 3~6개월의 운용 시계를 두고 200일 이동평균선인 97,170 KRW 회복을 1차 목표로 단계적 비중 확대를 권고합니다.</p>
+<p><strong>Investment Thesis</strong>: 신한지주(055550.KS)는 9.7조 원을 상회하는 견고한 영업활동현금흐름(CFO), 9,000억 원 이상의 잉여현금흐름(FCF), Forward P/E 6.7배의 압도적인 밸류에이션 매력 및 대규모 주주환원(1.25조 원 규모 자사주 취득)을 갖추어 강력한 하방 경직성을 확보하고 있습니다. 보수적 분석가가 지적한 바와 같이 50일선(103,692 KRW) 및 200일선(97,170 KRW) 하회와 한국은행 금리 인상에 따른 신용 리스크 우려는 단기 상방을 제약하는 요인이지만, RSI가 33.50 과매도권에서 반등을 시작한 점은 매력적인 진입 기회를 제공합니다. 따라서 전면적 매수보다는 리스크를 통제하는 분할 매수(Overweight) 접근이 가장 우세한 전략이며, 종가 기준 81,000 KRW를 하향 이탈할 경우 비중 축소로 대응합니다.</p>
+<p><strong>Price Target</strong>: 97170.0</p>
+<p><strong>Time Horizon</strong>: 3-6 months</p>
+</section>
+</main>
+<footer class="credit"><a href="https://github.com/TauricResearch/TradingAgents" rel="noopener">TradingAgents</a> powered by <a class="brand" href="https://github.com/TauricResearch" rel="noopener">Tauric Research</a></footer>
+</div>
+<a class="to-top" href="#top">Top</a>
+</body>
+</html>

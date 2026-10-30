@@ -211,3 +211,23 @@ def test_period_less_amount_uses_recent_values():
     assert compare.check(c, base)["status"] == "NO_BASELINE"           # 옛 연도 값: 판정 보류
     (c,) = claims.extract("과거 호황기 매출액 최대 200조 원 대")
     assert compare.check(c, base)["status"] == "NO_BASELINE"           # 시점 모호
+
+
+def test_amount_attached_to_following_noun():
+    """금액 뒤에 꾸밈을 받는 명사가 오면 앞쪽 지표에 붙이지 않는다(2026-10-30 판정에서 찾은 경우)."""
+    got = claims.extract("Total Revenue(총영업수익)은 18조 3,908억 원, Pretax Income(세전이익)은 6조 9,290억 원")
+    assert [(c["metric"], c["value"]) for c in got] == [("revenue", 18.3908e12)]
+    got = claims.extract("9,000억 원 이상의 잉여현금흐름(FCF), 대규모 주주환원(1.25조 원 규모 자사주 취득)")
+    assert [(c["metric"], c["value"]) for c in got] == [("fcf", 0.9e12)]
+    (c,) = claims.extract("연간 약 71조 원에 달하는 거대한 매출 외형과 105조 원 규모의 우량한 자산 총계")[1:]
+    assert c["metric"] == "total_assets"
+    got = claims.extract("연간 6.24조 원 규모의 CapEx로 인해 TTM FCF가 -3.46조 원 적자를 기록")
+    assert [(c["metric"], c["value"]) for c in got] == [("capex", 6.24e12), ("fcf", -3.46e12)]
+
+
+def test_equity_parent_or_total():
+    base = {"currency": "KRW", "values": [
+        {"metric": "equity", "period": "AT2025-12", "value": 9.6849e12},
+        {"metric": "equity_total", "period": "AT2025-12", "value": 16.7882e12}]}
+    for text in ("2025년 말 자본총계 9조 6,849억 원", "2025년 말 자본총계 16조 7,881억 원"):
+        assert compare.check(one(text), base)["status"] == "PASS"
