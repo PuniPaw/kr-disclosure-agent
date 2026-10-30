@@ -2,7 +2,7 @@
 
 Colab 사용법
   1. 왼쪽 열쇠 아이콘(보안 비밀)에 GOOGLE_API_KEY 를 등록하고 노트북 액세스를 켠다.
-  2. 셀 1:  !pip install -q "git+https://github.com/TauricResearch/TradingAgents.git@v0.7.0"
+  2. 셀 1:  !pip install -q "git+https://github.com/TauricResearch/TradingAgents.git@f802271fb3fed3b778c7cb73fee365f20533770c"  (requirements.txt 와 같은 커밋)
   3. 셀 2:  이 파일 내용을 붙여 넣고 실행 (또는 업로드 후 %run run_sample.py)
   4. 끝나면 kr_sample.zip 이 내려받아진다. 그 파일을 Downloads 에 두면 검증을 돌린다.
 
