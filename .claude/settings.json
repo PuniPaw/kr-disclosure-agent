@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -m unittest discover -s tests -q 1>&2 || exit 2"
+            "command": "python -m pytest -q -p no:cacheprovider 1>&2 || exit 2"
           }
         ]
       }

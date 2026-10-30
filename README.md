@@ -10,6 +10,18 @@
 - `src/krtrader/validate.py`: 규칙 검증 (forward P/E 공시 범위 확인, CFO 교차 확인, FCF ≤ CFO, 금융업은 N/A)
 - `src/krtrader/report_check.py`: LLM 보고서의 "N조 M억 원" 금액을 기준값과 대조 (FCF 331조 같은 단위 오류 탐지)
 - `scripts/run_check.py`: 여러 종목 표 / `scripts/check_report.py`: 보고서 대조
+- `gate1/`: 관문 1 검증 도구. 보고서 금액을 추출해 DART·Yahoo 기준값과 대조하고, 오류 주입으로 검출률을 잰다 (`src/krtrader`와 아직 통합 전)
+- `colab/run_sample.py`: TradingAgents로 판정용 보고서 생성 (Gemini 무료 티어 기준, 하루 한도에 걸리면 남은 종목을 출력하고 종료)
+- `data/`: 기준값(`baselines/`)과 보고서 표본. DART 원본 캐시(`data/dart/`)는 커밋하지 않습니다
+
+## 관문 1 검증 (`gate1`)
+```
+python -m gate1.run fetch 005930.KS ...        # 기준값 생성·저장 (data/baselines)
+python -m gate1.run batch data/holdout          # 폴더 안 보고서 일괄 대조
+python -m gate1.run inject data/kr_sample       # 오류 주입 검출률
+python -m gate1.run check <보고서.md> <티커>     # 보고서 1건 대조
+```
+보고서 생성에 쓰는 TradingAgents는 `requirements.txt`에 커밋 해시로 고정돼 있습니다.
 
 ## 키 관리
 DART 키는 파일에 쓰지 않습니다. 환경 변수 `DART_API_KEY` 또는 Colab 보안 비밀로만 읽습니다.
@@ -17,7 +29,7 @@ DART 키는 파일에 쓰지 않습니다. 환경 변수 `DART_API_KEY` 또는 C
 
 ## 오프라인 테스트 (네트워크·키 불필요)
 ```
-python -m unittest discover -s tests -v
+python -m pytest -q
 ```
 
 ## 로컬 PC (Windows PowerShell)

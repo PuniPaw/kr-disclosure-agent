@@ -16,7 +16,9 @@
 
 ## 코드 규칙
 - `src/krtrader`는 표준 라이브러리만 쓴다 (과거 가상환경의 pandas가 애플리케이션 제어 정책에 막힌 적이 있어, 환경에 덜 의존하게 하려는 설계다). 외부 패키지는 `scripts/`의 선택 기능(`--yahoo`)에만 허용한다.
-- 코드를 고치면 먼저 `python -m unittest discover -s tests -q`를 실행한다. 새 규칙이나 휴리스틱에는 테스트를 같이 추가한다.
+- 코드를 고치면 먼저 `python -m pytest -q`를 실행한다(기존 unittest 테스트와 `gate1` 테스트를 함께 돈다). 새 규칙이나 휴리스틱에는 테스트를 같이 추가한다.
+- `gate1/`은 관문 1 검증 도구(보고서 금액 추출·대조·오류 주입)다. `src/krtrader`와의 통합은 아직 하지 않았다. 관문 판정 직전에는 추출기를 고치지 않는다(판정 표본으로 튜닝하지 않기 위해).
+- TradingAgents는 `requirements.txt`에 커밋 해시로 고정돼 있다. 올리면 보고서 형식이 바뀔 수 있으니, 올린 뒤 관문 1 판정을 다시 돌려 확인한다.
 - 보고서 대조 휴리스틱을 바꿀 때는 `tests/test_report_check.py::test_samsung_report_regression`(FCF 331조 1건만 FAIL)이 유지되는지 확인한다.
 - DART 계정 매칭에서 `PickError`가 나오면 `metrics.py`의 `METRICS`만 고친다. 오류 메시지에 후보 행이 나온다.
 
