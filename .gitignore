@@ -1,0 +1,12 @@
+.cache/
+out/
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ta/
+# DART 원본 응답 캐시(30MB, 다시 받을 수 있음)와 실행 로그·압축본
+data/dart/
+*.log
+*.zip

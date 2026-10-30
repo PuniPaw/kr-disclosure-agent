@@ -1,0 +1,722 @@
+{
+ "ticker": "055550.KS",
+ "source": "dart+yahoo",
+ "currency": "KRW",
+ "sector": "Financial Services",
+ "industry": "Banks - Regional",
+ "forward_pe": 6.6527934,
+ "values": [
+  {
+   "metric": "operating_income",
+   "period": "FY2025",
+   "value": 7023357000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "FY2024",
+   "value": 6458670000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "FY2023",
+   "value": 6100850000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "FY2022",
+   "value": 5905564000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "YTD6-2026-06",
+   "value": 4630734000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "YTD6-2025-06",
+   "value": 3958471000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "TTM",
+   "value": 7695620000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "operating_income",
+   "period": "Q2026-06",
+   "value": 2476281000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2025",
+   "value": 4971561000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2024",
+   "value": 4450177000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2023",
+   "value": 4368035000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2022",
+   "value": 4665643000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "YTD6-2026-06",
+   "value": 3442729000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "YTD6-2025-06",
+   "value": 3037399000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "TTM",
+   "value": 5376891000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "net_income",
+   "period": "Q2026-06",
+   "value": 1820135000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2025",
+   "value": 9730881000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2024",
+   "value": 4626299000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2023",
+   "value": 529846000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2022",
+   "value": 7188440000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "YTD6-2026-06",
+   "value": 14583763000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "YTD6-2025-06",
+   "value": 2257634000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "cfo",
+   "period": "TTM",
+   "value": 22057010000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2025",
+   "value": 637069000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2024",
+   "value": 778774000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2023",
+   "value": 716238000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2022",
+   "value": 943127000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "YTD6-2026-06",
+   "value": 516454000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "YTD6-2025-06",
+   "value": 331854000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "capex",
+   "period": "TTM",
+   "value": 821669000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2025-12",
+   "value": 786013485000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2024-12",
+   "value": 739764256000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2023-12",
+   "value": 691795333000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2026-06",
+   "value": 840894337000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2025-12",
+   "value": 60372324000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2024-12",
+   "value": 58821033000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2023-12",
+   "value": 56321865000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2026-06",
+   "value": 62519770000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2025",
+   "value": 9093812000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2024",
+   "value": 3847525000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2023",
+   "value": -186392000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2022",
+   "value": 6245313000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "YTD6-2026-06",
+   "value": 14067309000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "YTD6-2025-06",
+   "value": 1925780000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "fcf",
+   "period": "TTM",
+   "value": 21235341000000.0,
+   "source": "dart"
+  },
+  {
+   "metric": "revenue",
+   "period": "FY2025",
+   "value": 18390840000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "FY2024",
+   "value": 17571888000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "FY2023",
+   "value": 17096837000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "FY2022",
+   "value": 15068299000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "Q2026-09",
+   "value": 18640834000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "Q2026-06",
+   "value": 5121779000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "Q2026-03",
+   "value": 4683116000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "Q2025-12",
+   "value": 4802923000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "Q2025-09",
+   "value": 9514830000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "Q2026-09",
+   "value": 1584629000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "Q2026-03",
+   "value": 1578543000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "Q2025-12",
+   "value": 456119000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "Q2025-09",
+   "value": 1423544000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "Q2026-06",
+   "value": 1136541000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "Q2026-03",
+   "value": 13447222000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "Q2025-12",
+   "value": -4933404000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "Q2025-09",
+   "value": 12406651000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "Q2025-06",
+   "value": -4247135000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "Q2026-06",
+   "value": 922439000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "Q2026-03",
+   "value": 13144870000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "Q2025-12",
+   "value": -5112630000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "Q2025-09",
+   "value": 12280662000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "Q2025-06",
+   "value": -4419985000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2022-12",
+   "value": 664433230000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2025-12",
+   "value": 41392442000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2024-12",
+   "value": 41672295000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2023-12",
+   "value": 35765819000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2022-12",
+   "value": 31067588000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2022-12",
+   "value": 50731842000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2026-03",
+   "value": 816718546000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2025-09",
+   "value": 782940313000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2025-06",
+   "value": 752691462000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2026-06",
+   "value": 48083610000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2026-03",
+   "value": 40797078000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2025-12",
+   "value": 41392442000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2025-09",
+   "value": 47257253000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cash",
+   "period": "AT2025-06",
+   "value": 39883213000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2026-03",
+   "value": 59059079000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2025-09",
+   "value": 57870562000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2025-06",
+   "value": 57189893000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "revenue",
+   "period": "TTM",
+   "value": 20561245765632.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "gross_profit",
+   "period": "TTM",
+   "value": 20561245765632.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "market_cap",
+   "period": "LATEST",
+   "value": 40252118925312.0,
+   "source": "yahoo"
+  }
+ ],
+ "shadow": [
+  {
+   "metric": "net_income",
+   "period": "FY2025",
+   "value": 4773629000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2024",
+   "value": 4273232000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2023",
+   "value": 4178363000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "FY2022",
+   "value": 4509366000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2025",
+   "value": 9730881000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2024",
+   "value": 4626299000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2023",
+   "value": 529846000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "FY2022",
+   "value": 7188440000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2025",
+   "value": 637069000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2024",
+   "value": 778774000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2023",
+   "value": 716238000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "capex",
+   "period": "FY2022",
+   "value": 943127000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2025",
+   "value": 9093812000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2024",
+   "value": 3847525000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2023",
+   "value": -186392000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "FY2022",
+   "value": 6245313000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "Q2026-06",
+   "value": 1764458000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2025-12",
+   "value": 786013485000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2024-12",
+   "value": 739764256000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2023-12",
+   "value": 691795333000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2025-12",
+   "value": 57959272000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2024-12",
+   "value": 56053756000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2023-12",
+   "value": 53720537000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2026-06",
+   "value": 840894337000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "total_assets",
+   "period": "AT2025-12",
+   "value": 786013485000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2026-06",
+   "value": 60100749000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "equity",
+   "period": "AT2025-12",
+   "value": 57959272000000.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "net_income",
+   "period": "TTM",
+   "value": 5178363740160.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "cfo",
+   "period": "TTM",
+   "value": -28465589911552.0,
+   "source": "yahoo"
+  },
+  {
+   "metric": "fcf",
+   "period": "TTM",
+   "value": 21235341000000.0,
+   "source": "yahoo"
+  }
+ ],
+ "dart_report": "2026-11012",
+ "fetched": "2026-10-30"
+}

@@ -1,0 +1,213 @@
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from gate1 import baseline, claims, compare, rules
+
+REPORTS = Path(__file__).resolve().parent.parent / "data" / "reports"
+
+
+def one(text):
+    """text의 첫 번째 claim."""
+    return claims.extract(text)[0]
+
+
+# --- 추출 ---------------------------------------------------------------
+
+@pytest.mark.parametrize("text, metric, period, value", [
+    ("* 영업이익: 2025년 기준 약 43조 6,010억 원으로", "operating_income", "FY2025", 43.601e12),
+    ("CFO 전년(약 72조 9,826억 원) 대비 2025년 85조 원", "cfo", None, 72.9826e12),
+    ("CFO는 2025년 기준 약 85조 원", "cfo", "FY2025", 85e12),
+    ("총 매출(TTM) 약 485조 2,720억 원", "revenue", "TTM", 485.272e12),
+    ("* 시가총액: 약 1,445조 6,468억 원", "market_cap", "LATEST", 1445.6468e12),
+    ("2026년 7월 종료된 분기 기준 순이익 약 596억 달러", "net_income", "Q2026-07", 59.6e9),
+    ("현금성 자산은 2026년 7월 기준 224억 달러", "cash", "AT2026-07", 22.4e9),
+    ("순이익이 약 59,600백만 달러", "net_income", None, 59.6e9),
+])
+def test_extract_metric_period_value(text, metric, period, value):
+    c = one(text)
+    assert (c["metric"], c["period"]) == (metric, period)
+    assert c["value"] == pytest.approx(value)
+
+
+def test_ratios_and_prices_are_not_claims():
+    assert claims.extract("영업이익률 52.18%, 진입 222,000원, 목표 216.47달러") == []
+
+
+def test_lower_bound_and_modifier():
+    c = one("TTM 기준 매년 50조 원이 넘는 대규모 CapEx를 집행")
+    assert (c["metric"], c["bound"]) == ("capex", "min")
+    first, second = claims.extract("단일 분기 매출이 2026년 7월 종료 분기 900억 달러(약 962억 달러)를 돌파")
+    assert (first["value"], first["bound"]) == (900e8, "min")
+    assert (second["value"], second["bound"]) == (962e8, "eq")  # 괄호 안 값은 실제치
+
+
+def test_table_in_million_usd():
+    md = ("| 구분 | 주요 재무 항목 (단위: 백만 USD) | 비고 |\n| :--- | :--- | :--- |\n"
+          "| **매출액 (Revenue)** | 96,221 (2026-07-26 분기) | x |\n"
+          "| **영업활동현금흐름** | 74,421 (2026-07-26 6개월 누적) | x |\n")
+    got = [(c["metric"], c["period"], c["value"]) for c in claims.extract(md)]
+    assert got == [("revenue", "Q2026-07", 96221e6), ("cfo", "YTD6-2026-07", 74421e6)]
+
+
+# --- 대조 ---------------------------------------------------------------
+
+BASE = {"currency": "KRW", "values": [
+    {"metric": "fcf", "period": "FY2025", "value": 33.162e12},
+    {"metric": "cfo", "period": "YTD6-2026-06", "value": 10e12},
+    {"metric": "total_assets", "period": "AT2026-03", "value": 1},
+    {"metric": "total_assets", "period": "AT2026-06", "value": 1},
+]}
+
+
+def claim(metric, period, value, bound="eq", currency="KRW"):
+    return dict(metric=metric, period=period, value=value, bound=bound, currency=currency)
+
+
+def test_unit_error_is_flagged():
+    r = compare.check(claim("fcf", "FY2025", 331e12, "min"), BASE)
+    assert r["status"] == "FAIL" and "x10^1" in r["reason"]
+
+
+def test_within_tolerance_passes_and_outside_fails():
+    assert compare.check(claim("fcf", "FY2025", 33.2e12), BASE)["status"] == "PASS"
+    r = compare.check(claim("fcf", "FY2025", 36e12), BASE)
+    assert r["status"] == "FAIL" and "단위" not in r["reason"]
+
+
+def test_period_prefix_unique_vs_ambiguous():
+    assert compare.check(claim("cfo", "YTD6-2026", 10e12), BASE)["status"] == "PASS"
+    r = compare.check(claim("total_assets", "AT2026", 1), BASE)
+    assert (r["status"], r["reason"]) == ("NO_BASELINE", "기간 모호")
+
+
+def test_alternative_definition_is_named():
+    base = {"currency": "KRW", "values": [
+        {"metric": "fcf", "period": "TTM", "value": 138.8e12},
+        {"metric": "fcf_levered", "period": "TTM", "value": 69.55e12}]}
+    r = compare.check(claim("fcf", "TTM", 69.55e12), base)
+    assert r["status"] == "FAIL" and "fcf_levered" in r["reason"]
+
+
+def test_currency_mismatch_is_not_judged():
+    r = compare.check(claim("fcf", "FY2025", 33e9, currency="USD"), BASE)
+    assert r["status"] == "NO_BASELINE"
+
+
+# --- 규칙 ---------------------------------------------------------------
+
+def test_financial_sector_is_not_applicable():
+    app, _ = rules.cashflow_applicability("Financial Services", 6e12, -29e12)
+    assert app == "N/A" and rules.fcf_le_cfo(None, -29e12, app) == "N/A"
+
+
+def test_negative_cfo_with_profit_needs_review():
+    assert rules.cashflow_applicability("Consumer Cyclical", 7e12, -2e12)[0] == "REVIEW"
+
+
+def test_fcf_le_cfo():
+    assert rules.fcf_le_cfo(331e12, 85e12) == "FAIL"
+    assert rules.fcf_le_cfo(33e12, 85e12) == "PASS"
+
+
+def test_implied_ni_grade_samsung_numbers():
+    # 시가총액 1,461.9조, forward P/E 3.106, 최근 분기 순이익 71.27조 → 1.65
+    ratio, grade = rules.implied_ni_grade(1461.9e12, 3.106, 71.27e12)
+    assert ratio == pytest.approx(1.65, abs=0.01) and grade == "공시로 확인 불가"
+    assert rules.implied_ni_grade(1e12, -5, 1e10) == (None, "N/A")
+
+
+# --- 실제 보고서 회귀 (data/baselines 스냅샷 기준) ----------------------
+
+def run(report, ticker):
+    text = (REPORTS / report / "complete_report.md").read_text(encoding="utf-8")
+    return [compare.check(c, baseline.load(ticker)) for c in claims.extract(text)]
+
+
+def test_samsung_report_regression():
+    results = run("005930.KS_20261027_074910", "005930.KS")
+    fails = [r for r in results if r["status"] == "FAIL"]
+    # 세 번째는 기간 미표기 "FCF 약 69.5조" — 같은 levered FCF 를 다시 인용한 것
+    assert [(r["metric"], r["period"]) for r in fails] == [("fcf", "FY2025"), ("fcf", "TTM"),
+                                                           ("fcf", None)]
+    assert "x10^1" in fails[0]["reason"]
+    # 보고서의 TTM FCF 69.55조는 Yahoo levered FCF 값이고, CFO-CapEx(DART 138.8조)와 다르다
+    assert "정의 차이" in fails[1]["reason"]
+    assert Counter(r["status"] for r in results)["PASS"] >= 14
+
+
+def test_nvda_report_generalization_has_no_false_fail():
+    results = run("NVDA_20261027_033751", "NVDA")
+    assert not [r for r in results if r["status"] == "FAIL"]
+    assert Counter(r["status"] for r in results)["PASS"] >= 10
+
+
+def test_batch_over_report_folder(capsys):
+    from gate1 import run as cli
+    total = cli.batch(REPORTS)
+    assert total["FAIL"] == 3 and total["PASS"] >= 30
+
+
+def test_precision_and_skipped_items():
+    c = one("2022년 당기순이익 약 4.1조 원")
+    assert c["precision"] == pytest.approx(0.1e12)
+    base = {"currency": "KRW", "values": [{"metric": "net_income", "period": "FY2022", "value": 4.153e12}]}
+    assert compare.check(c, base)["status"] == "PASS"               # 버림 표기 허용
+    assert compare.check({**c, "value": 4.4e12}, base)["status"] == "FAIL"
+    # 자사주 매입액이 앞의 '당기순이익'에 붙지 않아야 한다
+    got = claims.extract("2025년 기준 5.8조 원을 상회하는 당기순이익, 연간 1.48조 원에 달하는 자사주 매입")
+    assert [(x["metric"], x["value"], x["bound"]) for x in got] == [("net_income", 5.8e12, "min")]
+
+
+def test_parenthetical_amount_is_its_own_claim():
+    got = claims.extract("* 매출액 (TTM): 약 189조 1,706억 KRW (2025년 연간 매출액 약 97조 1,467억 KRW)")
+    assert [(x["period"], round(x["value"] / 1e12, 2)) for x in got] == [("TTM", 189.17), ("FY2025", 97.15)]
+
+
+def test_cash_including_short_term_investments():
+    c = one("현금 및 현금성 자산(단기투자자산 포함)이 2023년 약 5조 824억 원")
+    assert (c["metric"], c["period"]) == ("cash_sti", "AT2023")
+
+
+def test_injection_detects_known_error_shapes():
+    from gate1 import inject
+    md = "* 영업활동현금흐름: 2025년 기준 약 3조 958억 원\n* 잉여현금흐름: 2025년 기준 약 1조 원"
+    base = {"currency": "KRW", "values": [
+        {"metric": "cfo", "period": "FY2025", "value": 3.0958e12},
+        {"metric": "fcf", "period": "FY2025", "value": 1.0e12}]}
+    results = inject.run(md, base)
+    kinds = {k for k, _, _ in results}
+    assert {"x10", "div10", "digit_drop", "transpose", "metric_swap"} <= kinds
+    assert all(detected for _, detected, _ in results)
+    assert inject.fmt(3.0096e12, {"text": "3조 958억", "currency": "KRW", "precision": 1e8}) == "3조 96억 원"
+
+
+def test_table_row_with_eok_won_is_not_a_unit_header():
+    got = claims.extract("| 재무구조 | 유동비율 1.33, 총자산 36조 8,000억 원 | 탄탄 |")
+    assert [(c["metric"], c["value"]) for c in got] == [("total_assets", 36.8e12)]
+
+
+def test_negative_and_loss_amounts():
+    got = claims.extract("- 잉여현금흐름: 대규모 CAPEX 집행으로 인해 2024년(-7조 4,087억 KRW) 마이너스")
+    assert [(c["metric"], c["period"], c["value"]) for c in got] == [("fcf", "FY2024", -7.4087e12)]
+    (c,) = claims.extract("2025년 당기순손실 약 1조 728억 원")
+    assert (c["metric"], c["value"]) == ("net_income", -1.0728e12)
+    (c,) = claims.extract("2025년에도 6조 원이 넘는 대규모 마이너스 FCF")
+    assert (c["value"], c["bound"]) == (-6e12, "max")
+    base = {"currency": "KRW", "values": [{"metric": "fcf", "period": "FY2025", "value": -6.57e12}]}
+    assert compare.check(c, base)["status"] == "PASS"
+
+
+def test_period_less_amount_uses_recent_values():
+    base = {"currency": "KRW", "values": [
+        {"metric": "revenue", "period": "TTM", "value": 188.7e12},
+        {"metric": "revenue", "period": "FY2025", "value": 186.2e12},
+        {"metric": "revenue", "period": "FY2023", "value": 162.7e12}]}
+    (c,) = claims.extract("매출액은 최근 회계연도 기준 1,862조 원 규모")
+    r = compare.check(c, base)
+    assert r["status"] == "FAIL" and "x10^1" in r["reason"]           # 현대차 실제 오류
+    (c,) = claims.extract("매출액 약 162조 7,000억 원")
+    assert compare.check(c, base)["status"] == "NO_BASELINE"           # 옛 연도 값: 판정 보류
+    (c,) = claims.extract("과거 호황기 매출액 최대 200조 원 대")
+    assert compare.check(c, base)["status"] == "NO_BASELINE"           # 시점 모호

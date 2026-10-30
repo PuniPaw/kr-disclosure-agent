@@ -1,0 +1,12 @@
+000270.KS_20261030_115143        PASS  11 FAIL   1 NO_BASELINE   7
+    FAIL fcf TTM 2.85조 기준 5.67조  차이 -49.8% / 정의 차이: fcf_levered(TTM)와 일치
+068270.KS_20261030_114003        PASS   3 FAIL   0 NO_BASELINE   9
+373220.KS_20261030_112421        PASS   7 FAIL   7 NO_BASELINE   3
+    FAIL fcf FY2024 7.41조 기준 -7.41조  차이 -200.0%
+    FAIL fcf FY2025 6.57조 기준 -6.57조  차이 -200.0%
+    FAIL cfo FY2025 10.00조 기준 4.43조  차이 +125.6%
+    FAIL fcf FY2025 6.00조 기준 -6.57조  차이 -191.4%
+    FAIL revenue FY2025 1.07조 기준 23.67조  차이 -95.5%
+    FAIL fcf FY2025 1.07조 기준 -6.57조  차이 -116.3%
+    FAIL fcf FY2025 7.00조 기준 -6.57조  차이 -206.6%
+합계 {'PASS': 21, 'NO_BASELINE': 19, 'FAIL': 8}

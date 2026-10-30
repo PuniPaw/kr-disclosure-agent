@@ -1,0 +1,13 @@
+digit_drop     8/8   100%
+div10         19/21  90%
+metric_swap   13/15  87%
+transpose     16/18  89%
+x10           20/21  95%
+합계 76/83 91.6%
+  놓침 x10 revenue TTM 추출 못함
+  놓침 div10 revenue TTM 추출 못함
+  놓침 transpose revenue TTM 추출 못함
+  놓침 metric_swap revenue TTM 추출 못함
+  놓침 div10 revenue FY2025 추출 못함
+  놓침 transpose revenue FY2025 추출 못함
+  놓침 metric_swap revenue FY2025 추출 못함

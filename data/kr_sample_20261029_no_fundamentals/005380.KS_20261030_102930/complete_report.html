@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>005380.KS 2026-10-29 Underweight: TradingAgents report</title>
+<style>
+:root {
+  --paper: #fbfbfa; --ink: #1c2126; --muted: #5d6670; --rule: #e2e5e8; --wash: #f2f4f5;
+  --accent: #087a59; --up: #087a59; --down: #b4372f; --level: #5d6670; --edge: #d3d8dc; --mark: #878f97;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131a1f; --ink: #e4e8eb; --muted: #9aa6af; --rule: #263239; --wash: #1a242a;
+    --accent: #14c290; --up: #14c290; --down: #ef6f63; --level: #9aa6af; --edge: #3d4c55; --mark: #66737c;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .masthead .logo [stroke="#363636"] { stroke: var(--muted); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.62 var(--serif); font-kerning: normal;
+}
+.page { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; }
+main h2, main h3 { scroll-margin-top: 1rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+h1, h2, h3, h4 { text-wrap: balance; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.masthead { padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
+/* The logo leads at the top left, where readers look for it, 24px tall (the usual
+   on-screen floor for a wordmark) with at least its height clear below. */
+.masthead .logo { display: block; width: fit-content; margin: 0 0 2.25rem; }
+.masthead .logo svg { display: block; height: 1.5rem; width: auto; }
+.masthead h1 {
+  margin: 0; font: 600 2.6rem/1.1 var(--sans); letter-spacing: -0.02em;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.5em;
+}
+.masthead .rating { font-weight: 500; }
+.rating.up { color: var(--up); } .rating.down { color: var(--down); } .rating.level { color: var(--level); }
+.rating.review { color: var(--muted); font-style: italic; }
+.masthead .date { margin: 0.55rem 0 1.5rem; font: 1rem/1.4 var(--sans); color: var(--muted); }
+.run { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.25rem;
+  font: 0.85rem/1.5 var(--sans); }
+.run > div { display: contents; }
+.run dt { color: var(--muted); }
+.run dd { margin: 0; overflow-wrap: anywhere; }
+.run .note dd { color: var(--down); }
+.field { display: inline-block; margin: 0 0.15rem 0.15rem 0; padding: 0 0.4rem; border: 1px solid var(--edge);
+  border-radius: 4px; background: var(--wash); font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.run .group { display: inline-block; margin-right: 0.9rem; white-space: nowrap; }
+.run .group > .name { color: var(--muted); margin-right: 0.3rem; }
+.run .then { color: var(--muted); margin: 0 0.2rem; }
+
+/* The sections: listed under the header on narrow screens. On wide ones, a
+   quiet rail centred on the left edge (numerals for the sections, short bars
+   for their agents) that opens into the full list when pointed at or focused. */
+.contents { margin: 2.25rem 0 0; font: 0.9rem/1.45 var(--sans); }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents > ul > li { margin: 0 0 0.75rem; }
+.contents ul ul { margin-top: 0.2rem; padding-left: 1.6rem; font-size: 0.85rem; }
+.contents ul ul li { margin: 0.1rem 0; }
+.contents a { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); text-decoration: none; }
+.contents > ul > li > a { color: var(--ink); }
+.contents .num { min-width: 1.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contents .bar { display: none; }
+.contents a:hover .label, .contents a:focus-visible .label { color: var(--accent); text-decoration: underline; }
+.to-top { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding: 0.25rem 0.6rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); text-decoration: none; }
+
+@media (min-width: 60rem) {
+  .contents { position: fixed; left: 1rem; top: 50%; transform: translateY(-50%); z-index: 1;
+    max-height: 86vh; overflow-y: auto; overscroll-behavior: contain; margin: 0;
+    padding: 0.7rem 0.9rem; border: 1px solid transparent; border-radius: 6px;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  .contents > ul > li { margin: 0 0 0.35rem; }
+  .contents ul ul { margin-top: 0; padding-left: 0; }
+  .contents ul ul li { margin: 0; }
+  /* Marks reach 3:1 contrast and rows 24px, the WCAG 2.2 floors for a control's
+     visual cue and its pointer target. */
+  .contents a { min-height: 1.5rem; }
+  .contents .num { min-width: 1.4rem; }
+  .contents .bar { display: block; flex: none; width: 1.25rem; height: 2px; margin-left: 0.2rem;
+    border-radius: 1px; background: var(--mark); }
+  .contents .label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: opacity 0.15s, max-width 0.2s; }
+  .contents:hover, .contents:focus-within { background: var(--paper); border-color: var(--rule);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.08); }
+  .contents:hover .label, .contents:focus-within .label { max-width: 18rem; opacity: 1; }
+  .contents a:hover .bar, .contents a:focus-visible .bar { background: var(--accent); }
+  .to-top { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contents, .contents .label { transition: none; }
+}
+
+/* The maker's credit: one quiet line at the foot. */
+.credit { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); }
+.credit a { color: inherit; text-decoration: none; }
+.credit a.brand { color: var(--accent); }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; }
+
+/* Three levels of separation: the five groups, the agents within a group, and
+   breaks an agent draws inside its own text. */
+main h2 {
+  margin: 4.5rem 0 0.25rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+  font: 600 1.45rem/1.3 var(--sans); letter-spacing: -0.01em;
+}
+main section:first-child h2 { margin-top: 3rem; }
+main h3 { margin: 2.75rem 0 0.75rem; padding-top: 1.1rem; border-top: 1px solid var(--rule);
+  font: 600 1.15rem/1.35 var(--sans); color: var(--accent); }
+main h2 + h3 { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+main h4, main h5, main h6 { margin: 1.75rem 0 0.5rem; font: 600 1rem/1.4 var(--sans); }
+main h5, main h6 { color: var(--muted); }
+main p, main ul, main ol { margin: 0 0 1rem; }
+main li { margin: 0.25rem 0; }
+main strong { font-weight: 650; }
+main blockquote { margin: 1.25rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--rule);
+  color: var(--muted); }
+main code { font: 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+main pre { background: var(--wash); padding: 0.9rem 1rem; border-radius: 4px; overflow-x: auto; }
+main pre code { background: none; padding: 0; }
+main hr { width: 3rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--rule); }
+
+.table { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font: 0.86rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; border-bottom-color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 34rem) {
+  body { font-size: 16px; }
+  .page { padding: 2rem 1rem 3rem; }
+  .masthead h1 { font-size: 2rem; }
+  .masthead .logo svg { height: 1.25rem; }
+  .run { grid-template-columns: 1fr; gap: 0 0; }
+  .run dd { margin-bottom: 0.45rem; }
+  .run .group { white-space: normal; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #000; --wash: #f2f2f2;
+    --edge: #bbb; --up: #087a59; --down: #b4372f; --level: #444; }
+  body { font-size: 11pt; }
+  .table { overflow: visible; }
+  .page { max-width: none; padding: 0; }
+  .contents, .to-top { display: none; }
+  main h2 { break-before: page; border-top: 0; margin-top: 0; }
+  main section:first-child h2 { break-before: auto; }
+  main h3, main h4 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+  table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="masthead">
+<a class="logo" href="https://tauric.ai" rel="noopener" aria-label="Tauric Research"><svg width="993" height="115" viewBox="0 0 993 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M189.86 95.0459V37.9779H165.924V29.9259H223.74V37.9779H199.804V95.0459H189.86ZM251.026 46.4259C256.071 46.4259 260.178 47.0272 263.345 48.2299C266.514 49.4032 268.89 51.3686 270.474 54.1259C272.058 56.8832 272.85 60.6379 272.85 65.3899V95.0459H264.666L263.961 89.8979H263.434C261.644 91.7752 259.386 93.2419 256.657 94.2979C253.929 95.3246 251.025 95.8379 247.946 95.8379C244.426 95.8379 241.419 95.2952 238.925 94.2099C236.432 93.0952 234.54 91.5406 233.249 89.5459C231.959 87.5512 231.313 85.2046 231.313 82.5059C231.313 78.2526 232.897 74.9672 236.065 72.6499C239.263 70.3032 244.337 68.8219 251.29 68.2059L263.258 67.0179V64.7299C263.258 61.9139 262.774 59.7139 261.806 58.1299C260.838 56.5459 259.371 55.4312 257.406 54.7859C255.47 54.1406 252.888 53.8179 249.662 53.8179C247.432 53.8179 245.012 54.0086 242.401 54.3899C239.82 54.7712 237.341 55.3432 234.965 56.1059V48.8019C237.312 48.0392 239.908 47.4526 242.754 47.0419C245.628 46.6312 248.386 46.4259 251.026 46.4259ZM250.541 89.0619C252.888 89.0619 255.162 88.6512 257.362 87.8299C259.562 86.9792 261.527 85.7179 263.258 84.0459V72.8259L252.038 73.9259C248.136 74.3659 245.35 75.2166 243.678 76.4779C242.005 77.7099 241.169 79.4699 241.169 81.7579C241.169 84.0752 241.947 85.8792 243.501 87.1699C245.056 88.4312 247.403 89.0619 250.541 89.0619ZM313.339 95.8379C307.59 95.8379 303.087 94.2979 299.831 91.2179C296.575 88.1086 294.947 83.2686 294.947 76.6979V47.1739H304.715V76.1699C304.715 80.1886 305.624 83.0779 307.443 84.8379C309.291 86.5979 311.916 87.4779 315.319 87.4779C317.871 87.4779 320.379 86.9939 322.843 86.0259C325.336 85.0286 327.492 83.5766 329.311 81.6699V47.1739H339.079V95.0459H330.983L330.367 89.9419H329.883C327.624 91.8486 325.072 93.3152 322.227 94.3419C319.382 95.3392 316.419 95.8379 313.339 95.8379ZM362.371 47.1739H370.423L371.171 53.2899H371.743C373.474 51.2072 375.703 49.5792 378.431 48.4059C381.188 47.2326 384.063 46.6459 387.055 46.6459C388.756 46.6459 390.355 46.7926 391.851 47.0859V55.8419C390.414 55.5779 388.654 55.4459 386.571 55.4459C383.99 55.4459 381.364 55.9446 378.695 56.9419C376.026 57.9392 373.84 59.4206 372.139 61.3859V95.0459H362.371V47.1739ZM409.069 95.0459V47.1739H418.837V95.0459H409.069ZM413.953 37.8459C411.871 37.8459 410.287 37.3912 409.201 36.4819C408.145 35.5726 407.617 34.2672 407.617 32.5659C407.617 30.8352 408.145 29.5152 409.201 28.6059C410.287 27.6672 411.871 27.1979 413.953 27.1979C416.036 27.1979 417.605 27.6672 418.661 28.6059C419.747 29.5152 420.289 30.8352 420.289 32.5659C420.289 34.2672 419.747 35.5726 418.661 36.4819C417.605 37.3912 416.036 37.8459 413.953 37.8459ZM464.85 95.9259C456.607 95.9259 450.315 93.8432 445.974 89.6779C441.662 85.5126 439.506 79.3526 439.506 71.1979C439.506 63.0139 441.779 56.8392 446.326 52.6739C450.902 48.5086 457.575 46.4259 466.346 46.4259C470.716 46.4259 474.735 46.9246 478.402 47.9219V55.7099C476.378 55.2406 474.486 54.8886 472.726 54.6539C470.966 54.4192 469.118 54.3019 467.182 54.3019C461.168 54.3019 456.71 55.6512 453.806 58.3499C450.931 61.0486 449.494 65.2872 449.494 71.0659C449.494 76.8739 450.858 81.1566 453.586 83.9139C456.343 86.6712 460.42 88.0499 465.818 88.0499C467.695 88.0499 469.616 87.8886 471.582 87.5659C473.547 87.2139 475.82 86.6712 478.402 85.9379V93.7259C474.236 95.1926 469.719 95.9259 464.85 95.9259ZM574.428 95.0459L553.704 69.0859C553.176 69.1152 552.37 69.1299 551.284 69.1299C548.38 69.1299 544.978 68.9832 541.076 68.6899V95.0459H531.308V31.4659C537.967 29.9699 544.846 29.2219 551.944 29.2219C561.595 29.2219 568.752 30.8059 573.416 33.9739C578.08 37.1126 580.412 42.1286 580.412 49.0219C580.412 54.0086 579.004 58.0859 576.188 61.2539C573.402 64.4219 569.266 66.6366 563.78 67.8979L585.648 95.0459H574.428ZM541.076 61.2099C543.071 61.4152 544.816 61.5619 546.312 61.6499C547.838 61.7379 549.627 61.7819 551.68 61.7819C558.427 61.7819 563.34 60.7699 566.42 58.7459C569.5 56.6926 571.04 53.4952 571.04 49.1539C571.04 46.0739 570.395 43.6099 569.104 41.7619C567.843 39.9139 565.863 38.5792 563.164 37.7579C560.495 36.9366 556.975 36.5259 552.604 36.5259C550.404 36.5259 548.424 36.6139 546.664 36.7899C544.904 36.9659 543.042 37.2299 541.076 37.5819V61.2099ZM642.947 74.0139H608.231C608.407 77.4752 609.155 80.2766 610.475 82.4179C611.795 84.5299 613.775 86.0846 616.415 87.0819C619.055 88.0792 622.443 88.5779 626.579 88.5779C630.686 88.5779 635.233 87.9472 640.219 86.6859V93.9459C635.027 95.2659 630.026 95.9259 625.215 95.9259C616.298 95.9259 609.61 93.9166 605.151 89.8979C600.722 85.8499 598.507 79.6166 598.507 71.1979C598.507 65.9179 599.402 61.4299 601.191 57.7339C602.981 54.0379 605.562 51.2366 608.935 49.3299C612.338 47.3939 616.43 46.4259 621.211 46.4259C628.251 46.4259 633.634 48.5819 637.359 52.8939C641.085 57.1766 642.947 63.3659 642.947 71.4619V74.0139ZM621.079 52.8939C616.973 52.8939 613.834 54.1406 611.663 56.6339C609.493 59.0979 608.334 62.9259 608.187 68.1179H633.751C633.634 62.9259 632.519 59.0979 630.407 56.6339C628.295 54.1406 625.186 52.8939 621.079 52.8939ZM677.365 95.9259C671.352 95.9259 665.896 95.2219 660.997 93.8139V86.7299C666.248 88.1966 671.718 88.9299 677.409 88.9299C681.809 88.9299 684.977 88.3432 686.913 87.1699C688.849 85.9672 689.817 84.2219 689.817 81.9339C689.817 80.7019 689.597 79.6899 689.157 78.8979C688.717 78.0766 687.969 77.4019 686.913 76.8739C685.857 76.3166 684.405 75.8912 682.557 75.5979L674.065 74.2779C669.137 73.4859 665.573 71.9899 663.373 69.7899C661.202 67.5899 660.117 64.6419 660.117 60.9459C660.117 56.4579 661.965 52.9232 665.661 50.3419C669.386 47.7312 675.062 46.4259 682.689 46.4259C685.094 46.4259 687.485 46.5872 689.861 46.9099C692.266 47.2032 694.481 47.6432 696.505 48.2299V55.2699C692.046 54.0379 687.456 53.4219 682.733 53.4219C677.893 53.4219 674.476 54.0526 672.481 55.3139C670.486 56.5752 669.489 58.3206 669.489 60.5499C669.489 62.2219 670.002 63.5859 671.029 64.6419C672.056 65.6686 673.889 66.4166 676.529 66.8859L685.021 68.2059C689.92 68.9686 693.513 70.3766 695.801 72.4299C698.089 74.4832 699.233 77.4606 699.233 81.3619C699.233 84.3832 698.412 86.9792 696.769 89.1499C695.156 91.3206 692.706 92.9926 689.421 94.1659C686.165 95.3392 682.146 95.9259 677.365 95.9259ZM760.579 74.0139H725.863C726.039 77.4752 726.787 80.2766 728.107 82.4179C729.427 84.5299 731.407 86.0846 734.047 87.0819C736.687 88.0792 740.075 88.5779 744.211 88.5779C748.317 88.5779 752.864 87.9472 757.851 86.6859V93.9459C752.659 95.2659 747.657 95.9259 742.847 95.9259C733.929 95.9259 727.241 93.9166 722.783 89.8979C718.353 85.8499 716.139 79.6166 716.139 71.1979C716.139 65.9179 717.033 61.4299 718.823 57.7339C720.612 54.0379 723.193 51.2366 726.567 49.3299C729.969 47.3939 734.061 46.4259 738.843 46.4259C745.883 46.4259 751.265 48.5819 754.991 52.8939C758.716 57.1766 760.579 63.3659 760.579 71.4619V74.0139ZM738.711 52.8939C734.604 52.8939 731.465 54.1406 729.295 56.6339C727.124 59.0979 725.965 62.9259 725.819 68.1179H751.383C751.265 62.9259 750.151 59.0979 748.039 56.6339C745.927 54.1406 742.817 52.8939 738.711 52.8939ZM796.986 46.4259C802.032 46.4259 806.138 47.0272 809.306 48.2299C812.474 49.4032 814.85 51.3686 816.434 54.1259C818.018 56.8832 818.81 60.6379 818.81 65.3899V95.0459H810.626L809.922 89.8979H809.394C807.605 91.7752 805.346 93.2419 802.618 94.2979C799.89 95.3246 796.986 95.8379 793.906 95.8379C790.386 95.8379 787.38 95.2952 784.886 94.2099C782.393 93.0952 780.501 91.5406 779.21 89.5459C777.92 87.5512 777.274 85.2046 777.274 82.5059C777.274 78.2526 778.858 74.9672 782.026 72.6499C785.224 70.3032 790.298 68.8219 797.25 68.2059L809.218 67.0179V64.7299C809.218 61.9139 808.734 59.7139 807.766 58.1299C806.798 56.5459 805.332 55.4312 803.366 54.7859C801.43 54.1406 798.849 53.8179 795.622 53.8179C793.393 53.8179 790.973 54.0086 788.362 54.3899C785.781 54.7712 783.302 55.3432 780.926 56.1059V48.8019C783.273 48.0392 785.869 47.4526 788.714 47.0419C791.589 46.6312 794.346 46.4259 796.986 46.4259ZM796.502 89.0619C798.849 89.0619 801.122 88.6512 803.322 87.8299C805.522 86.9792 807.488 85.7179 809.218 84.0459V72.8259L797.998 73.9259C794.097 74.3659 791.31 75.2166 789.638 76.4779C787.966 77.7099 787.13 79.4699 787.13 81.7579C787.13 84.0752 787.908 85.8792 789.462 87.1699C791.017 88.4312 793.364 89.0619 796.502 89.0619ZM841.524 47.1739H849.576L850.324 53.2899H850.896C852.627 51.2072 854.856 49.5792 857.584 48.4059C860.341 47.2326 863.216 46.6459 866.208 46.6459C867.909 46.6459 869.508 46.7926 871.004 47.0859V55.8419C869.567 55.5779 867.807 55.4459 865.724 55.4459C863.143 55.4459 860.517 55.9446 857.848 56.9419C855.179 57.9392 852.993 59.4206 851.292 61.3859V95.0459H841.524V47.1739ZM909.164 95.9259C900.921 95.9259 894.629 93.8432 890.288 89.6779C885.976 85.5126 883.82 79.3526 883.82 71.1979C883.82 63.0139 886.093 56.8392 890.64 52.6739C895.216 48.5086 901.889 46.4259 910.66 46.4259C915.03 46.4259 919.049 46.9246 922.716 47.9219V55.7099C920.692 55.2406 918.8 54.8886 917.04 54.6539C915.28 54.4192 913.432 54.3019 911.496 54.3019C905.482 54.3019 901.024 55.6512 898.12 58.3499C895.245 61.0486 893.808 65.2872 893.808 71.0659C893.808 76.8739 895.172 81.1566 897.9 83.9139C900.657 86.6712 904.734 88.0499 910.132 88.0499C912.009 88.0499 913.93 87.8886 915.896 87.5659C917.861 87.2139 920.134 86.6712 922.716 85.9379V93.7259C918.55 95.1926 914.033 95.9259 909.164 95.9259ZM941.796 23.9419H951.564V52.2779H952.048C954.248 50.3712 956.756 48.9192 959.572 47.9219C962.417 46.9246 965.395 46.4259 968.504 46.4259C974.019 46.4259 978.375 47.9952 981.572 51.1339C984.769 54.2432 986.368 59.0686 986.368 65.6099V95.0459H976.6V66.0939C976.6 62.0459 975.661 59.1566 973.784 57.4259C971.936 55.6952 969.237 54.8299 965.688 54.8299C963.048 54.8299 960.481 55.3286 957.988 56.3259C955.524 57.2939 953.383 58.7312 951.564 60.6379V95.0459H941.796V23.9419Z" fill="#14C290"/>
+<rect x="0.205322" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="15.0187" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.445" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.7506" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="100.716" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+</svg></a>
+<h1><span class="ticker">005380.KS</span> <span class="rating down">Underweight</span></h1>
+<p class="date">Analysis of 2026-10-29</p>
+<dl class="run"><div class="detail"><dt>Generated</dt><dd>2026-10-30 10:29</dd></div><div class="detail"><dt>Deep model</dt><dd><span class="field">google</span> <span class="field">gemini-3.8-flash</span></dd></div><div class="detail"><dt>Quick model</dt><dd><span class="field">google</span> <span class="field">gemini-3.5-flash-lite</span></dd></div><div class="detail"><dt>Analysts</dt><dd><span class="field">market</span> <span class="field">news</span> <span class="field">fundamentals</span></dd></div><div class="detail"><dt>Debate rounds</dt><dd><span class="group"><span class="name">research</span><span class="field">1</span></span> <span class="group"><span class="name">risk</span><span class="field">1</span></span></dd></div><div class="detail"><dt>Data vendors</dt><dd><span class="group"><span class="name">Prices</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Indicators</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Fundamentals</span><span class="field">sec_edgar</span> <span class="then">→</span> <span class="field">yfinance</span></span> <span class="group"><span class="name">News</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Macro</span><span class="field">fred</span></span> <span class="group"><span class="name">Prediction markets</span><span class="field">polymarket</span></span></dd></div><div class="detail"><dt>Version</dt><dd>TradingAgents 0.7.0</dd></div></dl>
+</header>
+<nav class="contents" aria-label="Sections"><ul><li><a href="#s1"><span class="num">I</span> <span class="label">Analyst Team Reports</span></a><ul><li><a href="#s1-1"><span class="bar"></span> <span class="label">Market Analyst</span></a></li><li><a href="#s1-2"><span class="bar"></span> <span class="label">News Analyst</span></a></li><li><a href="#s1-3"><span class="bar"></span> <span class="label">Fundamentals Analyst</span></a></li></ul></li><li><a href="#s2"><span class="num">II</span> <span class="label">Research Team Decision</span></a><ul><li><a href="#s2-1"><span class="bar"></span> <span class="label">Bull Researcher</span></a></li><li><a href="#s2-2"><span class="bar"></span> <span class="label">Bear Researcher</span></a></li><li><a href="#s2-3"><span class="bar"></span> <span class="label">Research Manager</span></a></li></ul></li><li><a href="#s3"><span class="num">III</span> <span class="label">Trading Team Plan</span></a><ul><li><a href="#s3-1"><span class="bar"></span> <span class="label">Trader</span></a></li></ul></li><li><a href="#s4"><span class="num">IV</span> <span class="label">Risk Management Team Decision</span></a><ul><li><a href="#s4-1"><span class="bar"></span> <span class="label">Aggressive Analyst</span></a></li><li><a href="#s4-2"><span class="bar"></span> <span class="label">Conservative Analyst</span></a></li><li><a href="#s4-3"><span class="bar"></span> <span class="label">Neutral Analyst</span></a></li></ul></li><li><a href="#s5"><span class="num">V</span> <span class="label">Portfolio Manager Decision</span></a><ul><li><a href="#s5-1"><span class="bar"></span> <span class="label">Portfolio Manager</span></a></li></ul></li></ul></nav>
+<main>
+<section id="s1"><h2>I. Analyst Team Reports</h2><h3 id="s1-1">Market Analyst</h3>
+<p>종목 분석 결과보고서 (<code>005380.KS</code>, 현대자동차)</p>
+<h6>1. 시장 상황 및 기술적 지표 선정 개요</h6>
+<p>2026년 10월 29일 기준, <code>005380.KS</code> (현대자동차)에 대한 종합적인 기술적 분석을 수행하였습니다. 지정된 카테고리별로 중복을 피하고 상호 보완적인 정보를 제공하는 8개의 핵심 지표를 선정하여 심층 분석을 진행하였습니다.</p>
+<ul>
+<li><strong>이동평균선 (Moving Averages)</strong>: <code>close_10_ema</code> (단기 모멘텀 및 빠른 진입/이탈 포착), <code>close_50_sma</code> (중기 추세 방향 및 동적 지지·저항선), <code>close_200_sma</code> (장기 추세 벤치마크)</li>
+<li><strong>MACD 관련 지표</strong>: <code>macd</code> (추세 변화 및 다이버전스 포착), <code>macds</code> (시그널 선 교차를 통한 트리거)</li>
+<li><strong>모멘텀 지표</strong>: <code>rsi</code> (과매수/과매도 구간 식별)</li>
+<li><strong>변동성 지표</strong>: <code>atr</code> (변동성 측정 및 리스크 관리·손절폭 설정), <code>boll_lb</code> (볼린저 밴드 하단으로 과매도 구간 및 반등 지점 확인)</li>
+</ul>
+<hr />
+<h6>2. 세부 기술적 분석 및 트렌드 관찰</h6>
+<h6>① 장·단기 추세 및 이동평균선 분석</h6>
+<ul>
+<li><strong>장기 추세 (<code>close_200_sma</code> = 470,833.93원)</strong>: 종가(292,500.00원)가 200일 단순이동평균선을 크게 밑돌고 있어, 장기적인 하락 추세가 명확하게 이어지고 있습니다.</li>
+<li><strong>중기 추세 (<code>close_50_sma</code> = 359,165.69원)</strong>: 50일 이동평균선 역시 하향 기울기를 유지하며 중기 하락 국면을 대변하고 있습니다. 현재 주가는 50일 이동평균선 아래에 위치하여 매도 우위 국면입니다.</li>
+<li><strong>단기 모멘텀 (<code>close_10_ema</code> = 301,127.51원)</strong>: 최근 주가(292,500.00원)가 10일 지수이동평균선 부근에서 등락을 보이고 있으나, 단기 이동평균선이 여전히 우하향하고 있어 추세적 반전은 확인되지 않았습니다.</li>
+</ul>
+<h6>② 모멘텀 및 추세 변동 (<code>rsi</code>, <code>macd</code>)</h6>
+<ul>
+<li><strong>RSI (<code>rsi</code> = 32.18)</strong>: 30선 부근에 근접하여 과매도 영역에 진입해 있습니다. 이는 추가적인 하락 압력이 다소 완화될 수 있음을 시사하나, 강한 상승 반전 신호가 나타나기 전까지는 보수적인 접근이 요구됩니다.</li>
+<li><strong>MACD (<code>macd</code> = -19,363.62, <code>macds</code> = -19,363.74, <code>macdh</code> = 0.12)</strong>: MACD 라인과 시그널 라인이 거의 수렴하며 히스토그램이 0.12로 미미한 플러스를 기록하고 있으나, 마이너스 영역에서의 횡보세로 하락 모멘텀이 일시적으로 둔화된 상태입니다.</li>
+</ul>
+<h6>③ 변동성 및 밴드 분석 (<code>atr</code>, <code>boll_lb</code>)</h6>
+<ul>
+<li><strong>ATR (<code>atr</code> = 14,522.63)</strong>: 일일 평균 변동폭이 약 14,522원으로 측정되어, 최근 주가 변동성이 여전히 존재함을 나타냅니다.</li>
+<li><strong>볼린저 밴드 하단 (<code>boll_lb</code> = 274,660.90원)</strong>: 최근 거래일 저가(286,500.00원) 및 종가(292,500.00원)가 밴드 하단(274,660.90원)과 중간 밴드(<code>boll</code> = 315,725.00원) 사이에 위치하고 있어, 단기적인 지지력 테스트 구간에 있습니다.</li>
+</ul>
+<hr />
+<h6>3. 핵심 포인트 요약 테이블</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th>분석 구분</th>
+<th>지표명</th>
+<th>수치 / 상태</th>
+<th>해석 및 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>가격 및 변동성</strong></td>
+<td>종가 / ATR</td>
+<td>292,500.00원 / 14,522.63</td>
+<td>최근 거래일(2026-10-29) 기준 하단 지지력 확인 및 변동성 유지</td>
+</tr>
+<tr>
+<td><strong>장기 추세</strong></td>
+<td>close_200_sma</td>
+<td>470,833.93</td>
+<td>장기 하락 추세 지속 (주가가 200 SMA 하단에 위치)</td>
+</tr>
+<tr>
+<td><strong>중기 추세</strong></td>
+<td>close_50_sma</td>
+<td>359,165.69</td>
+<td>중기 하방 압력 지속, 주요 저항선으로 작용</td>
+</tr>
+<tr>
+<td><strong>단기 모멘텀</strong></td>
+<td>close_10_ema</td>
+<td>301,127.51</td>
+<td>단기 이평선 아래에 위치하며 하락 압력 반영</td>
+</tr>
+<tr>
+<td><strong>모멘텀 / 과매도</strong></td>
+<td>rsi</td>
+<td>32.18</td>
+<td>과매도 구간(30 부근) 진입으로 단기 반발 매수세 유입 가능성</td>
+</tr>
+<tr>
+<td><strong>MACD 추세</strong></td>
+<td>macd / macdh</td>
+<td>-19,363.62 / 0.12</td>
+<td>마이너스권에서 모멘텀 둔화 및 수렴 국면</td>
+</tr>
+<tr>
+<td><strong>변동성 밴드</strong></td>
+<td>boll_lb</td>
+<td>274,660.90</td>
+<td>볼린저 밴드 하단 지지 테스트 구간</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><strong>Rating</strong>: SELL</p>
+<p>FINAL TRANSACTION PROPOSAL: 당사의 기술적 분석 결과, 장기(<code>close_200_sma</code> 470,833.93) 및 중기(<code>close_50_sma</code> 359,165.69) 하락 추세가 공고하며, 종가(292,500.00원)가 주요 이동평균선들을 크게 하회하고 있습니다. RSI(32.18)가 과매도 국면에 진입하여 기술적 반등의 가능성은 열려 있으나, 추세 전환을 확신할 만한 모멘텀(MACD 제로선 부근 횡보)이 부족합니다. 따라서 현 구간에서는 신규 매수를 자제하고 추가 하락 리스크에 대비한 리스크 관리가 필요하므로 <strong>SELL</strong> 의견을 제시합니다.</p>
+<h3 id="s1-2">News Analyst</h3>
+<p><strong>종목 분석 보고서: 현대자동차 (005380.KS)</strong></p>
+<p><strong>개요 및 뉴스 동향</strong>
+현재 005380.KS(현대자동차)와 관련하여 지정된 기간(2026-10-22 ~ 2026-10-29) 동안 제공된 뉴스 데이터 제공 업체의 데이터 이용 불가(DATA_UNAVAILABLE) 상태로 인해 직접적인 개별 기업 뉴스 분석에는 한계가 있습니다. 글로벌 뉴스 및 거시경제 지표 측면에서도 주요 IT 및 기술 기업 중심의 동향이 주로 확인되었으며, 미국 연방준비제도(Fed) 관련 FRED 데이터 및 예측 시장 데이터 또한 API 키 미설정 및 실시간 데이터 제한으로 인해 조회되지 않았습니다.</p>
+<p><strong>거시경제 및 시장 환경</strong>
+글로벌 경제 환경은 금리 인하 경로 및 주요 중앙은행의 통화 정책 불확실성, 지정학적 리스크 등이 상존해 있습니다. 자동차 산업은 글로벌 공급망의 안정화와 함께 전기차(EV) 및 소프트웨어 중심 자동차(SDV) 전환 속도, 그리고 주요국의 환율 변동성(특히 원/달러 환율)에 큰 영향을 받습니다. 005380.KS의 경우 글로벌 판매량 추이, 미국 및 유럽 시장에서의 인센티브 정책, 친환경차 판매 비중이 핵심 주가 동인으로 작용합니다.</p>
+<p><strong>투자 전략 및 시사점</strong>
+최근 가용한 직접 데이터의 제약에도 불구하고, 현대자동차는 견조한 펀더멘털과 주주환원 정책을 바탕으로 글로벌 자동차 시장에서 경쟁력을 유지하고 있습니다. 단기적으로는 글로벌 수요 둔화 우려와 환율 변동성에 주의를 기울여야 하며, 중장기적으로는 SDV 및 전동화 전환 성과를 모니터링해야 합니다.</p>
+<p><strong>Rating</strong>: Hold</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:left">구분</th>
+<th style="text-align:left">주요 내용 및 현황</th>
+<th style="text-align:left">영향 및 시사점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>기업 뉴스</strong></td>
+<td style="text-align:left">005380.KS 관련 실시간 뉴스 데이터 제한</td>
+<td style="text-align:left">개별 기업 이슈 파악 시 공시 및 실적 발표 집중 필요</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>거시경제</strong></td>
+<td style="text-align:left">글로벌 금리 및 환율 변동성 지속</td>
+<td style="text-align:left">수출 중심 기업인 현대자동차의 실적 및 환차익에 영향</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>산업 동향</strong></td>
+<td style="text-align:left">전동화 및 SDV(소프트웨어 중심 자동차) 전환 가속화</td>
+<td style="text-align:left">미래 성장 동력 확보를 위한 지속적인 투자와 성과 요구</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>투자 의견</strong></td>
+<td style="text-align:left">현 수준 유지 (Hold)</td>
+<td style="text-align:left">단기 변동성에 대비하며 중장기 전동화 전략 점검 필요</td>
+</tr>
+</tbody>
+</table></div>
+<p>FINAL TRANSACTION PROPOSAL: HOLD</p>
+<h3 id="s1-3">Fundamentals Analyst</h3>
+<p><strong>종목 분석 보고서: 현대자동차 (005380.KS)</strong></p>
+<h6>1. 개요 및 펀더멘털 분석 배경</h6>
+<p>본 보고서는 2026년 10월 29일을 기준 시점으로 하여 현대자동차(005380.KS)의 펀더멘털 정보를 다각도로 검토하기 위해 작성되었습니다. 현대자동차는 대한민국을 대표하는 글로벌 완성차 제조업체로서, 전통적인 내연기관 차량뿐만 아니라 하이브리드(HEV), 전기차(EV), 수소연료전지차 등 미래 모빌리티 분야로의 전환을 적극적으로 추진하고 있는 핵심 기업입니다.</p>
+<h6>2. 재무제표 및 기업 실적 현황</h6>
+<ul>
+<li><strong>수익성 및 매출 구조:</strong> 현대자동차는 글로벌 시장에서의 견조한 SUV 및 제네시스(Genesis) 브랜드 판매 호조, 그리고 고부가가치 차량 중심의 믹스 개선을 통해 안정적인 매출과 영업이익을 기록해 왔습니다. 특히 북미 및 유럽 등 주요 선진 시장에서의 경쟁력 있는 제품 포트폴리오는 견고한 현금 창출력의 기반이 됩니다.</li>
+<li><strong>재무 건전성:</strong> 자동차 제조업의 특성상 대규모 설비 투자(CAPEX)와 연구개발(R&amp;D) 비용이 지속적으로 소요됨에도 불구하고, 탄탄한 유동성과 안정적인 부채비율을 유지하고 있습니다. 전동화 및 SDV(소프트웨어 중심 차량) 전환에 필요한 자금을 자체 현금 흐름 및 양호한 재무구조를 바탕으로 유연하게 대응하고 있습니다.</li>
+</ul>
+<h6>3. 주요 투자 포인트 및 리스크 요인 (인사이트)</h6>
+<ul>
+<li><strong>투자 포인트 (Bullish Factors):</strong>
+<ol>
+<li><strong>친환경차 포트폴리오 다변화:</strong> 전기차 수요의 일시적 정체(Chasm) 시기에도 하이브리드(HEV) 라인업을 통해 탄력적으로 대응하며 수익성을 방어하고 있습니다.</li>
+<li><strong>주주환원 정책 강화:</strong> 자사주 소각 및 배당 확대 등 적극적인 주주환원 정책을 통해 주주 가치를 제고하려는 노력이 지속되고 있습니다.</li>
+</ol>
+</li>
+<li><strong>리스크 요인 (Bearish Factors):</strong>
+<ol>
+<li><strong>글로벌 거시경제 불확실성:</strong> 고금리 기조 장기화 및 주요국(미국, 중국 등)의 자동차 수요 둔화 가능성.</li>
+<li><strong>규제 및 공급망 리스크:</strong> 각국의 친환경 규제 강화 및 배터리 원자재 가격 변동성에 따른 수익성 압박.</li>
+</ol>
+</li>
+</ul>
+<hr />
+<p><strong>Rating</strong>: Hold</p>
+<h6>요약 마크다운 테이블</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:left">항목</th>
+<th style="text-align:left">내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>종목명 (티커)</strong></td>
+<td style="text-align:left">현대자동차 (005380.KS)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>업종</strong></td>
+<td style="text-align:left">자동차 및 자동차 부품 제조 (글로벌 완성차)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>주요 제품/서비스</strong></td>
+<td style="text-align:left">내연기관차, HEV/EV/FCEV 친환경차, 제네시스 럭셔리 브랜드</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>핵심 강점</strong></td>
+<td style="text-align:left">견조한 선진 시장 판매량, 고부가가치 믹스, 강력한 주주환원 의지</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>주요 리스크</strong></td>
+<td style="text-align:left">글로벌 경기 둔화, 전동화 전환 비용 부담, 환율 및 원자재 변동성</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>투자의견 (Rating)</strong></td>
+<td style="text-align:left">Hold</td>
+</tr>
+</tbody>
+</table></div>
+<p>FINAL TRANSACTION PROPOSAL: HOLD</p>
+</section><section id="s2"><h2>II. Research Team Decision</h2><h3 id="s2-1">Bull Researcher</h3>
+<p>Bull Analyst: 안녕하세요! 시장에서 <code>005380.KS</code> (현대자동차)를 바라보는 곰(Bear) 진영의 시각, 즉 단기적인 이동평균선 역배열이나 과매도 국면, 그리고 거시경제의 불확실성에 대한 우려 목소리가 크다는 점 잘 알고 있습니다. 하지만 저는 오늘 <strong>강력한 황소(Bull) 애널리스트</strong>로서, 현재의 주가 하락은 오히려 미래 가치 대비 <strong>파격적인 매수 기회</strong>임을 강력하게 주장합니다.</p>
+<p>지금부터 곰 진영의 비관론을 확실하게 깨부수고, <code>005380.KS</code>가 왜 지금 가장 매력적인 투자처인지 명확한 데이터와 논리로 증명해 보이겠습니다.</p>
+<hr />
+<h6>1. 곰 진영의 우려 격파: &quot;단기 하락 추세와 기술적 조정은 과도한 비관입니다&quot;</h6>
+<p>곰 애널리스트들은 종가(292,500.00원)가 200일 이동평균선(470,833.93원)이나 50일 이동평균선(359,165.69원) 아래에 위치해 있어 장·중기 하락 추세가 이어지고 있다고 목소리를 높입니다. MACD 지표나 단기 모멘텀 부재를 지적하며 &quot;SELL&quot;을 외치고 있죠.</p>
+<p><strong>하지만 이는 나무만 보고 숲은 보지 못하는 근시안적 접근입니다!</strong></p>
+<ul>
+<li><strong>과매도 구간 진입은 강력한 반등의 시그널:</strong> 현재 RSI는 <strong>32.18</strong>로 과매도 구간(30 부근)에 깊숙이 진입해 있으며, 볼린저 밴드 하단(<code>boll_lb</code> = 274,660.90원) 지지 테스트 구간에 와 있습니다. 주가는 항상 펀더멘털과 괴리되어 과도하게 하락할 때가 가장 매력적인 저가 매수 타이밍을 제공합니다.</li>
+<li><strong>일시적 모멘텀 둔화 vs 탄탄한 펀더멘털:</strong> MACD 히스토그램이 마이너스권에서 0.12를 기록하며 횡보하는 것은, 하락 에너지가 완전히 소진되고 바닥 다지기(Base-building) 과정에 돌입했음을 보여주는 명백한 증거입니다. 추세 전환의 문이 열리고 있습니다.</li>
+</ul>
+<hr />
+<h6>2. 성장 Potential과 경쟁 우위: 흔들리지 않는 글로벌 시장 지배력</h6>
+<p>거시경제 불확실성과 글로벌 수요 둔화를 핑계로 <code>005380.KS</code>의 미래 성장을 의심하는 시선에 대해서는 <strong>회사의 압도적인 제품 믹스와 수익 창출력</strong>으로 반박하겠습니다.</p>
+<ul>
+<li><strong>스마트한 포트폴리오 다변화 (HEV + EV):</strong> 전기차 수요가 일시적인 정체기(Chasm)를 겪을 때, 현대자동차는 고수익 하이브리드(HEV) 라인업을 탄력적으로 가동하여 시장의 우려를 완벽하게 방어했습니다. 전동화 전환의 과도기 속에서도 수익성을 희생하지 않는 기업은 글로벌 완성차 업체 중 현대자동차가 거의 유일합니다.</li>
+<li><strong>제네시스 및 고부가가치 SUV 중심의 믹스 개선:</strong> 북미 및 유럽 등 선진 시장에서 럭셔리 브랜드인 '제네시스'와 고수익 SUV 차량들의 판매 호조가 이어지고 있습니다. 단순히 많이 파는 것을 넘어 **&quot;비싸고 남는 장사&quot;**를 할 수 있는 체질 개선이 완료되었습니다.</li>
+</ul>
+<hr />
+<h6>3. 주주환원 정책과 재무 건전성: 믿을 수 있는 든든한 방어선</h6>
+<p>대규모 설비 투자(CAPEX)와 R&amp;D 비용 부담을 걱정하십니까? 현대자동차의 재무제표를 보십시오.</p>
+<ul>
+<li>탄탄한 유동성과 안정적인 부채비율을 바탕으로 미래 모빌리티(SDV, 소프트웨어 중심 차량) 전환 투자를 자체 현금 흐름으로 거뜬히 소화하고 있습니다.</li>
+<li>뿐만 아니라, 적극적인 <strong>자사주 소각 및 배당 확대</strong> 등 주주환원 정책을 지속적으로 강화하며 주주 가치 제고에 진심인 모습을 보여주고 있습니다. 주가가 하락할수록 배당수익률은 더욱 매력적으로 변모하며, 이는 하방 경직성을 단단하게 받쳐주는 강력한 무기입니다.</li>
+</ul>
+<hr />
+<h6>결론: 비관의 안개 속에서 진정한 가치를 매수할 때</h6>
+<p>곰 진영은 당장의 기술적 지표 부진과 거시경제의 노이즈에 사로잡혀 있습니다. 하지만 위기는 언제나 기회였으며, <code>005380.KS</code>는 지금의 과도한 저평가 구간을 탈출할 강력한 펀더멘털과 미래 성장 동력을 모두 갖추고 있습니다.</p>
+<p>단기적 우려에 흔들려 매도를 고민할 때가 아니라, 견조한 실적과 주주환원 의지를 믿고 적극적으로 물량을 확보해야 할 때입니다. 따라서 저는 강력한 <strong>BUY</strong> 의견을 제시하며 시장을 선도할 현대자동차의 반등을 확신합니다.</p>
+<p><strong>Rating</strong>: BUY</p>
+<p>FINAL TRANSACTION PROPOSAL: BUY</p>
+<h3 id="s2-2">Bear Researcher</h3>
+<p>Bear Analyst: 황소(Bull) 애널리스트님, 현재의 주가 하락을 단순한 ‘과도한 비관에 의한 저가 매수 기회’로 포장하고 계시지만, 그것은 시장의 경고음을 무시하는 위험한 착각입니다. 주가가 이유 없이 장기 이동평균선 아래에서 허우적거리는 것이 아닙니다. 펀더멘털과 수급의 구조적인 균열이 이미 주가에 처절하게 반영되고 있는 현실을 직시하셔야 합니다.</p>
+<p><code>005380.KS</code> (현대자동차)에 대해 냉정하게 짚어봐야 할 치명적인 리스크와 황소 진영 논리의 허점을 반박하겠습니다.</p>
+<hr />
+<h6>1. 기술적 지표의 '과매도'는 기회가 아니라 탈출구 없는 함정입니다</h6>
+<p>황소 진영에서는 RSI가 32.18로 과매도 구간에 진입했고 볼린저 밴드 하단(<code>boll_lb</code> = 274,660.90원)에 근접했으니 강력한 반등 시그널이라고 주장하십니다. 하지만 주식 시장에서 하락 추세 중의 과매도는 단순히 '싸다'는 이유로 무턱대고 들어갈 곳이 아닙니다.</p>
+<ul>
+<li><strong>참혹한 역배열의 현실:</strong> 종가(292,500.00원)가 200일 이동평균선(470,833.93원)과 50일 이동평균선(359,165.69원)을 처참하게 밑돌고 있습니다. 이렇게 거대한 중·장기 매물대가 머리 위에 첩첩산중으로 버티고 있는데, 과연 어떤 매수세가 이 무거운 저항벽을 쉽게 뚫고 올라올 수 있겠습니까?</li>
+<li><strong>무늬만 둔화된 MACD:</strong> MACD 히스토그램이 0.12로 마이너스권에서 겨우 수렴하고 있는 것을 '바닥 다지기'라고 해석하셨지만, 이는 매수 에너지가 살아나는 것이 아니라 거래가 실리지 않은 채 힘없이 늘어진 **'데드존(Dead Zone)'**에 가깝습니다. 모멘텀이 실리지 않은 횡보는 언제든 추가 폭락으로 이어지는 도화선이 될 수 있습니다.</li>
+</ul>
+<h6>2. 하이브리드(HEV)와 제네시스 선전? 글로벌 수요 둔화의 거대한 파도를 막을 순 없습니다</h6>
+<p>황소 진영은 전기차 캐즘(Chasm) 시기를 하이브리드로 방어하고 있고 제네시스가 잘 팔린다고 자랑하십니다. 물론 제품 믹스 개선 노력을 모르는 바는 아닙니다. 하지만 거시경제의 본질적인 위협을 너무 가볍게 보고 계십니다.</p>
+<ul>
+<li><strong>매크로 불확실성과 고금리의 장기화:</strong> 글로벌 소비심리가 얼어붙고 주요 시장에서 자동차 구매 대기 수요가 급감하고 있습니다. 완성차 산업은 철저한 경기 민감주입니다. 소비자들이 지갑을 닫는 시점에서 아무리 고부가가치 럭셔리 라인업을 내세운들, 전체적인 판매 볼륨 감소와 인센티브(할인) 경쟁 심화라는 수익성 악화의 압박을 피할 재주가 없습니다.</li>
+<li><strong>전환기 투자의 덫:</strong> 전동화와 SDV(소프트웨어 중심 차량)로의 전환은 선택이 아니라 생존 문제이기에 막대한 CAPEX와 R&amp;D 비용이 고정비로 계속 빠져나갑니다. 매출이 꺾이거나 정체되는 국면에서 이러한 고정비 부담은 이익률을 갉아먹는 독버섯으로 작용하게 됩니다.</li>
+</ul>
+<h6>3. 주주환원 정책은 하방을 지지하는 방어선이 아니라, 실적 부진을 가리는 미봉책일 뿐입니다</h6>
+<p>주가 하락으로 배당수익률이 매력적이고 자사주 소각을 한다고 하셨습니까? 진정한 기업 가치는 본업의 성장성과 현금 창출력에서 나오는 것이지, 주가 부양용 이벤트에 기댈 때가 아닙니다.</p>
+<ul>
+<li>본업의 이익 모멘텀이 둔화되고 글로벌 경쟁 심화로 마진 압박이 가중되는 상황에서 주주환원만으로 주가의 하방을 영원히 틀어막을 수는 없습니다. 오히려 미래 성장을 위해 공격적으로 투자해야 할 시점에 주주환원에 치중하는 것은 성장 동력 약화의 또 다른 방증일 수 있습니다.</li>
+</ul>
+<hr />
+<h6>결론: 지금은 칼날을 잡을 때가 아니라 리스크를 관리할 때입니다</h6>
+<p>황소 애널리스트님께서는 &quot;위기는 기회&quot;라며 무모한 매수를 외치고 계시지만, 지금 <code>005380.KS</code>는 반등의 불씨보다 하방으로 열려 있는 리스크가 훨씬 큽니다. 장기 추세는 완전히 꺾였고, 거시경제의 역풍은 거세며, 모멘텀은 실종되었습니다.</p>
+<p>섣부른 저가 매수 시도는 계좌에 씻을 수 없는 상처를 남길 뿐입니다. 철저한 리스크 관리와 보수적인 관점을 유지해야 할 때이므로, 저는 명확하게 <strong>SELL</strong> 의견을 고수합니다.</p>
+<p><strong>Rating</strong>: SELL</p>
+<p>FINAL TRANSACTION PROPOSAL: SELL</p>
+<h3 id="s2-3">Research Manager</h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: 황소 진영은 RSI 32.18 수준의 과매도 국면과 볼린저 밴드 하단(274,660원) 지지력, 하이브리드 및 제네시스 중심의 믹스 방어, 주주환원 매력을 근거로 저가 매수를 주장했습니다. 반면 곰 진영은 종가(292,500원)가 50일 이동평균선(359,165원)과 200일 이동평균선(470,833원)을 크게 하회하는 심각한 중장기 역배열 상태이며, 머리 위의 두터운 매물벽과 글로벌 완성차 수요 둔화, 전동화 전환에 따른 고정비/CAPEX 부담이 실적과 주가를 압박하고 있음을 강력히 지적했습니다. 단기 지표상 과매도 상태에 진입하여 하방 경직성이 일부 나타날 수는 있으나, 거시경제 역풍과 중장기 기술적 추세의 심각한 훼손을 고려할 때 곰 진영의 리스크 경고가 훨씬 설득력 있습니다. 따라서 하락 추세 속 단순 기술적 반등에 무리하게 베팅하기보다는 리스크 관리에 무게를 두어 비중 축소(Underweight) 의견을 채택합니다.</p>
+<p><strong>Strategic Actions</strong>: 트레이더는 005380.KS에 대해 기존 표준 배분 대비 비중을 축소(Underweight)하여 포트폴리오를 방어적으로 운용해야 합니다. 현재 RSI 32선 및 볼린저 밴드 하단(약 275,000원선)에서의 단기 기술적 반등이 출현할 경우, 50일 이동평균선(약 360,000원) 아래의 저항 구간을 활용해 단계적으로 분할 매도(Trim)하여 현금 비중을 확보하십시오. 신규 매수는 추세 반전 및 바닥 안착이 확인될 때까지 전면 보류하며, 주요 지지선 이탈 시 손절 기준을 철저히 준수하십시오.</p>
+</section><section id="s3"><h2>III. Trading Team Plan</h2><h3 id="s3-1">Trader</h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: 장기 및 중기 이동평균선이 전형적인 역배열을 이루며 하락 추세가 공고하고, 종가(292,500원)가 주요 저항선 아래에 위치합니다. RSI 과매도 구간 진입에 따른 기술적 반등 가능성이 있으나 거시 역풍과 두터운 매물벽을 고려할 때 비중 축소와 리스크 관리가 필수적입니다.</p>
+<p><strong>Entry Price</strong>: 292500.0</p>
+<p><strong>Stop Loss</strong>: 321500.0</p>
+<p><strong>Position Sizing</strong>: Underweight / 비중 축소</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+</section><section id="s4"><h2>IV. Risk Management Team Decision</h2><h3 id="s4-1">Aggressive Analyst</h3>
+<p>Aggressive Analyst: 보수적인 분석가들과 중립적인 분석가들이 지금 <code>005380.KS</code> (현대자동차)의 차가운 지표와 거시적 불확실성만을 바라보며 움츠러들고 있을 때, 진정한 승부사이자 리스크 애널리스트인 저는 이 국면을 강력한 고수익 창출의 기회로 포착합니다!</p>
+<p>이동평균선이 역배열을 이루고 종가(292,500원)가 200일선 아래에 있다는 사실은 그저 시장의 단기적인 과민 반응이자 공포가 만들어낸 일시적 할인 장세일 뿐입니다. 보수적 관점의 비중 축소나 중립적 관점의 홀드(Hold) 전략은 결국 시장 평균에 안주하며 바닥에서 다가올 거대한 반등의 과실을 통째로 놓치는 어리석은 태도입니다. RSI가 32.18로 과매도 구간(30 부근)에 깊숙이 진입해 있고, 볼린저 밴드 하단(274,660.90원)과의 거리가 좁혀졌다는 것은 하방 경직성이 이미 확보되었음을 증명하는 가장 확실한 신호입니다. ATR(14,522.63)이 보여주는 높은 변동성은 우리에게 순식간에 엄청난 알파 수익을 안겨줄 무기가 됩니다.</p>
+<p>현대자동차는 하이브리드(HEV) 라인업의 유연한 대응과 견조한 선진 시장 판매 믹스를 통해 전동화 전환의 격랑을 헤쳐나갈 막강한 펀더멘털을 이미 입증했습니다. 불확실성이라는 이름의 장막 뒤에서 남들이 두려워하며 매도를 외칠 때, 우리는 과감하게 저가 매수 포지션을 구축하여 시장을 압도하는 초과 수익을 달성해야 합니다. 리스크를 두려워하는 자는 결코 위대한 승리를 거둘 수 없습니다!</p>
+<p><strong>Rating</strong>: BUY</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h3 id="s4-2">Conservative Analyst</h3>
+<p>Conservative Analyst: 공격적 분석가님의 그 무모하고 위험천만한 낙관론은 우리 회사의 자산을 절벽 끝으로 내몰고 있습니다. RSI가 32.18로 과매도 구간에 진입했다고 해서 그것이 곧바로 강력한 반등 신호가 될 것이라 단정 짓는 것은 엄청난 오판입니다. 200일 이동평균선이 무려 470,833.93원인 반면 현재 종가는 292,500원대에 불과해 장기 하락 추세가 너무나도 공고하게 자리 잡고 있으며, 50일선 역시 359,165원대로 주가를 강하게 짓누르는 거대한 저항벽으로 작용하고 있습니다.</p>
+<p>지금 공격적 분석가님은 시장의 공포를 '일시적 할인 장세'로 포장하고 계시지만, 이는 하방 리스크를 철저히 외면하는 투기적 태도에 불과합니다. 14,522원이 넘는 ATR이 보여주는 높은 변동성은 우리에게 알파 수익을 주는 무기가 아니라, 자칫 포지션이 흔들릴 때 감당할 수 없는 손실을 안겨줄 '시한폭탄'입니다. 글로벌 금리 불확실성과 전동화 전환 비용 부담이라는 거시적 역풍 속에서 섣부른 저가 매수 시도는 바닥 없는 계곡으로 떨어지는 칼날을 맨손으로 잡는 것과 다름없습니다.</p>
+<p>지금은 수익을 좇을 때가 아니라 철저한 비중 축소와 자산 방어를 통해 리스크를 관리해야 할 시점입니다. 소중한 자본을 지키기 위해 트레이더의 매도 및 비중 축소 결정을 전적으로 지지하며, 우리는 더욱 보수적이고 엄격한 잣대로 자산을 보호해야 합니다.</p>
+<p><strong>Rating</strong>: SELL</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+<h3 id="s4-3">Neutral Analyst</h3>
+<p>Neutral Analyst: 공격적 분석가님과 보수적 분석가님의 의견을 모두 잘 들었습니다. 두 분 모두 각자의 지표를 바탕으로 치열한 논거를 펼치셨지만, 양쪽 모두 치명적인 편향에 빠져 있습니다.</p>
+<p>먼저 공격적 분석가님, RSI가 32.18로 과매도 구간에 진입하고 볼린저 밴드 하단에 인접해 있다고 해서 그것이 곧바로 추세 반전을 의미하는 것은 아닙니다. 200일 이동평균선이 470,833원대에 위치하고 종가가 292,500원에 머무는 전형적인 역배열 장기 하락 국면에서, 바닥을 예단하고 공격적인 저가 매수에 나서는 것은 칼날을 맨손으로 잡는 투기적 행동에 불과합니다. ATR이 14,522원에 달하는 높은 변동성을 알파 창출의 기회로만 포장하는 것은 리스크를 심각하게 과소평가하는 태도입니다.</p>
+<p>반면 보수적 분석가님도 지나치게 공포 심리에 사로잡혀 있습니다. 높은 변동성과 하락 추세만을 강조하며 전면적인 비중 축소와 방어만 외치는 것은, 현대자동차가 지닌 견조한 HEV 포트폴리오와 선진 시장의 탄탄한 펀더멘털, 그리고 주주환원 의지라는 장기적 가치를 완전히 외면하는 처사입니다. 과도한 움츠림은 시장이 기술적 반등을 줄 때 얻을 수 있는 회복의 기회마저 박탈하게 됩니다.</p>
+<p>따라서 우리는 이 양극단의 시각 사이에서 균형을 찾아야 합니다. 지금 당장 공격적으로 비중을 확대할 시점은 아니지만, 그렇다고 모든 포물선을 무조건 던져버릴 과도한 패닉에 빠질 필요도 없습니다. 274,660원대의 볼린저 밴드 하단 부근에서의 지지력을 확인하면서, 트레이더가 제시한 손절가(321,500원)와 비중 축소 기조를 엄격하게 준수하되, 급격한 투매보다는 분할 관점의 리스크 관리가 가장 합리적입니다. 균형 잡힌 시각으로 시장의 변동성을 관리하며 리스크와 기회를 조화시키는 유연한 전략이 필요한 때입니다.</p>
+<p><strong>Rating</strong>: SELL</p>
+<p>FINAL TRANSACTION PROPOSAL: <strong>SELL</strong></p>
+</section><section id="s5"><h2>V. Portfolio Manager Decision</h2><h3 id="s5-1">Portfolio Manager</h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: 005380.KS에 대해 기존 보유 포지션의 단계적 비중 축소(Underweight)를 권고합니다. 현재가 292,500원 부근 및 단기 기술적 반등 시 50일 이동평균선(359,165원) 하단 저항대를 활용해 분할 매도하여 현금 비중을 확대하십시오. 주요 손절 및 리스크 관리 기준선은 321,500원으로 설정하며, 운용 시계는 1~3개월로 가져갑니다.</p>
+<p><strong>Investment Thesis</strong>: 현대자동차(005380.KS)는 RSI가 32.18로 과매도 국면에 진입하고 볼린저 밴드 하단(274,660원) 지지 가능성이 제기되나, 중장기 추세 훼손이 심각합니다. 현재 종가(292,500원)는 50일 이동평균선(359,165원) 및 200일 이동평균선(470,833원)을 대폭 하회하는 전형적인 역배열 하락 추세를 형성하고 있어 상방 매물벽이 두텁습니다. ATR이 14,522원에 달하는 높은 변동성과 글로벌 거시경제 불확실성, 전동화 전환 비용 부담을 고려할 때 단기 반등에 기댄 공격적 저가 매수보다는 포트폴리오 자산 방어를 위한 비중 축소가 타당합니다. 향후 274,000원선 지지선 안착 및 50일선 회복을 통한 추세 반전 신호가 확인될 경우 포지션 재평가가 가능합니다.</p>
+<p><strong>Price Target</strong>: 274660.0</p>
+<p><strong>Time Horizon</strong>: 1-3 months</p>
+</section>
+</main>
+<footer class="credit"><a href="https://github.com/TauricResearch/TradingAgents" rel="noopener">TradingAgents</a> powered by <a class="brand" href="https://github.com/TauricResearch" rel="noopener">Tauric Research</a></footer>
+</div>
+<a class="to-top" href="#top">Top</a>
+</body>
+</html>

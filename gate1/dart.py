@@ -1,0 +1,167 @@
+"""DART OpenAPI(단일회사 전체 재무제표, fnlttSinglAcntAll) 기준값.
+
+키는 환경 변수 DART_API_KEY 에서만 읽는다.
+기간 규칙(공식 가이드 기준):
+- 분/반기 보고서의 (포괄)손익계산서 thstrm_amount 는 3개월, thstrm_add_amount 는 누적
+- 현금흐름표는 thstrm_amount 가 누적이다(가이드에 명시 없음. 삼성전자 2026 반기로 확인:
+  반기 CFO 145.36조 = 1분기 40.27조 + 2분기 105.08조, thstrm_add_amount 는 비어 있음)
+- 12월 결산을 가정한다(1분기=03, 반기=06, 3분기=09)
+"""
+import datetime as dt
+import io
+import os
+import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
+
+import requests
+
+API = "https://opendart.fss.or.kr/api"
+CACHE = Path(__file__).resolve().parent.parent / "data" / "dart"
+QUARTERLY = [("11014", 9), ("11012", 6), ("11013", 3)]  # 최신 보고서부터 시도
+
+ACCOUNTS = {  # metric: (재무제표 구분, XBRL 표준계정 ID들, 계정명 대체)
+    "revenue": (("IS", "CIS"), ("ifrs-full_Revenue",), ("매출액", "영업수익", "수익(매출액)")),
+    "gross_profit": (("IS", "CIS"), ("ifrs-full_GrossProfit",), ("매출총이익",)),
+    "operating_income": (("IS", "CIS"), ("dart_OperatingIncomeLoss",), ("영업이익", "영업이익(손실)")),
+    "net_income": (("IS", "CIS"), ("ifrs-full_ProfitLossAttributableToOwnersOfParent",), ()),
+    "cfo": (("CF",), ("ifrs-full_CashFlowsFromUsedInOperatingActivities",), ("영업활동현금흐름",)),
+    # CapEx는 Yahoo와 같은 정의(유형 + 무형자산 취득)로 맞춘다. pick() 참고
+    "capex": (("CF",), ("ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+                        "ifrs-full_PurchaseOfPropertyPlantAndEquipment"), ("유형자산의취득",)),
+    "capex_intangible": (("CF",), ("ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
+                                   "ifrs-full_PurchaseOfIntangibleAssets"), ("무형자산의취득",)),
+    "total_assets": (("BS",), ("ifrs-full_Assets",), ("자산총계",)),
+    "cash": (("BS",), ("ifrs-full_CashAndCashEquivalents",), ("현금및현금성자산",)),
+    "equity": (("BS",), ("ifrs-full_Equity",), ("자본총계",)),
+}
+FLOW = {"revenue", "gross_profit", "operating_income", "net_income", "cfo", "capex"}
+
+
+class DartError(RuntimeError):
+    pass
+
+
+def _key():
+    key = os.environ.get("DART_API_KEY")
+    if not key:
+        raise DartError("DART_API_KEY 환경 변수가 없습니다")
+    return key
+
+
+def _amount(s):
+    s = (s or "").replace(",", "").strip()
+    return int(s) if s.lstrip("-").isdigit() else None
+
+
+def corp_code(stock_code, get=requests.get):
+    """6자리 종목코드 → 8자리 고유번호. corpCode.xml 은 data/dart 에 캐시."""
+    path = CACHE / "CORPCODE.xml"
+    if not path.exists():
+        r = get(f"{API}/corpCode.xml", params={"crtfc_key": _key()}, timeout=60)
+        try:
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+        except zipfile.BadZipFile:  # 오류 시 zip 대신 상태 메시지가 온다
+            raise DartError(r.text[:200])
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(z.read(z.namelist()[0]))
+    for el in ET.parse(path).getroot().iter():
+        if el.findtext("stock_code", "").strip() == stock_code:
+            return el.findtext("corp_code")
+    raise DartError(f"종목코드 {stock_code} 를 찾지 못했습니다")
+
+
+def statements(corp, year, reprt_code, get=requests.get):
+    """보고서 한 건의 연결재무제표 행 목록. 데이터 없음(013)이면 []."""
+    r = get(f"{API}/fnlttSinglAcntAll.json", timeout=30, params={
+        "crtfc_key": _key(), "corp_code": corp, "bsns_year": str(year),
+        "reprt_code": reprt_code, "fs_div": "CFS"}).json()
+    status = r.get("status") or r.get("result")
+    if status == "013":
+        return []
+    if status != "000":
+        raise DartError(f"{status} {r.get('message')}")
+    return r["list"]
+
+
+def pick(rows, metric, column):
+    if metric == "capex":
+        ppe = _pick(rows, "capex", column)
+        return None if ppe is None else ppe + (_pick(rows, "capex_intangible", column) or 0)
+    return _pick(rows, metric, column)
+
+
+def _pick(rows, metric, column):
+    sj_divs, ids, names = ACCOUNTS[metric]
+    for sj in sj_divs:
+        for match in (lambda x: x.get("account_id") in ids,
+                      lambda x: x.get("account_nm", "").replace(" ", "") in names):
+            for row in rows:
+                if row.get("sj_div") == sj and match(row):
+                    v = _amount(row.get(column))
+                    if v is not None:
+                        return abs(v) if metric.startswith("capex") else v
+    return None
+
+
+def ytd(rows, metric):
+    """분/반기 보고서의 누적 금액."""
+    if ACCOUNTS[metric][0][0] == "CF":
+        return pick(rows, metric, "thstrm_amount")
+    v = pick(rows, metric, "thstrm_add_amount")
+    return v if v is not None else pick(rows, metric, "thstrm_amount")
+
+
+def build_values(year, annual, months, cur, prev, older=()):
+    """annual: (year-1) 사업보고서, cur/prev: year·year-1 의 같은 분/반기 보고서,
+    older: (year-3) 사업보고서(그 해와 전년 값으로 연간 기준을 4년치까지 넓힌다)."""
+    values = []
+
+    def put(metric, period, v):
+        if v is not None:
+            values.append({"metric": metric, "period": period, "value": float(v),
+                           "source": "dart"})
+
+    fy = year - 1
+    for metric in ACCOUNTS:
+        if metric == "capex_intangible":
+            continue
+        if metric in FLOW:
+            put(metric, f"FY{fy}", pick(annual, metric, "thstrm_amount"))
+            put(metric, f"FY{fy - 1}", pick(annual, metric, "frmtrm_amount"))
+            put(metric, f"FY{fy - 2}", pick(older, metric, "thstrm_amount"))
+            put(metric, f"FY{fy - 3}", pick(older, metric, "frmtrm_amount"))
+            cur_ytd, prev_ytd = ytd(cur, metric), ytd(prev, metric)
+            fy_v = pick(annual, metric, "thstrm_amount")
+            if months == 6:
+                put(metric, f"YTD6-{year}-06", cur_ytd)
+                put(metric, f"YTD6-{fy}-06", prev_ytd)
+            if None not in (fy_v, cur_ytd, prev_ytd):
+                put(metric, "TTM", fy_v + cur_ytd - prev_ytd)
+            if ACCOUNTS[metric][0][0] != "CF":  # 현금흐름표는 3개월 금액이 없다
+                put(metric, f"Q{year}-{months:02d}", pick(cur, metric, "thstrm_amount"))
+        else:
+            put(metric, f"AT{fy}-12", pick(annual, metric, "thstrm_amount"))
+            put(metric, f"AT{fy - 1}-12", pick(annual, metric, "frmtrm_amount"))
+            put(metric, f"AT{fy - 2}-12", pick(older, metric, "thstrm_amount"))
+            put(metric, f"AT{year}-{months:02d}", pick(cur, metric, "thstrm_amount"))
+    by = {(v["metric"], v["period"]): v["value"] for v in values}
+    for (m, p), cfo in list(by.items()):
+        if m == "cfo" and ("capex", p) in by:
+            put("fcf", p, cfo - by[("capex", p)])
+    return values
+
+
+def from_dart(stock_code, today=None, get=requests.get):
+    corp = corp_code(stock_code, get)
+    year = (today or dt.date.today()).year
+    for y in (year, year - 1):
+        for code, months in QUARTERLY:
+            cur = statements(corp, y, code, get)
+            if cur:
+                annual = statements(corp, y - 1, "11011", get)
+                older = statements(corp, y - 3, "11011", get)
+                prev = statements(corp, y - 1, code, get)
+                return {"corp_code": corp, "report": f"{y}-{code}",
+                        "values": build_values(y, annual, months, cur, prev, older)}
+    raise DartError(f"{stock_code}: 최근 분/반기 보고서가 없습니다")
