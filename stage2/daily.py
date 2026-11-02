@@ -126,6 +126,10 @@ def main(argv):
                 break
             except Exception as e:
                 if "PerDay" in str(e):
+                    # 못 한 작업도 남겨야 완료율(관문 2-1)의 분모가 맞는다. 다시 돌리면 이어서 한다
+                    for t, r in todo[i:]:
+                        append(dict(common, ticker=t, name=plan.NAMES.get(t, ""), rep=r,
+                                    status="quota"))
                     left = [f"{t} r{r}" for t, r in todo[i:]]
                     print(f"QUOTA_DAY 하루 한도 초과. 남은 작업: {' '.join(left)}")
                     return 2

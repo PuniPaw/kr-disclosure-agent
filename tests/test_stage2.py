@@ -64,3 +64,19 @@ def test_returns_by_side():
     assert r["sell"]["hit"] == 1.0
     assert r["spread"] == pytest.approx(0.03)
     assert r["spread_after_cost"] == pytest.approx(0.03 - 2 * evaluate.ROUND_TRIP_COST)
+
+
+def test_gate2_1_completion_excludes_days_without_records():
+    rows = []
+    for day in ("2026-11-03", "2026-11-04"):           # 11-05~09는 앱이 꺼져 기록 없음
+        for t, n in plan.jobs(D.fromisoformat(day)):
+            rows.append(row(day, t, "Buy", n))
+    rows[-1]["status"] = "quota"                          # 11-04 마지막 1건은 하루 한도
+    done, total = evaluate.completion(rows)
+    assert (done, total) == (17, 18)
+    g = evaluate.gate2_1(rows)
+    assert g["side"] == 1.0 and g["completion"] == pytest.approx(17 / 18) and g["met"]
+    for r in rows[0:3] + rows[9:12]:                       # 두 날 모두 1회차만 매도: 묶음마다 2:1
+        r["rating"] = "Sell"
+    assert evaluate.gate2_1(rows)["side"] < evaluate.GATE2_1["side"]
+    assert not evaluate.gate2_1(rows)["met"]

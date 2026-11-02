@@ -11,9 +11,12 @@ import datetime as dt
 import sys
 from collections import Counter
 
-from . import daily
+from . import daily, plan
 
 HOLD_DAYS = 5
+# 관문 2-1 합격 기준(2026-11-02 사용자 결정). 1주차 기록으로 판정하고, 통과 확정은 사용자가 한다.
+# 보고서 숫자 오류율은 합격 조건이 아니라 정보로만 기록한다
+GATE2_1 = {"side": 0.80, "completion": 0.90}
 # 가정값: 왕복 수수료 + 매도 시 거래세 + 슬리피지. 증권사·세율에 따라 다르므로 확인 필요
 ROUND_TRIP_COST = 0.0025
 BUY, SELL = {"buy", "overweight"}, {"sell", "underweight"}
@@ -88,6 +91,24 @@ def consistency(rows):
                 unanimous=sum(e == 1 for e in exact) / len(exact))
 
 
+def completion(rows):
+    """실행한 날(기록이 있는 날)의 계획 대비 완료 건수. 앱이 꺼져 기록이 없는 날은 분모에서 뺀다."""
+    days = {r["date"] for r in rows}
+    planned = {(d, t, n) for d in days for t, n in plan.jobs(dt.date.fromisoformat(d))}
+    ok = {(r["date"], r["ticker"], int(r["rep"])) for r in rows if r["status"] == "ok"}
+    return len(planned & ok), len(planned)
+
+
+def gate2_1(rows):
+    week1 = [r for r in rows if plan.phase(dt.date.fromisoformat(r["date"])) == "week1"]
+    c, (done, total) = consistency(week1), completion(week1)
+    if not c or not total:
+        return None
+    rate = done / total
+    return dict(side=c["side"], done=done, total=total, completion=rate,
+                met=c["side"] >= GATE2_1["side"] and rate >= GATE2_1["completion"])
+
+
 def returns(decs):
     done = [d for d in decs if d["ret5"]]
     if not done:
@@ -118,7 +139,9 @@ def summary():
     checked = [r for r in ok if r["pass"] != ""]
     fails = sum(int(r["fail"]) for r in checked)
     judged = fails + sum(int(r["pass"]) for r in checked)
-    lines += ["## 운영", f"- 판단 {len(rows)}건 중 성공 {len(ok)}, 오류 {len(rows) - len(ok)}",
+    status = Counter(r["status"] for r in rows)
+    lines += ["## 운영", f"- 기록 {len(rows)}건: 성공 {status['ok']}, 오류 {status['error']}, "
+              f"하루 한도로 못 함 {status['quota']}",
               f"- 보고서 숫자 FAIL {fails} / 대조 {judged}"
               + (f" = {fails / judged:.1%}" if judged else ""), ""]
     c = consistency(rows)
@@ -126,6 +149,13 @@ def summary():
         lines += ["## 반복 일치율(같은 날·같은 종목)", f"- 묶음 {c['groups']}개",
                   f"- 등급 일치 {c['exact']:.0%}, 방향(매수·보유·매도) 일치 {c['side']:.0%}, "
                   f"만장일치 {c['unanimous']:.0%}", ""]
+    g = gate2_1(rows)
+    if g:
+        lines += ["## 관문 2-1 (1주차)",
+                  f"- 방향 일치 {g['side']:.0%} (기준 {GATE2_1['side']:.0%} 이상)",
+                  f"- 계획 대비 완료 {g['done']}/{g['total']} = {g['completion']:.0%} "
+                  f"(기준 {GATE2_1['completion']:.0%} 이상, 앱이 꺼진 날 제외)",
+                  "- 판정: " + ("기준 충족 (통과 확정은 사용자)" if g["met"] else "기준 미달"), ""]
     r = returns(decisions(rows))
     if r:
         lines += [f"## 5거래일 수익 (판단 {r['n']}건, 왕복 비용 가정 {ROUND_TRIP_COST:.2%})",
