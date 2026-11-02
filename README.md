@@ -21,7 +21,8 @@
 ```
 pip install -r requirements.txt
 ```
-TradingAgents는 보고서를 만들 때만 필요하며 커밋 해시로 고정돼 있습니다. 가상환경을 따로 두는 것을 권합니다.
+TradingAgents는 보고서를 만들 때만 필요하며 커밋 해시로 고정돼 있습니다. 가상환경(`.ta/`, 커밋 제외)을 따로 두는 것을 권합니다.
+관문 판정과 같은 조건으로 재현하려면 모든 패키지 버전을 고정한 `requirements-lock.txt`로 설치합니다.
 
 ## 사용
 ```
