@@ -161,3 +161,29 @@ def test_restated_values_from_latest_report():
     assert got[("revenue", "FY2023")] == pytest.approx(2.939)
     assert got[("equity", "AT2025-12")] == pytest.approx(9.68)
     assert got[("equity_total", "AT2025-12")] == pytest.approx(16.79)
+
+
+def test_pick_conflicting_rows_raise():
+    """같은 지표 후보 행의 값이 갈리면 첫 행을 조용히 고르지 않고 PickError(후보 행을 보여 준다)."""
+    rows = [row("IS", NI, "지배기업 소유주지분", 44.26), row("IS", NI, "지배기업 소유주지분", 50.0)]
+    with pytest.raises(dart.PickError, match="후보 값이 갈립니다"):
+        dart.pick(rows, "net_income", "thstrm_amount")
+    same = [row("IS", NI, "지배기업 소유주지분", 44.26), row("IS", NI, "지배기업 소유주지분", 44.26)]
+    assert dart.pick(same, "net_income", "thstrm_amount") == round(44.26 * JO)
+
+
+def test_capex_ppe_is_kept_beside_capex():
+    intangible = row("CF", "ifrs-full_PurchaseOfIntangibleAssets", "무형자산의 취득", -4.63)
+    got = by(dart.build_values(2026, ANNUAL_2025 + [intangible], 6, HALF_2026, HALF_2025))
+    assert got[("capex", "FY2025")] == pytest.approx(47.52 + 4.63)   # 유형 + 무형(Yahoo 정의)
+    assert got[("capex_ppe", "FY2025")] == pytest.approx(47.52)      # 유형만
+    assert got[("fcf", "FY2025")] == pytest.approx(85.32 - 52.15)
+
+
+def test_industry_and_financial_code(monkeypatch):
+    monkeypatch.setenv("DART_API_KEY", "x" * 40)
+    assert dart.industry("1", get=lambda *a, **k: FakeResponse(
+        {"status": "000", "induty_code": "64192"})) == "64192"
+    assert dart.industry("1", get=lambda *a, **k: FakeResponse({"status": "013"})) is None
+    assert dart.is_financial("64192") and dart.is_financial("651")
+    assert not dart.is_financial("264") and not dart.is_financial(None)

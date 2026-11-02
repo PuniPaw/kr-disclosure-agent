@@ -8,7 +8,7 @@
 ## 원칙
 - LLM이 낸 숫자(손익비, 비중, 재무 수치 등)는 코드나 계산으로 검증한 결과를 함께 보여준다.
 - 직접 확인하지 못한 외부 사양(API, 세금, 비용, 계정 ID)은 "확인 필요"로 표시한다.
-- 임계값(`validate.py`)과 허용 오차(`report_check.py`)는 임시값이다. 표본 5종목·보고서 1건 기준이므로 근거 없이 확정하지 않는다.
+- 규칙 임계값(`gate1/rules.py`)과 대조 허용 오차(`gate1/compare.py`)는 임시값이다. 관문 1 표본 기준이므로 근거 없이 확정하지 않는다.
 - 관문 통과 판정과 기획서의 합격 기준 숫자는 사용자가 정한다. 문서에 "통과"라고 쓰기 전에 사용자에게 확인한다.
 
 ## 보안
@@ -16,12 +16,12 @@
 - `.cache/`, `out/`, `.env`는 커밋하지 않는다.
 
 ## 코드 규칙
-- `src/krtrader`는 표준 라이브러리만 쓴다 (과거 가상환경의 pandas가 애플리케이션 제어 정책에 막힌 적이 있어, 환경에 덜 의존하게 하려는 설계다). 외부 패키지는 `scripts/`의 선택 기능(`--yahoo`)에만 허용한다.
-- 코드를 고치면 먼저 `python -m pytest -q`를 실행한다(기존 unittest 테스트와 `gate1` 테스트를 함께 돈다). 새 규칙이나 휴리스틱에는 테스트를 같이 추가한다.
-- `gate1/`은 관문 1 검증 도구(보고서 금액 추출·대조·오류 주입)다. `src/krtrader`와의 통합은 아직 하지 않았다. 관문 판정 직전에는 추출기를 고치지 않는다(판정 표본으로 튜닝하지 않기 위해).
+- 검증 코드는 `gate1/` 한 곳이다(2026-11-02 `src/krtrader`를 합쳐 없앴다). 외부 패키지는 `requests`(DART·SEC 호출)와 `yfinance`(Yahoo 기준값)만 쓴다. `yfinance`는 `baseline.from_yahoo` 안에서만 import 해서, pandas가 막힌 환경에서도 대조·테스트는 돈다.
+- 코드를 고치면 먼저 `python -m pytest -q`를 실행한다. 새 규칙이나 휴리스틱에는 테스트를 같이 추가한다.
+- 관문 판정 직전에는 추출기(`gate1/claims.py`·`compare.py`)를 고치지 않는다(판정 표본으로 튜닝하지 않기 위해). 판정에 쓴 표본으로 고치면 그 표본은 튜닝 표본이 된다.
+- 추출 휴리스틱을 바꿀 때는 `data/` 아래 보고서 폴더 전체를 `python -m gate1.run batch`·`inject`로 바꾸기 전후 비교해, 새 FAIL이 생기지 않았는지 본다. `tests/test_gate1.py::test_samsung_report_regression`(FCF 331조 FAIL)도 유지한다.
 - TradingAgents는 `requirements.txt`에 커밋 해시로 고정돼 있다. 올리면 보고서 형식이 바뀔 수 있으니, 올린 뒤 관문 1 판정을 다시 돌려 확인한다.
-- 보고서 대조 휴리스틱을 바꿀 때는 `tests/test_report_check.py::test_samsung_report_regression`(FCF 331조 1건만 FAIL)이 유지되는지 확인한다.
-- DART 계정 매칭에서 `PickError`가 나오면 `metrics.py`의 `METRICS`만 고친다. 오류 메시지에 후보 행이 나온다.
+- DART 계정 매칭에서 `PickError`가 나오면 `gate1/dart.py`의 `ACCOUNTS`만 고친다. 오류 메시지에 후보 행이 나온다(`scripts/inspect_rows.py`로 행 전체를 볼 수 있다).
 
 ## 장시간 실행
 - TradingAgents 실행처럼 몇 분 이상 걸리는 작업은 백그라운드로 돌리고 로그를 감시한다.

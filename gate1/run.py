@@ -94,8 +94,10 @@ def main(argv):
         for t in args:
             r = rules.run_rules(baseline.load(t))
             ratio = f"{r['implied_ni_ratio']:.2f}" if r["implied_ni_ratio"] else "-"
+            vs_ttm = f"{r['implied_ni_vs_ttm']:.2f}" if r["implied_ni_vs_ttm"] else "-"
             print(f"{t:10} 현금흐름규칙={r['cashflow_rules']:7} FCF<=CFO={r['fcf_le_cfo']:7} "
-                  f"내재순이익비={ratio:5} {r['implied_ni_grade']}  {r['why'] or ''}")
+                  f"CFO교차={r['cfo_crosscheck']:7} 내재순이익비={ratio:5}(TTM의 {vs_ttm}배) "
+                  f"{r['implied_ni_grade']}  {r['why'] or ''} {r['cfo_why'] or ''}")
 
 
 if __name__ == "__main__":

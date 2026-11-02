@@ -1,4 +1,7 @@
-# 핵심 코드는 표준 라이브러리만 사용합니다. 아래는 선택(--yahoo 옵션)입니다.
+# 검증 도구(gate1)와 테스트
+requests
+pytest
+# Yahoo 기준값(gate1/baseline.py). 이 PC에서 pandas DLL이 막힌 적이 있으면 Colab에서 실행
 yfinance
 
 # 보고서 생성(colab/run_sample.py)용. 관문 판정을 같은 조건으로 재현하려고 커밋으로 고정한다.

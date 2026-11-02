@@ -1,7 +1,7 @@
 """기준값 자동 생성. 한국 종목은 Yahoo(yfinance), 미국 종목은 SEC companyfacts.
 
 결과는 data/baselines/<ticker>.json 으로 저장해 테스트가 오프라인으로 재현되게 한다.
-DART는 아직 키가 이 환경에 없어 미구현(기획서의 DART 대조값은 수동 계산).
+한국 종목은 DART_API_KEY 가 있으면 같은 (지표, 기간)의 Yahoo 값을 DART 값으로 바꾼다(merge_dart).
 """
 import datetime as dt
 import json
@@ -139,6 +139,7 @@ def merge_dart(data, stock_code):
                                     if (v["metric"], v["period"]) not in keys]
     data["source"] = "dart+yahoo"
     data["dart_report"] = d["report"]
+    data["induty_code"] = dart.industry(d["corp_code"])  # 금융업 판정은 Yahoo sector 보다 이것을 쓴다
 
 
 def load(ticker):

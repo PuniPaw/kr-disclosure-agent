@@ -31,6 +31,9 @@ ACCOUNTS = {  # metric: (재무제표 구분, XBRL 표준계정 ID들, 계정명
                         "ifrs-full_PurchaseOfPropertyPlantAndEquipment"), ("유형자산의취득",)),
     "capex_intangible": (("CF",), ("ifrs-full_PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities",
                                    "ifrs-full_PurchaseOfIntangibleAssets"), ("무형자산의취득",)),
+    # 유형자산 취득만(예전 src/krtrader 정의). 보고서가 이 정의로 쓴 CapEx·FCF를 구분해 보려고 둔다
+    "capex_ppe": (("CF",), ("ifrs-full_PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities",
+                            "ifrs-full_PurchaseOfPropertyPlantAndEquipment"), ("유형자산의취득",)),
     "total_assets": (("BS",), ("ifrs-full_Assets",), ("자산총계",)),
     "cash": (("BS",), ("ifrs-full_CashAndCashEquivalents",), ("현금및현금성자산",)),
     # 보고서와 Yahoo(Stockholders Equity)는 대개 지배기업 소유주지분을 쓴다. 총계는 따로 둔다
@@ -38,11 +41,16 @@ ACCOUNTS = {  # metric: (재무제표 구분, XBRL 표준계정 ID들, 계정명
                ("지배기업의소유주에게귀속되는자본", "지배기업주주지분", "지배기업소유주지분")),
     "equity_total": (("BS",), ("ifrs-full_Equity",), ("자본총계",)),
 }
-FLOW = {"revenue", "gross_profit", "operating_income", "net_income", "cfo", "capex"}
+FLOW = {"revenue", "gross_profit", "operating_income", "net_income", "cfo", "capex", "capex_ppe"}
+FINANCIAL_KSIC_PREFIX = ("64", "65", "66")  # 금융·보험업(한국표준산업분류)
 
 
 class DartError(RuntimeError):
     pass
+
+
+class PickError(DartError):
+    """한 지표에 맞는 행이 여럿인데 값이 갈린다. 메시지의 후보 행을 보고 ACCOUNTS 를 고친다."""
 
 
 def _key():
@@ -74,6 +82,17 @@ def corp_code(stock_code, get=requests.get):
     raise DartError(f"종목코드 {stock_code} 를 찾지 못했습니다")
 
 
+def industry(corp, get=requests.get):
+    """기업개황(company.json)의 업종코드(KSIC). 못 받으면 None."""
+    r = get(f"{API}/company.json", params={"crtfc_key": _key(), "corp_code": corp},
+            timeout=30).json()
+    return r.get("induty_code") if r.get("status") == "000" else None
+
+
+def is_financial(induty_code):
+    return bool(induty_code) and str(induty_code).startswith(FINANCIAL_KSIC_PREFIX)
+
+
 def statements(corp, year, reprt_code, get=requests.get):
     """보고서 한 건의 연결재무제표 행 목록. 데이터 없음(013)이면 []."""
     r = get(f"{API}/fnlttSinglAcntAll.json", timeout=30, params={
@@ -97,15 +116,21 @@ def pick(rows, metric, column):
 
 
 def _pick(rows, metric, column):
+    """맞는 행이 여럿이면 값이 같을 때만 쓴다. 갈리면 조용히 첫 행을 고르지 않고 PickError."""
     sj_divs, ids, names = ACCOUNTS[metric]
     for sj in sj_divs:
         for match in (lambda x: x.get("account_id") in ids,
                       lambda x: x.get("account_nm", "").replace(" ", "") in names):
-            for row in rows:
-                if row.get("sj_div") == sj and match(row):
-                    v = _amount(row.get(column))
-                    if v is not None:
-                        return abs(v) if metric.startswith("capex") else v
+            found = [(row, _amount(row.get(column))) for row in rows
+                     if row.get("sj_div") == sj and match(row)]
+            found = [(row, v) for row, v in found if v is not None]
+            if not found:
+                continue
+            if len({v for _, v in found}) > 1:
+                raise PickError(f"{metric}/{column}: 후보 값이 갈립니다 " + str(
+                    [(r.get("sj_div"), r.get("account_id"), r.get("account_nm"), v) for r, v in found]))
+            v = found[0][1]
+            return abs(v) if metric.startswith("capex") else v
     return None
 
 

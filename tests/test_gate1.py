@@ -263,3 +263,40 @@ def test_annual_period_and_range():
     assert compare.check(c, base)["status"] == "PASS"
     (c,) = claims.extract("매년 13조~14조 원대의 막대한 자본적 지출")
     assert (c["metric"], c["bound"], c["high"]) == ("capex", "range", 14e12)
+
+
+def test_financial_by_ksic_overrides_yahoo_sector():
+    assert rules.cashflow_applicability("Consumer Cyclical", 6e12, 9e12, "64192")[0] == "N/A"
+    assert rules.cashflow_applicability("Financial Services", 6e12, 9e12, "30121")[0] == "OK"
+
+
+def test_implied_ni_three_levels():
+    assert rules.implied_ni_grade(100e12, 10, 2.5e12)[1] == "확인 가능"                    # 1.0
+    assert rules.implied_ni_grade(100e12, 10, 2e12)[1] == "확인 가능(공시 범위 초과, 주의)"  # 1.25
+    assert rules.implied_ni_grade(100e12, 10, 1.5e12)[1] == "공시로 확인 불가"              # 1.67
+
+
+def test_cfo_crosscheck():
+    assert rules.cfo_crosscheck(85e12, 86e12)[0] == "PASS"
+    assert rules.cfo_crosscheck(6.4e12, -29.3e12)[0] == "FLAG"   # KB금융 사례
+    assert rules.cfo_crosscheck(6.4e12, -29.3e12, "N/A")[0] == "N/A"
+    assert rules.cfo_crosscheck(None, 1e12)[0] == "NO_DATA"
+
+
+def test_holdout4_remaining_weaknesses():
+    """관문 1 통과 판정(holdout4)에서 남은 도구 원인 FAIL 3건의 문장 모양."""
+    # "전년 대비"는 비교 표현이라 기간(전년도)으로 읽지 않는다(삼성생명)
+    text = "2025년 총수익은 약 28조 4,913억 KRW를 기록하며 전년 대비 큰 폭의 외형 성장을 이뤄냈고, 당기순이익 역시 2조 3,028억 KRW를 달성"
+    ni = [c for c in claims.extract(text) if c["metric"] == "net_income"]
+    assert [c["period"] for c in ni] == ["FY2025"]
+    assert [c["period"] for c in claims.extract("2025년 매출은 4조 원으로 전년 3조 원보다 늘었다")
+            if c["value"] == 3e12] == ["FY2024"]  # 기간인 "전년"은 그대로
+    text = "자본총계: 2025년 기준 약 62조 7,243억 KRW로 전년 대비(36조 원 대) 대폭 확충"
+    assert [c["period"] for c in claims.extract(text)] == ["AT2025", "AT2024"]  # 괄호 안은 전년 값
+    # "지속영업이익"은 영업이익이 아니다(하나금융)
+    text = "2025년 지배주주 순이익은 약 4조 3억원(연결기준 지속영업이익 포함 약 4조 366억 원)을 기록"
+    assert [c["metric"] for c in claims.extract(text)] == ["net_income"]
+    # "Net Loan"·대출채권 금액을 앞의 자본총계에 붙이지 않는다(하나금융)
+    found = claims.extract("| 재무 건전성 | 자본총계 약 45.6조 원, Net Loan 404조 원 |")
+    assert [(c["metric"], c["value"]) for c in found] == [("equity", 45.6e12)]
+    assert claims.extract("자본총계는 45.6조 원이며 총대출채권은 404조 원입니다.")[1:] == []

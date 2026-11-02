@@ -18,7 +18,8 @@ OTHER = "other"  # 대조하지 않는 항목. 금액이 앞쪽 지표에 잘못
 METRICS = {
     "gross_profit": r"매출총이익(?![률율])|Gross Profit(?! Margin)",
     "revenue": r"총\s*매출|매출(?:액)?(?![총원])|Total Revenue|Revenue",
-    "operating_income": r"영업(?:이익|손실)(?![률율])|Operating Income",
+    # "지속영업이익·계속영업이익"(계속영업 손익)은 영업이익이 아니다
+    "operating_income": r"(?<![속])영업(?:이익|손실)(?![률율])|Operating Income",
     "net_income": r"(?:당기)?순(?:이익|손실)(?![률율])|Net Income|Net Loss",
     "cfo": r"영업활동\s*현금흐름|영업현금흐름|(?<![A-Za-z])CFO(?![A-Za-z])|Operating Cash Flow",
     "fcf": r"잉여현금흐름|자유현금흐름|(?<![A-Za-z])FCF(?![A-Za-z])|Free Cash Flow",
@@ -57,7 +58,8 @@ PERIODS = [
     # 연도 없는 "연간"은 최근 연도(기간 미표기와 같게 최근 값과 대조). 앞의 "TTM"을 덮는다
     ("recent", re.compile(r"(?<!년 )(?<!년)연간")),
     ("year", re.compile(r"(\d{4})년(?:\s*중반)?(?:\s*기준)?\s*(6개월 누적)?")),
-    ("prev", re.compile(r"전년")),
+    # "전년 대비 성장"은 비교이지 기간이 아니다. "전년 대비(36조 원 대)"처럼 바로 금액이 오면 전년 값
+    ("prev", re.compile(r"전년(?!\s*(?:동기\s*)?대비(?!\s*[(\d]))")),
     ("ytd6", re.compile(r"6개월 누적")),
     ("vague", re.compile(r"과거")),  # "과거 호황기 15조 원 대"처럼 시점이 없는 표현
     ("quarter", re.compile(r"분기")),  # 연·월 없이 "분기 매출"만 있으면 최근 분기
@@ -119,7 +121,8 @@ def find_metric(text):
 _SENTENCE_END = re.compile(r"다\.|[.!?。]\s|\s/\s")
 # 재무 용어로 보이는 말(형태소). 금액 앞에서 지표 키워드보다 먼저 만나면 그 말이 금액의 주어다
 _FIN_TERM = re.compile(r"비용|손실|손익|차손|이익|수익|흐름|자본|부채|자산|채무|차입|이자|법인세|상각|투자"
-                       r"|배당|변동|지분|EBITDA|EBIT|(?i:income|expense|cost|loss|assets?|debt|flow)")
+                       r"|배당|변동|지분|대출|여신|예금|EBITDA|EBIT"
+                       r"|(?i:income|expense|cost|loss|assets?|debt|flow|loans?|deposits?)")
 _RATIO = re.compile(r"[률율]|비율")  # "영업이익률", "부채비율"은 금액의 주어가 아니다
 
 
@@ -213,7 +216,9 @@ def find_period(before, metric, paren=""):
         return f"AT{m[1]}" if instant else f"FY{m[1]}"
     if kind == "prev":
         prior = _YEAR.findall(text[: m.start()])
-        return f"FY{int(prior[-1]) - 1}" if prior else None
+        if not prior:
+            return None
+        return f"AT{int(prior[-1]) - 1}" if instant else f"FY{int(prior[-1]) - 1}"
     if kind == "ytd6":
         return f"YTD6-{year}" if year else "YTD6"
     if kind == "vague":
