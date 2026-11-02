@@ -60,6 +60,8 @@ def _within(claim, expected, slack):
         return claim["value"] <= expected + slack
     if claim["bound"] == "max":   # "X가 넘는 마이너스": 실제 ≤ -X
         return expected <= claim["value"] + slack
+    if claim["bound"] == "range":  # "약 1.1조~1.9조"
+        return claim["value"] - slack <= expected <= claim["high"] + slack
     return abs(claim["value"] - expected) <= slack
 
 

@@ -231,3 +231,35 @@ def test_equity_parent_or_total():
         {"metric": "equity_total", "period": "AT2025-12", "value": 16.7882e12}]}
     for text in ("2025년 말 자본총계 9조 6,849억 원", "2025년 말 자본총계 16조 7,881억 원"):
         assert compare.check(one(text), base)["status"] == "PASS"
+
+
+def test_unknown_financial_term_stops_attribution():
+    """금액 앞에서 처음 만나는 재무 용어가 지표 목록에 없으면 붙이지 않는다(2026-11-02 최종 판정)."""
+    got = claims.extract("2025년 기준 영업이익은 약 1조 150억 KRW, EBITDA는 약 4조 5,726억 KRW를 기록")
+    assert [(c["metric"], c["value"]) for c in got] == [("operating_income", 1.015e12)]
+    got = claims.extract("영업현금흐름 4조 2,805억 원을 창출했습니다. 운전자본 변동(-2조 431억 원)에도 "
+                         "감가상각비 등 비현금성 비용(약 3.6조 원)이 뒷받침")
+    assert [c["value"] for c in got] == [4.2805e12]
+    got = claims.extract("순이익이 눌린 이유는 일시적이며, 자산 손상차손 등 비경상적 손실(약 4,216억 원)")
+    assert got == []
+    # 서술어나 화살표는 건너뛴다
+    (c,) = claims.extract("* 2025년 총 매출액: 2023년의 저점을 지나 2024년(약 300조 8,709억 원)")
+    assert (c["metric"], c["period"]) == ("revenue", "FY2024")
+    # 원인·목적어로 쓰인 지표는 주어가 아니다
+    (c,) = claims.extract("- 잉여현금흐름 (FCF): 자본적 지출(CapEx)을 안정적으로 소화하며, TTM 기준 약 9,397억 KRW")
+    assert (c["metric"], c["period"], c["value"]) == ("fcf", "TTM", 0.9397e12)
+
+
+def test_annual_period_and_range():
+    (c,) = claims.extract("TTM 매출 93.3조 원, 연간 4.28조 원의 견고한 영업현금흐름")[1:]
+    assert (c["metric"], c["period"]) == ("cfo", None)                 # "연간"은 최근 값과 대조
+    (c,) = claims.extract("| 매출 | 매출액 TTM 약 93.3조 KRW / 영업이익 2.48조 KRW |")[1:]
+    assert c["period"] is None                                          # " / " 너머 TTM은 안 이어받음
+    (c,) = claims.extract("잉여현금흐름: TTM 기준 약 3조 4,160억 KRW (연간 기준 대규모 투자 반영)")
+    assert c["period"] == "TTM"                                         # 뒤 괄호의 "연간"은 설명
+    (c,) = claims.extract("FCF(2025년 기준 약 1.1조~1.9조 원 수준)")
+    assert (c["bound"], c["value"], c["high"]) == ("range", 1.1e12, 1.9e12)
+    base = {"currency": "KRW", "values": [{"metric": "fcf", "period": "FY2025", "value": 1.12e12}]}
+    assert compare.check(c, base)["status"] == "PASS"
+    (c,) = claims.extract("매년 13조~14조 원대의 막대한 자본적 지출")
+    assert (c["metric"], c["bound"], c["high"]) == ("capex", "range", 14e12)
