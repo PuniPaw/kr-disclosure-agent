@@ -141,7 +141,7 @@ def summary():
     judged = fails + sum(int(r["pass"]) for r in checked)
     status = Counter(r["status"] for r in rows)
     lines += ["## 운영", f"- 기록 {len(rows)}건: 성공 {status['ok']}, 오류 {status['error']}, "
-              f"하루 한도로 못 함 {status['quota']}",
+              f"하루 한도로 못 함 {status['quota']}, 503 연속으로 못 함 {status['busy']}",
               f"- 보고서 숫자 FAIL {fails} / 대조 {judged}"
               + (f" = {fails / judged:.1%}" if judged else ""), ""]
     c = consistency(rows)

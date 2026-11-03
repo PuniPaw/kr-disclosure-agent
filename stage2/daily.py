@@ -2,9 +2,11 @@
 data/stage2/decisions.csv 에 한 줄씩 남긴다.
 
 사용(저장소 루트): .ta/Scripts/python -m stage2.daily [--dry-run]
-매 거래일 16시 이후에 돌린다(장 마감 15:30, Gemini 하루 한도는 16시 무렵 갱신). 실행 날짜가 오늘이어야
+매 거래일 17시 이후에 돌린다(장 마감 15:30, Gemini 하루 한도는 태평양 자정에 갱신: 서머타임 기간 16시,
+그 밖에는 17시 KST). 실행 날짜가 오늘이어야
 한국 종목 재무가 보고서에 들어간다(TradingAgents가 과거 날짜 실행에서 막는다).
-같은 날 다시 돌리면 이미 끝난 (종목, 반복)은 건너뛴다. 하루 한도에 걸리면 종료 코드 2로 끝난다.
+같은 날 다시 돌리면 이미 끝난 (종목, 반복)은 건너뛴다. 하루 한도에 걸리면 종료 코드 2로,
+503(모델 과부하)으로 판단이 연달아 실패하면 종료 코드 3으로 끝난다.
 """
 import csv
 import datetime as dt
@@ -32,6 +34,8 @@ CONFIG = dict(llm_provider="google", deep_think_llm="gemini-3.8-flash",
 ANALYSTS = ("market", "news", "fundamentals")
 PAUSE_SEC = 60       # 무료 티어 분당 한도 여유
 MINUTE_RETRIES = 2
+BUSY_PAUSE_SEC = 600  # 503으로 판단이 실패하면 다음 판단 전에 쉰다(곧바로 다시 두드리면 한도만 탄다)
+BUSY_STOP = 2         # 503 실패가 이만큼 연달으면 그날은 멈춘다
 
 
 def read_log():
@@ -104,9 +108,10 @@ def main(argv):
     common = dict(date=day.isoformat(), phase=plan.phase(day), deep_model=CONFIG["deep_think_llm"],
                   quick_model=CONFIG["quick_think_llm"], ta_commit=ta_commit(),
                   code_commit=code_commit())
+    busy = 0  # 503으로 연달아 실패한 판단 수
     for i, (ticker, rep) in enumerate(todo):
         if i:
-            time.sleep(PAUSE_SEC)
+            time.sleep(BUSY_PAUSE_SEC if busy else PAUSE_SEC)
         row = dict(common, ticker=ticker, name=plan.NAMES.get(ticker, ""), rep=rep)
         for attempt in range(MINUTE_RETRIES + 1):
             try:
@@ -123,6 +128,7 @@ def main(argv):
                     row["error"] = f"check: {e}"[:200]
                 append(row)
                 print(f"OK   {ticker} r{rep} {row['rating']} FAIL {row.get('fail', '-')}")
+                busy = 0
                 break
             except Exception as e:
                 if "PerDay" in str(e):
@@ -140,6 +146,16 @@ def main(argv):
                 traceback.print_exc()
                 append(dict(row, status="error", error=str(e)[:200]))
                 print(f"FAIL {ticker} r{rep}")
+                busy = busy + 1 if "503" in str(e) or "UNAVAILABLE" in str(e) else 0
+                if busy >= BUSY_STOP:
+                    for t, r in todo[i + 1:]:
+                        append(dict(common, ticker=t, name=plan.NAMES.get(t, ""), rep=r,
+                                    status="busy"))
+                    left = [f"{t} r{r}" for t, r in todo[i + 1:]]
+                    print(f"STOP_BUSY 503 실패 {busy}건 연속이라 멈춤. 남은 작업: {' '.join(left)}")
+                    return 3
+                if busy:
+                    print(f"REST 503 실패, 다음 판단 전 {BUSY_PAUSE_SEC // 60}분 쉼")
                 break
     return 0
 
