@@ -5,7 +5,7 @@ import zipfile
 
 import pytest
 
-from gate1 import dart
+from kdisclose import dart
 
 JO = 10 ** 12
 

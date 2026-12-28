@@ -1,4 +1,4 @@
-"""scripts/ 에서 저장소 루트의 gate1 을 import 하기 위한 경로 설정."""
+"""scripts/ 에서 저장소 루트의 kdisclose 를 import 하기 위한 경로 설정."""
 import os
 import sys
 
