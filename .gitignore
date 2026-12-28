@@ -5,10 +5,7 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
-.ta/
-# DART 원본 응답 캐시(30MB, 다시 받을 수 있음)와 실행 로그·압축본
-data/dart/
 *.log
 *.zip
-# 2단계 결과는 stage2-data 브랜치에 쌓는다
-data/stage2/
+# 수집 원문, SQLite DB, DART 응답 캐시는 다시 만들 수 있으므로 커밋하지 않는다
+data/

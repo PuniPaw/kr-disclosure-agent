@@ -9,7 +9,7 @@ import argparse
 import re
 
 import _bootstrap  # noqa: F401
-from gate1 import dart
+from kdisclose import dart
 
 COLUMNS = ("sj_div", "account_id", "account_nm", "thstrm_amount", "thstrm_add_amount", "frmtrm_amount")
 
