@@ -14,6 +14,13 @@ def base_name(report_nm):
     return _TAGS.sub("", report_nm).strip()
 
 
+def is_attachment_only(report_nm):
+    """[첨부정정]·[첨부추가]: 첨부서류만 고치거나 더한 제출. 본문 원문이 없어 DART가 014로
+    답한 사례가 있다(2026-12-29 첫 수집, 2건)."""
+    tags = report_nm[: len(report_nm) - len(_TAGS.sub("", report_nm))]
+    return "[첨부정정]" in tags.replace(" ", "") or "[첨부추가]" in tags.replace(" ", "")
+
+
 def is_earnings(report_nm):
     """거래소 수시공시(I001) 가운데 실적 공시. 잠정실적과 손익구조 변경을 실적으로 본다."""
     name = base_name(report_nm)

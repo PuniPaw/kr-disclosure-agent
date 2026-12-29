@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS disclosures (
     flr_nm       TEXT,
     rm           TEXT,
     doc_status   TEXT NOT NULL DEFAULT 'pending'
-                 CHECK (doc_status IN ('pending', 'done', 'failed')),
+                 CHECK (doc_status IN ('pending', 'done', 'failed', 'missing')),
     doc_attempts INTEGER NOT NULL DEFAULT 0,
     doc_error    TEXT,
     doc_path     TEXT,
@@ -75,9 +75,19 @@ def put_disclosure(db, d):
 
 
 def documents_to_fetch(db):
-    """원문을 아직 못 받은 공시(pending, failed). 끝난 건(done)은 건너뛴다."""
-    return db.execute("SELECT rcept_no FROM disclosures WHERE doc_status != 'done' "
+    """원문을 아직 못 받은 공시(pending, failed). 끝난 건(done)과 DART에 원문이 없는 건
+    (missing, 014)은 건너뛴다."""
+    return db.execute("SELECT rcept_no FROM disclosures WHERE doc_status IN ('pending', 'failed') "
                       "ORDER BY rcept_dt, rcept_no").fetchall()
+
+
+def disclosure(db, rcept_no):
+    return db.execute("SELECT * FROM disclosures WHERE rcept_no = ?", (rcept_no,)).fetchone()
+
+
+def delete_disclosure(db, rcept_no):
+    with db:
+        db.execute("DELETE FROM disclosures WHERE rcept_no = ?", (rcept_no,))
 
 
 def document_done(db, rcept_no, rel_path, sha256):
@@ -87,10 +97,11 @@ def document_done(db, rcept_no, rel_path, sha256):
                    (rel_path, sha256, rcept_no))
 
 
-def document_failed(db, rcept_no, error):
+def document_failed(db, rcept_no, error, status="failed"):
+    """status: failed(다음 실행에 다시 시도) 또는 missing(DART에 원문 없음, 다시 시도 안 함)."""
     with db:
-        db.execute("UPDATE disclosures SET doc_status = 'failed', doc_attempts = doc_attempts + 1, "
-                   "doc_error = ? WHERE rcept_no = ?", (str(error)[:500], rcept_no))
+        db.execute("UPDATE disclosures SET doc_status = ?, doc_attempts = doc_attempts + 1, "
+                   "doc_error = ? WHERE rcept_no = ?", (status, str(error)[:500], rcept_no))
 
 
 def counts(db):

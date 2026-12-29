@@ -206,6 +206,10 @@ class RateLimitError(DartError):
     한도인지, 분당 제한이 있는지는 확인 필요). 이 오류가 나면 그날 수집을 멈춘다."""
 
 
+class NoFileError(DartError):
+    """014: 파일이 존재하지 않습니다. 다시 요청해도 같으므로 재시도하지 않는다."""
+
+
 def _check(r):
     status = r.get("status")
     if status == "020":
@@ -247,6 +251,8 @@ def document(rcept_no, get=requests.get):
         status, message = None, text[:200]
     if status == "020":
         raise RateLimitError(f"020 {message}")
+    if status == "014":
+        raise NoFileError(f"014 {message}")
     raise DartError(f"{status} {message}")
 
 
