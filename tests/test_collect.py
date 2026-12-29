@@ -92,6 +92,8 @@ def test_major_filter():
     assert collect.is_major("I001", "[기재정정]연결재무제표기준영업(잠정)실적(공정공시)")
     assert collect.is_major("I001", "매출액또는손익구조30%(대규모법인은15%)이상변경")
     assert not collect.is_major("I001", "단일판매ㆍ공급계약체결")
+    assert not collect.is_major("I001", "결산실적공시예고(안내공시)")
+    assert not collect.is_major("I001", "[기재정정]결산실적공시예고")
     assert collect.is_major("I002", "기업설명회(IR)개최(안내공시)")
     assert collect.is_major("B001", "주요사항보고서(자기주식취득결정)")
     assert collect.is_major("B001", "[기재정정]주요사항보고서(회사합병결정)")

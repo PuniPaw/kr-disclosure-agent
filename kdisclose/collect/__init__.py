@@ -12,7 +12,7 @@
 주요 공시(CONTEXT.md)의 1차 범위(기획서 6절):
 - B001 주요사항보고서 전체
 - I002 거래소 공정공시 전체
-- I001 거래소 수시공시 가운데 실적 공시(kinds.is_earnings)
+- I001 거래소 수시공시 가운데 실적 공시(kinds.is_earnings). 결산실적공시예고는 뺀다
 - 셋 모두 [첨부정정]·[첨부추가]는 뺀다(kinds.is_attachment_only)
 """
 import hashlib

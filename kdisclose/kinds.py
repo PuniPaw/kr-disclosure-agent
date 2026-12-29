@@ -22,9 +22,10 @@ def is_attachment_only(report_nm):
 
 
 def is_earnings(report_nm):
-    """거래소 수시공시(I001) 가운데 실적 공시. 잠정실적과 손익구조 변경을 실적으로 본다."""
+    """거래소 수시공시(I001) 가운데 실적 공시. 잠정실적과 손익구조 변경을 실적으로 본다.
+    결산실적공시예고처럼 발표 일정만 알리는 예고는 뺀다(2026-12-29 결정)."""
     name = base_name(report_nm)
-    return "손익구조" in name or "실적" in name
+    return "손익구조" in name or ("실적" in name and "예고" not in name)
 
 
 def kind(report_nm):
