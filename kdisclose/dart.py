@@ -201,6 +201,55 @@ def build_values(year, annual, months, cur, prev, older=()):
     return values
 
 
+class RateLimitError(DartError):
+    """020: 요청 제한 초과. 가이드 문구는 "일반적으로는 20,000건 이상의 요청"이다(키별 하루
+    한도인지, 분당 제한이 있는지는 확인 필요). 이 오류가 나면 그날 수집을 멈춘다."""
+
+
+def _check(r):
+    status = r.get("status")
+    if status == "020":
+        raise RateLimitError(f"020 {r.get('message')}")
+    if status not in ("000", "013"):
+        raise DartError(f"{status} {r.get('message')}")
+    return status
+
+
+def disclosures(corp, bgn_de, end_de, detail_ty, get=requests.get):
+    """공시검색(list.json) 한 회사·한 상세유형의 전체 목록(정정보고서 포함, 접수일 오름차순).
+    page_count 최대 100이라 total_page 까지 넘겨 받는다. 날짜는 YYYYMMDD."""
+    out, page = [], 1
+    while True:
+        r = get(f"{API}/list.json", timeout=30, params={
+            "crtfc_key": _key(), "corp_code": corp, "bgn_de": bgn_de, "end_de": end_de,
+            "pblntf_detail_ty": detail_ty, "last_reprt_at": "N", "sort": "date",
+            "sort_mth": "asc", "page_no": str(page), "page_count": "100"}).json()
+        if _check(r) == "013":
+            return out
+        out += r["list"]
+        if page >= int(r.get("total_page") or 1):
+            return out
+        page += 1
+
+
+def document(rcept_no, get=requests.get):
+    """공시서류원본파일(document.xml)의 ZIP 바이트. 가이드는 출력이 ZIP이라고만 하고 오류 때의
+    응답 형식은 적지 않아서(확인 필요), ZIP이 아니면 본문의 status 를 찾아 오류로 낸다."""
+    r = get(f"{API}/document.xml", params={"crtfc_key": _key(), "rcept_no": rcept_no},
+            timeout=60)
+    if zipfile.is_zipfile(io.BytesIO(r.content)):
+        return r.content
+    text = r.content.decode("utf-8", errors="ignore")
+    try:
+        root = ET.fromstring(text)
+        status, message = root.findtext("status"), root.findtext("message")
+    except ET.ParseError:
+        status, message = None, text[:200]
+    if status == "020":
+        raise RateLimitError(f"020 {message}")
+    raise DartError(f"{status} {message}")
+
+
 def from_dart(stock_code, today=None, get=requests.get):
     corp = corp_code(stock_code, get)
     year = (today or dt.date.today()).year

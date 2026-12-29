@@ -6,7 +6,16 @@
 
 - 단계: 관문 0(공시 20건 검증) 준비. 기간 2026-12-28 ~ 2027-01-03.
 - 2026-12-28: 자동매매 프로젝트에서 공시 분석 에이전트로 방향을 바꿨다(ADR `0001`). 기획서를 새로 쓰고, `gate1/`을 `kdisclose/`로 옮기고, 자동매매 코드를 지웠다. 브랜치 `pivot-disclosure`.
-- 보관: 태그 `archive/trading-v1`(커밋 `543b0fb`)은 이 세션에서 push하지 못했다. 노트북에서 `git push origin archive/trading-v1`로 올린다.
+- 2026-12-28: 방향 전환 PR(#1)을 main에 병합했다(`cd3dade`).
+- 2026-12-28: DART 공시 목록·원문 조회(`kdisclose/dart.py`), `kdisclose/store`(SQLite), `kdisclose/collect`를 만들었다. 네트워크 없는 테스트로 확인했고, 실제 수집은 아직 돌리지 않았다(`DART_API_KEY`가 있는 환경에서 실행).
+- 보관: 태그 `archive/trading-v1`(커밋 `543b0fb`)은 아직 원격에 없다. 노트북에서 `git push origin archive/trading-v1`로 올린다.
+
+### 환경 (노트북, 2026-12-28 확인)
+
+- OS: Windows.
+- Ollama 모델: `qwen3.5:4b`(3.3GB) 하나뿐이다. 기획서가 전제한 "설치된 Qwen 계열 큰 모델"과 다르다.
+- 관문 0은 `qwen3.5:4b`로 먼저 측정하고, 품질 기준을 못 넘으면 큰 모델과 비교한다(기획서 8절).
+- 아직 확인하지 않음: `ollama ps`, Python·Node 버전.
 
 ## 2. 판정 이력 (최신순)
 
@@ -26,16 +35,16 @@
 
 ## 4. 다음 할 일
 
-1. `pivot-disclosure` PR 검토와 main 병합.
-2. 노트북에서 환경 확인: `ollama list`, `ollama ps`, OS, Python·Node 버전. 결과를 이 파일에 적는다.
-3. DART 공시 목록 조회(`list.json`)와 원문 조회를 `kdisclose/dart.py`에 추가하고, 하루 호출 한도를 확인한다.
-4. `kdisclose/collect`, `kdisclose/store`: 관심 종목 15개의 주요 공시를 2026-01-01부터 수집.
-5. 관문 0 표본 20건을 뽑아 목록을 커밋하고, 정답표 초안을 쓴다(사용자가 원문과 대조해 확정).
-6. `kdisclose/analyze`와 근거 인용 확인 구현, 20건 분석, 측정.
+1. 노트북에서 나머지 환경 확인: `ollama ps`, Python·Node 버전. 결과를 위 환경 항목에 적는다.
+2. `DART_API_KEY`가 있는 환경에서 `python -m kdisclose.collect`로 실제 수집. 종목·공시 종류별 건수와 실패 건을 이 파일에 적는다.
+3. DART FAQ "오픈API 이용한도는 어떻게 되나요?"의 본문을 읽고 하루 한도·분당 제한을 확정한다(기획서 12절).
+4. 관문 0 표본 20건을 뽑아 목록을 커밋하고, 정답표 초안을 쓴다(사용자가 원문과 대조해 확정).
+5. `kdisclose/analyze`와 근거 인용 확인 구현, 20건 분석, 측정.
 
 ## 5. 재현에 필요한 것
 
 - 저장소: PuniPaw/TradingAgent(private).
 - 환경 변수(값은 어디에도 적지 않음): `DART_API_KEY`. 유료 API를 쓰면 그 키도 환경 변수로만 둔다.
-- 분석 모델: 노트북의 Ollama 또는 llama-server. 정확한 모델 태그는 2번에서 확인한다.
+- 분석 모델: 노트북 Ollama의 `qwen3.5:4b`(위 환경 항목).
+- 수집: `python -m kdisclose.collect [--since 2026-01-01] [--until YYYY-MM-DD]`. DB는 `data/kdisclose.db`, 원문 ZIP은 `data/docs/`. 다시 실행하면 끝난 건은 건너뛰고 실패·미완료 건만 받는다. DART 020(요청 제한)이 나면 종료 코드 2로 멈추고, 다음 날 같은 명령으로 이어 받는다.
 - 테스트: `python -m pytest -q`. `tests/test_dart.py`의 실제 응답 테스트 2개는 로컬 DART 캐시(`data/dart/`)가 있어야 통과한다.
