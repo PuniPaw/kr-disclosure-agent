@@ -1,6 +1,7 @@
 """공시 목록·원문 조회, 공시 종류 규칙, 수집 재실행 수렴 테스트. 네트워크를 쓰지 않는다.
 응답 모양은 DART 공식 가이드(공시검색 2019001, 공시서류원본파일 2019003)의 필드를 따른다."""
 import io
+import sqlite3
 import zipfile
 
 import pytest
@@ -153,9 +154,23 @@ def env(monkeypatch, tmp_path):
     return db, tmp_path
 
 
-def run(db, data_dir, fake):
+class FakeYahoo:
+    """yfinance 대신. 날짜별 (종가, 거래량) 표에서 start~end(둘 다 포함)를 돌려준다."""
+
+    def __init__(self, days=None, fail=()):
+        self.days = {"2026-01-02": (100.0, 10), "2026-01-05": (101.0, 11)} if days is None else days
+        self.fail, self.calls = set(fail), []
+
+    def __call__(self, code, start, end):
+        self.calls.append((code, start, end))
+        if code in self.fail:
+            raise ValueError("응답 없음")
+        return [(d, c, v) for d, (c, v) in sorted(self.days.items()) if start <= d <= end]
+
+
+def run(db, data_dir, fake, yahoo=None):
     collect.run(db, since="20260101", until="20261228", watchlist=WATCH, data_dir=data_dir,
-                get=fake, log=lambda m: None)
+                get=fake, log=lambda m: None, history=yahoo or FakeYahoo())
 
 
 def test_collect_stores_major_disclosures_and_documents(env):
@@ -241,3 +256,95 @@ def test_attachment_only_excluded_and_dropped(env):
         LISTS["B001"][0]["report_nm"] = "주요사항보고서(자기주식취득결정)"
     assert store.disclosure(db, "20260115000001") is None and not path.exists()
     assert store.counts(db) == {"done": 2}
+
+
+# ── 주가 ──
+
+def prices(db):
+    return [tuple(r) for r in db.execute("SELECT * FROM prices ORDER BY stock_code, date")]
+
+
+def test_prices_stored_from_since(env):
+    db, data_dir = env
+    yahoo = FakeYahoo()
+    run(db, data_dir, FakeDart(), yahoo)
+    assert yahoo.calls == [("005930", "2026-01-01", "2026-12-28")]
+    assert prices(db) == [("005930", "2026-01-02", 100.0, 10), ("005930", "2026-01-05", 101.0, 11)]
+
+
+def test_prices_rerun_replaces_whole_period(env):
+    """다시 돌리면 기간 전체를 다시 받아 바꾼다. 분할로 과거 종가가 고쳐지거나 Yahoo에서 빠진 날도
+    DB에 남지 않는다. 같은 응답이면 바뀐 날은 0."""
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    split = FakeYahoo({"2026-01-02": (50.0, 20), "2026-01-06": (52.0, 22)})
+    collect.sync_stocks(db, WATCH, FakeDart())
+    changed, _ = collect.fetch_prices(db, "20260101", "20261228", WATCH, split, lambda m: None)
+    assert split.calls == [("005930", "2026-01-01", "2026-12-28")]
+    assert prices(db) == [("005930", "2026-01-02", 50.0, 20), ("005930", "2026-01-06", 52.0, 22)]
+    assert changed == 3   # 01-02 수정, 01-05 삭제, 01-06 추가
+    same = FakeYahoo(split.days)
+    assert collect.fetch_prices(db, "20260101", "20261228", WATCH, same, lambda m: None) == (0, [])
+
+
+def test_prices_outside_period_are_kept(env):
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    collect.fetch_prices(db, "20260105", "20261228", WATCH,
+                         FakeYahoo({"2026-01-05": (99.0, 9)}), lambda m: None)
+    assert prices(db) == [("005930", "2026-01-02", 100.0, 10), ("005930", "2026-01-05", 99.0, 9)]
+
+
+def test_prices_nan_days_skipped(env):
+    """yfinance가 종가·거래량 NaN 인 날을 주면 그날만 빼고 넣는다(SQLite는 NaN을 NULL로 저장해
+    NOT NULL에 걸린다)."""
+    db, data_dir = env
+    nan = float("nan")
+    logs = []
+    collect.sync_stocks(db, WATCH, FakeDart())
+    yahoo = FakeYahoo({"2026-01-02": (100.0, 10), "2026-01-05": (nan, 0), "2026-01-06": (101.0, nan)})
+    assert collect.fetch_prices(db, "20260101", "20261228", WATCH, yahoo, logs.append) == (1, [])
+    assert prices(db) == [("005930", "2026-01-02", 100.0, 10)]
+    assert "빈 2일" in logs[0]
+
+
+def test_prices_empty_response_keeps_stored(env):
+    """빈 응답은 실패로 본다. 저장된 주가를 지우지 않는다."""
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    before = prices(db)
+    changed, failed = collect.fetch_prices(db, "20260101", "20261228", WATCH,
+                                           FakeYahoo({}), lambda m: None)
+    assert (changed, failed) == (0, ["005930"]) and prices(db) == before
+
+
+def test_prices_store_error_fails_only_that_stock(env, monkeypatch):
+    db, data_dir = env
+    watch = [("005930", "삼성전자"), ("000660", "SK하이닉스")]
+    collect.sync_stocks(db, watch, FakeDart())
+    real = store.replace_prices
+
+    def boom(db_, code, *a):
+        if code == "005930":
+            raise sqlite3.IntegrityError("NOT NULL constraint failed")
+        return real(db_, code, *a)
+    monkeypatch.setattr(store, "replace_prices", boom)
+    changed, failed = collect.fetch_prices(db, "20260101", "20261228", watch, FakeYahoo(),
+                                           lambda m: None)
+    assert failed == ["005930"] and {r[0] for r in prices(db)} == {"000660"}
+
+
+def test_cli_rejects_reversed_period(capsys):
+    from kdisclose.collect.__main__ import main
+    assert main(["--since", "2026-12-31", "--until", "2026-01-01"]) == 1
+    assert "거꾸로" in capsys.readouterr().err
+
+
+def test_summary_counts_per_stock(env):
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    [row] = store.summary(db)
+    assert row["kinds"] == {"손익구조변경": 1, "자기주식취득": 1, "잠정실적": 1}
+    assert row["docs"] == {"done": 3}
+    assert (row["price_first"], row["price_last"], row["price_days"]) == ("2026-01-02", "2026-01-05", 2)
+    assert "005930 삼성전자 | 3 |" in collect.format_summary(db)
