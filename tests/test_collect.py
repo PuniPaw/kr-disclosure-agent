@@ -1,0 +1,243 @@
+"""공시 목록·원문 조회, 공시 종류 규칙, 수집 재실행 수렴 테스트. 네트워크를 쓰지 않는다.
+응답 모양은 DART 공식 가이드(공시검색 2019001, 공시서류원본파일 2019003)의 필드를 따른다."""
+import io
+import zipfile
+
+import pytest
+import requests
+
+from kdisclose import collect, dart, kinds, store
+
+
+class Resp:
+    def __init__(self, data=None, content=b""):
+        self._data, self.content = data, content
+
+    def json(self):
+        return self._data
+
+
+def zip_bytes(text="<DOCUMENT>본문</DOCUMENT>"):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("doc.xml", text)
+    return buf.getvalue()
+
+
+ERROR_XML = ("<?xml version='1.0' encoding='UTF-8'?><result><status>{}</status>"
+             "<message>{}</message></result>").encode()
+
+
+@pytest.fixture(autouse=True)
+def key(monkeypatch):
+    monkeypatch.setenv("DART_API_KEY", "x" * 40)
+
+
+# ── dart.disclosures / dart.document ──
+
+def test_disclosures_follows_pages():
+    pages = {"1": [{"rcept_no": "1"}] * 100, "2": [{"rcept_no": "2"}]}
+    seen = []
+
+    def get(url, params, timeout):
+        assert url.endswith("/list.json") and params["page_count"] == "100"
+        assert params["last_reprt_at"] == "N" and params["pblntf_detail_ty"] == "B001"
+        seen.append(params["page_no"])
+        return Resp({"status": "000", "total_page": 2, "list": pages[params["page_no"]]})
+
+    assert len(dart.disclosures("c", "20260101", "20261228", "B001", get)) == 101
+    assert seen == ["1", "2"]
+
+
+def test_disclosures_status_codes():
+    assert dart.disclosures("c", "a", "b", "B001", lambda *a, **k: Resp(
+        {"status": "013", "message": "조회된 데이타가 없습니다."})) == []
+    with pytest.raises(dart.RateLimitError):
+        dart.disclosures("c", "a", "b", "B001", lambda *a, **k: Resp(
+            {"status": "020", "message": "요청 제한을 초과하였습니다."}))
+    with pytest.raises(dart.DartError, match="100"):
+        dart.disclosures("c", "a", "b", "B001", lambda *a, **k: Resp(
+            {"status": "100", "message": "필드의 부적절한 값입니다."}))
+
+
+def test_document_zip_and_errors():
+    z = zip_bytes()
+    assert dart.document("1", lambda *a, **k: Resp(content=z)) == z
+    with pytest.raises(dart.NoFileError, match="014"):
+        dart.document("1", lambda *a, **k: Resp(content=ERROR_XML.replace(b"{}", b"014", 1)))
+    with pytest.raises(dart.RateLimitError):
+        dart.document("1", lambda *a, **k: Resp(content=ERROR_XML.replace(b"{}", b"020", 1)))
+    with pytest.raises(dart.DartError):
+        dart.document("1", lambda *a, **k: Resp(content=b"not xml"))
+
+
+# ── 공시 종류 ──
+
+@pytest.mark.parametrize("name, expected", [
+    ("주요사항보고서(유상증자결정)", "유상증자"),
+    ("[기재정정]주요사항보고서(자기주식취득결정)", "자기주식취득"),
+    ("[기재정정][첨부추가]주요사항보고서 (회사분할결정) ", "회사분할"),
+    ("주요사항보고서(소송등의제기)", "소송등의제기"),
+    ("연결재무제표기준영업(잠정)실적(공정공시)", "잠정실적"),
+    ("영업(잠정)실적(공정공시)", "잠정실적"),
+    ("매출액또는손익구조30%(대규모법인은15%)이상변경", "손익구조변경"),
+    ("기업설명회(IR)개최(안내공시)", "기업설명회(IR)개최"),
+    ("현금ㆍ현물배당결정", "현금ㆍ현물배당"),
+])
+def test_kind(name, expected):
+    assert kinds.kind(name) == expected
+
+
+def test_major_filter():
+    assert collect.is_major("I001", "[기재정정]연결재무제표기준영업(잠정)실적(공정공시)")
+    assert collect.is_major("I001", "매출액또는손익구조30%(대규모법인은15%)이상변경")
+    assert not collect.is_major("I001", "단일판매ㆍ공급계약체결")
+    assert not collect.is_major("I001", "결산실적공시예고(안내공시)")
+    assert not collect.is_major("I001", "[기재정정]결산실적공시예고")
+    assert collect.is_major("I002", "기업설명회(IR)개최(안내공시)")
+    assert collect.is_major("B001", "주요사항보고서(자기주식취득결정)")
+    assert collect.is_major("B001", "[기재정정]주요사항보고서(회사합병결정)")
+    assert not collect.is_major("B001", "[첨부정정]주요사항보고서(회사합병결정)")
+    assert not collect.is_major("B001", "[기재정정][첨부추가]주요사항보고서(유상증자결정)")
+    assert not collect.is_major("I002", "[첨부정정]연결재무제표기준영업(잠정)실적(공정공시)")
+
+
+# ── 수집 ──
+
+LISTS = {
+    "B001": [{"rcept_no": "20260115000001", "rcept_dt": "20260115", "flr_nm": "삼성전자",
+              "report_nm": "주요사항보고서(자기주식취득결정)", "rm": ""}],
+    "I001": [{"rcept_no": "20260130000002", "rcept_dt": "20260130", "flr_nm": "삼성전자",
+              "report_nm": "단일판매ㆍ공급계약체결", "rm": "유"},
+             {"rcept_no": "20260130000003", "rcept_dt": "20260130", "flr_nm": "삼성전자",
+              "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변경", "rm": "유"}],
+    "I002": [{"rcept_no": "20260108000004", "rcept_dt": "20260108", "flr_nm": "삼성전자",
+              "report_nm": "연결재무제표기준영업(잠정)실적(공정공시)", "rm": "유"}],
+}
+WATCH = [("005930", "삼성전자")]
+
+
+class FakeDart:
+    """URL로 나눠 응답한다. fail 에 든 접수번호는 원문 호출이 한 번 실패한다."""
+
+    def __init__(self, fail=(), limit_after=None, missing=()):
+        self.calls, self.fail, self.limit_after = [], set(fail), limit_after
+        self.missing = set(missing)
+
+    def __call__(self, url, params, timeout):
+        name = url.rsplit("/", 1)[1]
+        self.calls.append((name, params.get("rcept_no") or params.get("pblntf_detail_ty")))
+        if name == "company.json":
+            return Resp({"status": "000", "induty_code": "264"})
+        if name == "list.json":
+            return Resp({"status": "000", "total_page": 1, "list": LISTS[params["pblntf_detail_ty"]]})
+        assert name == "document.xml"
+        docs = sum(1 for n, _ in self.calls if n == "document.xml")
+        if self.limit_after is not None and docs > self.limit_after:
+            return Resp(content=ERROR_XML.replace(b"{}", b"020", 1).replace(b"{}", b"limit", 1))
+        if params["rcept_no"] in self.missing:
+            return Resp(content=ERROR_XML.replace(b"{}", b"014", 1))
+        if params["rcept_no"] in self.fail:
+            self.fail.discard(params["rcept_no"])
+            raise requests.ConnectionError("끊김")
+        return Resp(content=zip_bytes(params["rcept_no"]))
+
+    def count(self, name):
+        return sum(1 for n, _ in self.calls if n == name)
+
+
+@pytest.fixture
+def env(monkeypatch, tmp_path):
+    monkeypatch.setattr(dart, "corp_code", lambda code, get: "00126380")
+    db = store.connect(tmp_path / "t.db")
+    return db, tmp_path
+
+
+def run(db, data_dir, fake):
+    collect.run(db, since="20260101", until="20261228", watchlist=WATCH, data_dir=data_dir,
+                get=fake, log=lambda m: None)
+
+
+def test_collect_stores_major_disclosures_and_documents(env):
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    rows = {r["rcept_no"]: r for r in db.execute("SELECT * FROM disclosures")}
+    assert set(rows) == {"20260115000001", "20260130000003", "20260108000004"}  # 수주 공시 제외
+    assert rows["20260115000001"]["kind"] == "자기주식취득"
+    assert rows["20260108000004"]["kind"] == "잠정실적"
+    assert all(r["doc_status"] == "done" and len(r["doc_sha256"]) == 64 for r in rows.values())
+    path = data_dir / rows["20260115000001"]["doc_path"]
+    assert zipfile.ZipFile(path).read("doc.xml") == b"20260115000001"
+    s = store.stock(db, "005930")
+    assert s["corp_code"] == "00126380" and s["is_financial"] == 0
+
+
+def test_collect_rerun_skips_finished(env):
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    before = [tuple(r) for r in db.execute("SELECT * FROM disclosures ORDER BY rcept_no")]
+    again = FakeDart()
+    run(db, data_dir, again)
+    assert again.count("document.xml") == 0 and again.count("company.json") == 0
+    assert [tuple(r) for r in db.execute("SELECT * FROM disclosures ORDER BY rcept_no")] == before
+
+
+def test_collect_retries_only_failed(env):
+    db, data_dir = env
+    run(db, data_dir, FakeDart(fail={"20260115000001"}))
+    r = db.execute("SELECT * FROM disclosures WHERE rcept_no = '20260115000001'").fetchone()
+    assert r["doc_status"] == "failed" and r["doc_attempts"] == 1 and "끊김" in r["doc_error"]
+    second = FakeDart()
+    run(db, data_dir, second)
+    assert [p for n, p in second.calls if n == "document.xml"] == ["20260115000001"]
+    r = db.execute("SELECT * FROM disclosures WHERE rcept_no = '20260115000001'").fetchone()
+    assert r["doc_status"] == "done" and r["doc_attempts"] == 2 and r["doc_error"] is None
+
+
+def test_collect_stops_on_rate_limit_and_resumes(env):
+    db, data_dir = env
+    with pytest.raises(dart.RateLimitError):
+        run(db, data_dir, FakeDart(limit_after=1))
+    assert store.counts(db) == {"done": 1, "pending": 2}   # 020 뒤로는 호출하지 않는다
+    run(db, data_dir, FakeDart())
+    assert store.counts(db) == {"done": 3}
+
+
+def test_list_update_keeps_document_state(env):
+    """다시 조회한 목록의 비고(rm)가 바뀌어도 원문 상태는 그대로다."""
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    LISTS["B001"][0]["rm"] = "정"
+    try:
+        run(db, data_dir, FakeDart())
+    finally:
+        LISTS["B001"][0]["rm"] = ""
+    r = db.execute("SELECT * FROM disclosures WHERE rcept_no = '20260115000001'").fetchone()
+    assert r["rm"] == "정" and r["doc_status"] == "done" and r["doc_attempts"] == 1
+
+
+def test_missing_file_is_not_retried(env):
+    """DART가 014(파일 없음)로 답한 원문은 missing 으로 두고 다음 실행에 다시 부르지 않는다."""
+    db, data_dir = env
+    run(db, data_dir, FakeDart(missing={"20260115000001"}))
+    r = store.disclosure(db, "20260115000001")
+    assert r["doc_status"] == "missing" and "014" in r["doc_error"] and r["doc_attempts"] == 1
+    again = FakeDart()
+    run(db, data_dir, again)
+    assert again.count("document.xml") == 0
+    assert store.counts(db) == {"done": 2, "missing": 1}
+
+
+def test_attachment_only_excluded_and_dropped(env):
+    """[첨부정정]은 넣지 않는다. 이미 들어 있던 행은 다음 목록 조회 때 원문 파일과 함께 지운다."""
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    path = data_dir / store.disclosure(db, "20260115000001")["doc_path"]
+    assert path.exists()
+    LISTS["B001"][0]["report_nm"] = "[첨부정정]주요사항보고서(자기주식취득결정)"
+    try:
+        run(db, data_dir, FakeDart())
+    finally:
+        LISTS["B001"][0]["report_nm"] = "주요사항보고서(자기주식취득결정)"
+    assert store.disclosure(db, "20260115000001") is None and not path.exists()
+    assert store.counts(db) == {"done": 2}
