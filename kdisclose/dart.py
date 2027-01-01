@@ -202,8 +202,8 @@ def build_values(year, annual, months, cur, prev, older=()):
 
 
 class RateLimitError(DartError):
-    """020: 요청 제한 초과. 가이드 문구는 "일반적으로는 20,000건 이상의 요청"이다(키별 하루
-    한도인지, 분당 제한이 있는지는 확인 필요). 이 오류가 나면 그날 수집을 멈춘다."""
+    """020: 요청 제한 초과. OpenDART FAQ: 개인 키는 오픈API 전체 합계 하루 20,000건,
+    분당 1,000회 이상이면 이용이 제한될 수 있다. 이 오류가 나면 그날 수집을 멈춘다."""
 
 
 class NoFileError(DartError):
