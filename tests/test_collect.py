@@ -153,9 +153,23 @@ def env(monkeypatch, tmp_path):
     return db, tmp_path
 
 
-def run(db, data_dir, fake):
+class FakeYahoo:
+    """yfinance 대신. 날짜별 (종가, 거래량) 표에서 start~end(둘 다 포함)를 돌려준다."""
+
+    def __init__(self, days=None, fail=()):
+        self.days = days or {"2026-01-02": (100.0, 10), "2026-01-05": (101.0, 11)}
+        self.fail, self.calls = set(fail), []
+
+    def __call__(self, code, start, end):
+        self.calls.append((code, start, end))
+        if code in self.fail:
+            raise ValueError("응답 없음")
+        return [(d, c, v) for d, (c, v) in sorted(self.days.items()) if start <= d <= end]
+
+
+def run(db, data_dir, fake, yahoo=None):
     collect.run(db, since="20260101", until="20261228", watchlist=WATCH, data_dir=data_dir,
-                get=fake, log=lambda m: None)
+                get=fake, log=lambda m: None, history=yahoo or FakeYahoo())
 
 
 def test_collect_stores_major_disclosures_and_documents(env):
@@ -241,3 +255,53 @@ def test_attachment_only_excluded_and_dropped(env):
         LISTS["B001"][0]["report_nm"] = "주요사항보고서(자기주식취득결정)"
     assert store.disclosure(db, "20260115000001") is None and not path.exists()
     assert store.counts(db) == {"done": 2}
+
+
+# ── 주가 ──
+
+def prices(db):
+    return [tuple(r) for r in db.execute("SELECT * FROM prices ORDER BY stock_code, date")]
+
+
+def test_prices_stored_from_since(env):
+    db, data_dir = env
+    yahoo = FakeYahoo()
+    run(db, data_dir, FakeDart(), yahoo)
+    assert yahoo.calls == [("005930", "2026-01-01", "2026-12-28")]
+    assert prices(db) == [("005930", "2026-01-02", 100.0, 10), ("005930", "2026-01-05", 101.0, 11)]
+
+
+def test_prices_rerun_starts_at_last_day_and_overwrites_it(env):
+    """다시 돌리면 마지막 날부터 받는다. 마지막 날 값은 장중 값이었을 수 있어 새 값으로 덮는다."""
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    later = FakeYahoo({"2026-01-05": (102.0, 12), "2026-01-06": (103.0, 13)})
+    run(db, data_dir, FakeDart(), later)
+    assert later.calls == [("005930", "2026-01-05", "2026-12-28")]
+    assert prices(db) == [("005930", "2026-01-02", 100.0, 10), ("005930", "2026-01-05", 102.0, 12),
+                          ("005930", "2026-01-06", 103.0, 13)]
+    again = FakeYahoo({"2026-01-05": (102.0, 12), "2026-01-06": (103.0, 13)})
+    run(db, data_dir, FakeDart(), again)
+    assert len(prices(db)) == 3
+
+
+def test_prices_failure_of_one_stock_keeps_others(env):
+    db, data_dir = env
+    watch = [("005930", "삼성전자"), ("000660", "SK하이닉스")]
+    logs = []
+    collect.sync_stocks(db, watch, FakeDart())
+    added, failed = collect.fetch_prices(db, "20260101", "20261228", watch,
+                                         FakeYahoo(fail={"005930"}), logs.append)
+    assert failed == ["005930"] and added == 2
+    assert {r[0] for r in prices(db)} == {"000660"}
+    assert "주가 실패 005930" in logs[0]
+
+
+def test_summary_counts_per_stock(env):
+    db, data_dir = env
+    run(db, data_dir, FakeDart())
+    [row] = store.summary(db)
+    assert row["kinds"] == {"손익구조변경": 1, "자기주식취득": 1, "잠정실적": 1}
+    assert row["docs"] == {"done": 3}
+    assert (row["price_first"], row["price_last"], row["price_days"]) == ("2026-01-02", "2026-01-05", 2)
+    assert "005930 삼성전자 | 3 |" in collect.format_summary(db)

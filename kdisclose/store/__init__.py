@@ -1,7 +1,7 @@
 """SQLite 저장소. DB 파일은 data/ 아래에 두고 커밋하지 않는다.
 
-관문 0 수집 단계의 표: 관심 종목(stocks), 공시(disclosures). 분석 작업·분석 결과·채택본·주가
-표는 analyze 를 만들 때 추가한다. 원문 ZIP은 파일로 두고 DB에는 위치(data/ 기준 상대 경로)와
+관문 0 수집 단계의 표: 관심 종목(stocks), 공시(disclosures), 주가(prices). 분석 작업·분석 결과·
+채택본 표는 analyze 를 만들 때 추가한다(S04). 원문 ZIP은 파일로 두고 DB에는 위치(data/ 기준 상대 경로)와
 SHA-256만 둔다.
 """
 import sqlite3
@@ -35,6 +35,13 @@ CREATE TABLE IF NOT EXISTS disclosures (
     doc_sha256   TEXT
 );
 CREATE INDEX IF NOT EXISTS disclosures_stock_dt ON disclosures(stock_code, rcept_dt);
+CREATE TABLE IF NOT EXISTS prices (
+    stock_code   TEXT NOT NULL REFERENCES stocks(stock_code),
+    date         TEXT NOT NULL,              -- YYYY-MM-DD(거래일, 한국 시간)
+    close        REAL NOT NULL,              -- 수정 전 종가(yfinance auto_adjust=False 의 Close)
+    volume       INTEGER NOT NULL,
+    PRIMARY KEY (stock_code, date)
+);
 """
 
 
@@ -106,3 +113,35 @@ def document_failed(db, rcept_no, error, status="failed"):
 
 def counts(db):
     return dict(db.execute("SELECT doc_status, COUNT(*) FROM disclosures GROUP BY doc_status"))
+
+
+def put_prices(db, stock_code, rows):
+    """rows: (YYYY-MM-DD, 종가, 거래량). 같은 날은 새 값으로 덮어쓴다. 새로 넣은 날 수."""
+    with db:
+        before = db.execute("SELECT COUNT(*) FROM prices WHERE stock_code = ?",
+                            (stock_code,)).fetchone()[0]
+        db.executemany("INSERT OR REPLACE INTO prices VALUES (?, ?, ?, ?)",
+                       [(stock_code, d, c, v) for d, c, v in rows])
+        return db.execute("SELECT COUNT(*) FROM prices WHERE stock_code = ?",
+                          (stock_code,)).fetchone()[0] - before
+
+
+def last_price_date(db, stock_code):
+    return db.execute("SELECT MAX(date) FROM prices WHERE stock_code = ?",
+                      (stock_code,)).fetchone()[0]
+
+
+def summary(db):
+    """종목별 행: 종목코드, 이름, 공시 종류별 건수(dict), 원문 상태별 건수(dict), 주가 첫날·마지막 날·일수."""
+    out = []
+    for st in db.execute("SELECT stock_code, name FROM stocks ORDER BY stock_code"):
+        code = st["stock_code"]
+        kinds = dict(db.execute("SELECT kind, COUNT(*) FROM disclosures WHERE stock_code = ? "
+                                "GROUP BY kind ORDER BY COUNT(*) DESC, kind", (code,)))
+        docs = dict(db.execute("SELECT doc_status, COUNT(*) FROM disclosures WHERE stock_code = ? "
+                               "GROUP BY doc_status", (code,)))
+        first, last, days = db.execute("SELECT MIN(date), MAX(date), COUNT(*) FROM prices "
+                                       "WHERE stock_code = ?", (code,)).fetchone()
+        out.append({"stock_code": code, "name": st["name"], "kinds": kinds, "docs": docs,
+                    "price_first": first, "price_last": last, "price_days": days})
+    return out
