@@ -38,7 +38,7 @@ CREATE INDEX IF NOT EXISTS disclosures_stock_dt ON disclosures(stock_code, rcept
 CREATE TABLE IF NOT EXISTS prices (
     stock_code   TEXT NOT NULL REFERENCES stocks(stock_code),
     date         TEXT NOT NULL,              -- YYYY-MM-DD(거래일, 한국 시간)
-    close        REAL NOT NULL,              -- 수정 전 종가(yfinance auto_adjust=False 의 Close)
+    close        REAL NOT NULL,              -- 분할 반영·배당 미반영 종가(yfinance auto_adjust=False 의 Close)
     volume       INTEGER NOT NULL,
     PRIMARY KEY (stock_code, date)
 );
@@ -115,20 +115,18 @@ def counts(db):
     return dict(db.execute("SELECT doc_status, COUNT(*) FROM disclosures GROUP BY doc_status"))
 
 
-def put_prices(db, stock_code, rows):
-    """rows: (YYYY-MM-DD, 종가, 거래량). 같은 날은 새 값으로 덮어쓴다. 새로 넣은 날 수."""
+def replace_prices(db, stock_code, start, end, rows):
+    """[start, end](YYYY-MM-DD, 둘 다 포함) 기간의 주가를 rows (날짜, 종가, 거래량)로 통째로 바꾼다.
+    기간 밖의 행은 그대로 둔다. 바뀐 날 수(새로 생김·값이 바뀜·없어짐)를 돌려준다."""
+    q = "SELECT date, close, volume FROM prices WHERE stock_code = ? AND date BETWEEN ? AND ?"
     with db:
-        before = db.execute("SELECT COUNT(*) FROM prices WHERE stock_code = ?",
-                            (stock_code,)).fetchone()[0]
-        db.executemany("INSERT OR REPLACE INTO prices VALUES (?, ?, ?, ?)",
+        before = {d: (c, v) for d, c, v in db.execute(q, (stock_code, start, end))}
+        db.execute("DELETE FROM prices WHERE stock_code = ? AND date BETWEEN ? AND ?",
+                   (stock_code, start, end))
+        db.executemany("INSERT INTO prices VALUES (?, ?, ?, ?)",
                        [(stock_code, d, c, v) for d, c, v in rows])
-        return db.execute("SELECT COUNT(*) FROM prices WHERE stock_code = ?",
-                          (stock_code,)).fetchone()[0] - before
-
-
-def last_price_date(db, stock_code):
-    return db.execute("SELECT MAX(date) FROM prices WHERE stock_code = ?",
-                      (stock_code,)).fetchone()[0]
+    after = {d: (c, v) for d, c, v in rows}
+    return sum(before.get(d) != after.get(d) for d in before.keys() | after.keys())
 
 
 def summary(db):

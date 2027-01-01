@@ -22,6 +22,9 @@ def main(argv=None):
         print(format_summary(store.connect(a.db)))
         return 0
     ymd = lambda s: s and s.replace("-", "")
+    if a.until and ymd(a.since) > ymd(a.until):
+        print(f"기간이 거꾸로다: --since {a.since} > --until {a.until}", file=sys.stderr)
+        return 1
     try:
         run(store.connect(a.db), since=ymd(a.since), until=ymd(a.until), delay=a.delay,
             log=lambda m: print(m, flush=True))
